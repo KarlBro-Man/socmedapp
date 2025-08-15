@@ -1,0 +1,13 @@
+import { ScheduledPostDTO } from "../dtos/scheduledpost-request.dto";
+import { PostService } from "../services/post.service";
+const postService = new PostService();
+
+export class PostController {
+  async saveScheduledPost(scheduledPost: ScheduledPostDTO) {
+    return postService.saveScheduledPost(scheduledPost);
+  }
+
+  async getUserPosts(userId) {
+    return await postService.getUserPosts(userId);
+  }
+}

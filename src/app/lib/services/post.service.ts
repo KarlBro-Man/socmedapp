@@ -1,0 +1,59 @@
+import { NextResponse } from "next/server";
+import { postRepository } from "../repositories/post.repository";
+import { ScheduledPostDTO } from "../dtos/scheduledpost-request.dto";
+import { Post } from "../database/models/Post";
+import { User } from "../database/models/User";
+import { userRepository } from "../repositories/user.repository";
+import { getServerSession } from "next-auth";
+import { error } from "console";
+
+export class PostService {
+  async saveScheduledPost(scheduledPost: ScheduledPostDTO) {
+    try {
+      const session = await getServerSession();
+
+      const email = session?.user?.email;
+      const name = session?.user?.name;
+      if (!session || !email || !name) {
+        return NextResponse.json(
+          { message: "Unauthorized Request" },
+          { status: 401 }
+        );
+      }
+      const user = await userRepository.findOneByOrFail({
+        email: email,
+        username: name,
+      });
+
+      const post = new Post();
+      post.content = scheduledPost.content;
+      post.status = scheduledPost.status;
+      post.scheduled_at = scheduledPost.scheduledAt;
+      post.social_media_platform = scheduledPost.socialMediaPlatform;
+      post.user = user;
+
+      const response = await postRepository.save(post);
+
+      return NextResponse.json({ message: response }, { status: 201 });
+    } catch (e) {
+      return NextResponse.json(
+        { message: "Internal Server Error" },
+        { status: 500 }
+      );
+    }
+  }
+  async getUserPosts(userId) {
+    try {
+      const posts = await postRepository.findBy({ user: userId });
+      return NextResponse.json(
+        { message: "Posts found", data: posts },
+        { status: 201 }
+      );
+    } catch (e) {
+      return NextResponse.json(
+        { message: "Internal server error", error: e },
+        { status: 500 }
+      );
+    }
+  }
+}
