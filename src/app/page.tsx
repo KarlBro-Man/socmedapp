@@ -1,124 +1,16 @@
-"use client";
-
-import axios from "axios";
-import { useSession, signIn, signOut } from "next-auth/react";
-import { redirect, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Post } from "./lib/database/models/Post";
-
-export default function Home() {
-  const { data: session, status } = useSession();
-  const router = useRouter();
-
-  const [content, setContent] = useState<string>();
-  const [scheduledContent, setScheduledContent] = useState<string>();
-  const [date, setDate] = useState<Date>();
-  const [posts, setPosts] = useState<Post[]>();
-
-  const fetchPosts = async () => {
-    const response = await axios.post("/api/getPosts", { userId: 8 });
-    setPosts(response.data.data);
-  };
-
-  const handleLinkedIn = () => {
-    redirect(
-      "https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=77czvoqu42mkx6&redirect_uri=http://localhost:3000/api/auth0/linkedin/callback/&state=4f9d27c3d8a34aa9be3c20a2f51d394f&scope=openid%20profile%20w_member_social%20email"
-    );
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    console.log(content);
-    axios
-      .post("/api/sharePost", {
-        content: content,
-        userId: 2,
-      })
-      .then(function (response) {
-        console.log(response.data);
-      });
-  };
-
-  const handleSavePost = async (event) => {
-    event.preventDefault();
-    console.log(scheduledContent);
-    console.log(date?.toISOString());
-    axios
-      .post("/api/savePost", {
-        content: scheduledContent,
-        status: "pending",
-        scheduledAt: date,
-        socialMediaPlatform: "linkedin",
-      })
-      .then(function (response) {
-        console.log(response.data);
-      });
-
-    await fetchPosts();
-  };
-
-  useEffect(() => {
-    if (status === "unauthenticated") {
-      router.push("/api/auth/signin?callbackUrl=/");
-    }
-
-    fetchPosts();
-  }, [status, router]);
-
-  if (status === "loading") return <p>Loading...</p>;
-
+import { signIn } from "next-auth/react";
+import Link from "next/link";
+import { H1 } from "@/components/ui/Typography";
+import { Button } from "@/components/ui/button";
+const page = () => {
   return (
     <div>
-      <h1>Hello {session?.user?.email}</h1>
-      <button onClick={handleLinkedIn}>Connect LinkedIn account</button>
-      <button onClick={() => signOut()}>Sign out</button>
-      <div>
-        <h2>Create post in linked in</h2>
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="content">Post Contents: </label>
-          <input
-            id="content"
-            type="text"
-            onChange={(e) => setContent(e.target.value)}
-          ></input>
-          <button type="submit">Submit</button>
-        </form>
-        <br />
-        <h2>Save a post and schedule posting</h2>
-        <form onSubmit={handleSavePost}>
-          <label htmlFor="scheduledpost">Scheduled post: </label>
-          <input
-            id="scheduledpost"
-            type="text"
-            onChange={(e) => setScheduledContent(e.target.value)}
-          ></input>
-          <input
-            type="date"
-            onChange={(e) => setDate(new Date(e.target.value))}
-          ></input>
-          <button type="submit">Save post</button>
-        </form>
-        <table>
-          <thead>
-            <tr>
-              <th>Post</th>
-              <th>Content</th>
-              <th>Scheduled Post Date</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {posts?.map((post) => (
-              <tr key={post.id}>
-                <td>{post.id}</td>
-                <td>{post.content}</td>
-                <td>{new Date(post.scheduled_at!).toLocaleString()}</td>
-                <td>{post.status}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <H1>Hello there</H1>
+      <Button>
+        <Link href="/login">Login</Link>
+      </Button>
     </div>
   );
-}
+};
+
+export default page;
