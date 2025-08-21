@@ -13,6 +13,7 @@ declare module "next-auth" {
   interface Session {
     accesstoken?: string;
     urn?: string; // Add id to the JWT type
+    id?: string;
   }
 }
 
@@ -43,27 +44,23 @@ const handler = NextAuth({
 
       try {
         // Search database if existing already
-        const dbUser = await userRepository.findOneBy({ email: userEmail });
+        let dbUser = await userRepository.findOneBy({ email: userEmail });
 
         // Insert into database if not existing yet
         if (!dbUser) {
-          console.log("inserting new user to database");
-          console.log("===============================");
           const newUser = new User();
           newUser.email = userEmail;
           newUser.username = user.name || "";
           newUser.login_method = account?.provider;
 
           const dataSource = await getDataSource();
-          const response = await dataSource.manager.save(newUser);
-          console.log("===============================");
-          console.log("response: ", response);
-          return true;
-        } else {
-          console.log("===============================");
-          console.log("Already in database");
+          const dbUser = await dataSource.manager.save(newUser);
+          (user as any).dbId = dbUser.id;
           return true;
         }
+
+        (user as any).dbId = dbUser.id;
+        return true;
       } catch (e) {
         console.log("Error: e");
         return false;
@@ -74,12 +71,14 @@ const handler = NextAuth({
       if (account) {
         token.accesstoken = account.access_token;
         token.user = user;
+        token.id = (user as any).dbId;
       }
       return token;
     },
 
     async session({ session, token }) {
       session.accesstoken = token.accesstoken;
+      session.id = token.id;
       return session;
     },
   },
