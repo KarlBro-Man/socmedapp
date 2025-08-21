@@ -47,7 +47,7 @@ const PostsListView = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Sample</TableHead>
+                <TableHead>Platform</TableHead>
                 <TableHead>Content Preview</TableHead>
                 <TableHead>Scheduled Date</TableHead>
                 <TableHead>Post at</TableHead>
@@ -55,15 +55,16 @@ const PostsListView = () => {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {userPosts?.map((post) => (
-                <TableRow key={post.id}>
-                  <TableCell>Hello</TableCell>
-                  <TableCell>Hello</TableCell>
-                  <TableCell>Hello</TableCell>
-                  <TableCell>Hello</TableCell>
-                  <TableCell>Hello</TableCell>
-                </TableRow>
-              ))}
+              {userPosts &&
+                userPosts?.map((post) => (
+                  <TableRow key={post.id}>
+                    <TableCell>{post.social_media_platform}</TableCell>
+                    <TableCell>{post.content}</TableCell>
+                    <TableCell>{post.created_at}</TableCell>
+                    <TableCell>{post.scheduled_at}</TableCell>
+                    <TableCell>{post.status}</TableCell>
+                  </TableRow>
+                ))}
             </TableBody>
           </Table>
         </CardContent>
