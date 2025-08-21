@@ -45,8 +45,8 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <Button>
-            <Link href="/app">Create Post</Link>
+          <Button asChild>
+            <Link href="/dashboard">Create Post</Link>
           </Button>
         </SidebarGroup>
         <SidebarGroup>
@@ -55,7 +55,7 @@ export function AppSidebar() {
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link href="/app">
+                  <Link href="/dashboard">
                     <CirclePlus />
                     <span>New Post</span>
                   </Link>
@@ -63,40 +63,9 @@ export function AppSidebar() {
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link href="/app/calendar">
+                  <Link href="/dashboard/posts">
                     <Calendar />
                     <span>Scheduled</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarGroup>
-          <SidebarGroupLabel>Analytics</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="#">
-                    <Trophy />
-                    <span>Top Posts</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="#">
-                    <BookCheck />
-                    <span>Published Posts</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="#">
-                    <TrendingUp />
-                    <span> Post Trends</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
