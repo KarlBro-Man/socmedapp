@@ -1,6 +1,6 @@
 import { ScheduledPostDTO } from "@/app/lib/dtos/scheduledpost-request.dto";
-import { NextResponse } from "next/server";
 import { PostController } from "@/app/lib/controllers/post.controller";
+
 export async function POST(req) {
   const { content, status, scheduledAt, socialMediaPlatform } =
     await req.json();
