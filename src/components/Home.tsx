@@ -15,14 +15,20 @@ export default function Home() {
   const [date, setDate] = useState<Date>();
   const [posts, setPosts] = useState<Post[]>();
 
-  const fetchPosts = async () => {
+  const fetchPosts = async () => {    
     const response = await axios.post("/api/getPosts", { userId: 8 });
     setPosts(response.data.data);
   };
 
   const handleLinkedIn = () => {
+    const client_id = process.env.NEXT_PUBLIC_LINKEDIN_CLIENT_ID!;
+    const state = process.env.NEXT_PUBLIC_LINKEDIN_STATE!;
+    const redirect_url = process.env.NEXT_PUBLIC_LINKEDIN_REDIRECT_URL!;
+    console.log(client_id);
+    console.log(state);
+    console.log(redirect_url);
     redirect(
-      "https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=77czvoqu42mkx6&redirect_uri=http://localhost:3000/api/auth0/linkedin/callback/&state=4f9d27c3d8a34aa9be3c20a2f51d394f&scope=openid%20profile%20w_member_social%20email"
+      `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${client_id}&redirect_uri=${redirect_url}&state=${state}&scope=openid%20profile%20w_member_social%20email`
     );
   };
 

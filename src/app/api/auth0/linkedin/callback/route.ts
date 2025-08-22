@@ -5,6 +5,10 @@ import { AccountDetailsDTO } from "@/app/lib/dtos/account-details.dto";
 import { UserController } from "@/app/lib/controllers/user.controller";
 import { getServerSession } from "next-auth";
 
+const client_id = process.env.LINKEDIN_CLIENT_ID || "client_id";
+const client_secret = process.env.LINKEDIN_CLIENT_SECRET || "client_secret";
+const redirect_url = process.env.LINKEDIN_REDIRECT_URL || "redirect_url";
+
 export async function GET(request: Request) {
   const session = await getServerSession();
   const { searchParams } = new URL(request.url);
@@ -19,9 +23,9 @@ export async function GET(request: Request) {
   const params = new URLSearchParams({
     grant_type: "authorization_code",
     code: code,
-    client_id: "77czvoqu42mkx6",
-    client_secret: "WPL_AP1.1FS9KpRaNt18vtkt.64Q+iw==",
-    redirect_uri: "http://localhost:3000/api/auth0/linkedin/callback/",
+    client_id: client_id,
+    client_secret: client_secret,
+    redirect_uri: redirect_url,
   });
 
   try {
@@ -34,9 +38,6 @@ export async function GET(request: Request) {
         },
       }
     );
-
-    console.log("=========DATA==========");
-    console.log("data: " + JSON.stringify(response.data));
 
     const userSocialMediaAccountController =
       new UserSocialMediaAccountController();

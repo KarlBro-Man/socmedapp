@@ -58,4 +58,11 @@ export class UserSocialMediaAccountService {
     }
     return account;
   }
+
+  async getAccountsByID(id) {
+    const accounts = await userSocialMediaAccountRepository.findBy({
+      user: id,
+    });
+    return accounts;
+  }
 }
