@@ -11,13 +11,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-import {
-  Calendar,
-  CirclePlus,
-  Trophy,
-  BookCheck,
-  TrendingUp,
-} from "lucide-react";
+import { Calendar, CirclePlus, SquareUserRound } from "lucide-react";
 
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -66,6 +60,21 @@ export function AppSidebar() {
                   <Link href="/dashboard/posts">
                     <Calendar />
                     <span>Scheduled</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>Post Scheduling</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="/dashboard/accounts">
+                    <SquareUserRound />
+                    <span>Accounts</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
