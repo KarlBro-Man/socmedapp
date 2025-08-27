@@ -60,6 +60,7 @@ const handler = NextAuth({
         }
 
         (user as any).dbId = dbUser.id;
+        console.log("dbid: ", dbUser.id);
         return true;
       } catch (e) {
         console.log("Error: e");
@@ -72,6 +73,7 @@ const handler = NextAuth({
         token.accesstoken = account.access_token;
         token.user = user;
         token.id = (user as any).dbId;
+        console.log("jwt id: ", token.id);
       }
       return token;
     },
@@ -79,6 +81,7 @@ const handler = NextAuth({
     async session({ session, token }) {
       session.accesstoken = token.accesstoken;
       session.id = token.id;
+      console.log("session id: ", session.id);
       return session;
     },
   },

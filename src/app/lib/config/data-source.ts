@@ -3,6 +3,7 @@ import { User } from "../database/models/User";
 import { SocialMediaPlatform } from "../database/models/SocialMediaPlatform";
 import { UserSocialMediaAccount } from "../database/models/UserSocialMediaAccount";
 import { Post } from "../database/models/Post";
+import { CompanyDetails } from "../database/models/CompanyDetails";
 
 const AppDataSource = new DataSource({
   type: "postgres",
@@ -13,7 +14,13 @@ const AppDataSource = new DataSource({
   database: "socmedapp",
   synchronize: true,
   logging: true,
-  entities: [User, SocialMediaPlatform, UserSocialMediaAccount, Post],
+  entities: [
+    User,
+    SocialMediaPlatform,
+    UserSocialMediaAccount,
+    Post,
+    CompanyDetails,
+  ],
   subscribers: [],
   migrations: [],
 });
