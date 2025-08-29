@@ -5,19 +5,20 @@ import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 import { SystemMessage, HumanMessage } from "@langchain/core/messages";
 export async function POST(req: Request) {
+  const { prompt } = await req.json();
   console.log("function starting");
-  //   const session = await getServerSession();
-  //   if (!session || !session.user?.name || !session.user.email) {
-  //     return NextResponse.json(
-  //       { message: "No session or user not logged in" },
-  //       { status: 400 }
-  //     );
-  //   }
+  const session = await getServerSession();
+  if (!session || !session.user?.name || !session.user.email) {
+    return NextResponse.json(
+      { message: "No session or user not logged in" },
+      { status: 400 }
+    );
+  }
   const user = await userRepository.findOneBy({
-    // username: session?.user?.name,
-    // email: session.user.email,
-    username: "Boopbeep Doobap",
-    email: "hahaha102301@gmail.com",
+    username: session?.user?.name,
+    email: session.user.email,
+    // username: "Boopbeep Doobap",
+    // email: "hahaha102301@gmail.com",
   });
 
   console.log("user generating");
@@ -27,22 +28,21 @@ export async function POST(req: Request) {
   }
 
   const companydetails = await companyDetailsRepository.findOneBy({
-    user: user,
+    user: { id: user.id },
   });
 
   console.log("company details");
 
   const details = companydetails?.details;
+  console.log("details: ", details);
 
   const messages = [
     new SystemMessage(
-      "The prompter is a business owner who wants to generate posts in LinkedIn to market their company. Their company details is " +
+      "The prompter is a business owner who wants to generate posts in LinkedIn to market their company. Their company details is: " +
         details +
         ". Generate them LinkedIn post based on the specification on their prompt"
     ),
-    new HumanMessage(
-      "make me a post regarding how to generate millions of revenue"
-    ),
+    new HumanMessage(prompt),
   ];
 
   console.log("messages");

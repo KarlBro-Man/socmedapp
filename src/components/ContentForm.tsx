@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { H1 } from "@/components/ui/Typography";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,7 +19,7 @@ import axios from "axios";
 
 const page = () => {
   const session = useSession();
-  const [content, setContent] = useState<string>("");
+  const [content, setContent] = useState<any>();
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
@@ -36,6 +36,11 @@ const page = () => {
     console.log(response);
   };
 
+  useEffect(() => {
+    const data = localStorage.getItem("generatedPost");
+    setContent(data);
+  }, []);
+
   return (
     <form onSubmit={handleFormSubmit} id="savePostForm">
       <div className="mt-10 flex flex-row gap-6 h-144">
@@ -50,6 +55,7 @@ const page = () => {
                 placeholder="Type your content here."
                 id="content"
                 className="flex-grow"
+                value={content}
                 onChange={(e) => setContent(e.target.value)}
               />
             </div>
