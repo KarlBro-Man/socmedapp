@@ -38,7 +38,11 @@ const page = () => {
 
   useEffect(() => {
     const data = localStorage.getItem("generatedPost");
-    setContent(data);
+    setContent(data?.replace(/\\n/g, "\n"));
+
+    // return () => {
+    //   localStorage.setItem("generatedPost", "");
+    // };
   }, []);
 
   return (
