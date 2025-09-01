@@ -1,0 +1,67 @@
+import React from "react";
+import { Separator } from "./ui/separator";
+import Link from "next/link";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "./ui/navigation-menu";
+import { Button } from "./ui/button";
+import { getServerSession } from "next-auth";
+
+const Header = async () => {
+  const session = await getServerSession();
+  return (
+    <div>
+      <header className="flex flex-row py-4 px-10 w-full justify-between">
+        <div className="flex items-center ">
+          <Link href="/">
+            <span className="font-bold text-xl">Your Logo</span>
+          </Link>
+          <NavigationMenu className="ml-5">
+            <NavigationMenuList>
+              <NavigationMenuItem>
+                <NavigationMenuLink asChild>
+                  <Link href="/about">About</Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuLink asChild>
+                  <Link href="/features">Features</Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuLink asChild>
+                  <Link href="/pricing">Pricing</Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+        </div>
+
+        {!session ? (
+          <div className="flex flex-row items-center justify-between gap-3">
+            <Button size="sm" variant="outline">
+              <Link href="/login">Login</Link>
+            </Button>
+            <Button size="sm">
+              <Link href="/register">Register</Link>
+            </Button>
+          </div>
+        ) : (
+          <div className="flex flex-row items-center justify-between gap-3">
+            <Button size="sm">
+              <Link href="/dashboard">Go to dashboard</Link>
+            </Button>
+          </div>
+        )}
+      </header>
+      <Separator />
+    </div>
+  );
+};
+
+export default Header;
