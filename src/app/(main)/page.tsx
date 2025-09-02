@@ -7,6 +7,7 @@ import Features from "@/components/landingpage/Features";
 import Benefits from "@/components/landingpage/Benefits";
 import Demo from "@/components/landingpage/Demo";
 import CtaSection from "@/components/landingpage/CtaSection";
+import Faq from "@/components/landingpage/Faq";
 
 const page = async () => {
   const session = await getServerSession();
@@ -20,6 +21,7 @@ const page = async () => {
         <Benefits />
         <Demo />
         <CtaSection />
+        <Faq />
       </div>
     </div>
   );
