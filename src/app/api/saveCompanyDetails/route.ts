@@ -3,14 +3,46 @@ import { NextResponse } from "next/server";
 
 const companyDetailsController = new CompanyDetailsController();
 export async function POST(req: Request) {
-  const { details } = await req.json();
+  const {
+    businessName,
+    businessType,
+    location,
+    products,
+    bestseller,
+    targetCustomers,
+    problemsSolved,
+    uniqueValue,
+    story,
+  } = await req.json();
 
-  if (!details) {
+  if (
+    !businessName ||
+    !businessType ||
+    !location ||
+    !products ||
+    !bestseller ||
+    !targetCustomers ||
+    !problemsSolved ||
+    !uniqueValue ||
+    !story
+  ) {
     return NextResponse.json(
-      { message: "Please provide details" },
+      { message: "Please provide all required company details." },
       { status: 400 }
     );
   }
+
+  const details = {
+    businessName,
+    businessType,
+    location,
+    products,
+    bestseller,
+    targetCustomers,
+    problemsSolved,
+    uniqueValue,
+    story,
+  };
 
   return companyDetailsController.saveCompanyDetails(details);
 }

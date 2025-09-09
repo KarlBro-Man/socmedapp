@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { CompanyDetails } from "../database/models/CompanyDetails";
 import { userRepository } from "../repositories/user.repository";
 export class CompanyDetailsService {
-  async saveCompanyDetails(details: string) {
+  async saveCompanyDetails(details: any) {
     try {
       const session = await getServerSession();
       console.log("asdf", session);
@@ -27,6 +27,15 @@ export class CompanyDetailsService {
       }
 
       const companyDetails = new CompanyDetails();
+      companyDetails.business_name = details.businessName;
+      companyDetails.business_type = details.businessType;
+      companyDetails.location = details.location;
+      companyDetails.products = details.products;
+      companyDetails.bestseller = details.bestseller;
+      companyDetails.target_customers = details.targetCustomers;
+      companyDetails.customer_problems = details.problemsSolved;
+      companyDetails.unique_value = details.uniqueValue;
+      companyDetails.story = details.story;
       companyDetails.details = details;
       companyDetails.user = user;
 

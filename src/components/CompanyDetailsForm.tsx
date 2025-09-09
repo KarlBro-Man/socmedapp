@@ -13,8 +13,11 @@ import {
 } from "./ui/card";
 import { Textarea } from "./ui/textarea";
 import axios from "axios";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 const CompanyDetailsForm = () => {
+  const router = useRouter();
   const [form, setForm] = useState({
     businessName: "",
     businessType: "",
@@ -36,7 +39,12 @@ const CompanyDetailsForm = () => {
     e.preventDefault();
     // You can adjust the payload as needed
     const response = await axios.post("/api/saveCompanyDetails", form);
-    // handle response as needed
+    toast("Business details saved", {
+      description: "Your company information has been successfully saved.",
+      duration: 4000,
+    });
+    // For Next.js, use router.push for client-side navigation
+    router.push("/dashboard");
   };
 
   return (
