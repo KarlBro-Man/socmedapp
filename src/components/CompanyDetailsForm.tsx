@@ -1,5 +1,5 @@
 "use client";
-import { Label } from "@radix-ui/react-label";
+import { Label } from "./ui/label";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import React, { useState } from "react";
 import SubmittedDialog from "./SubmittedDialog";
