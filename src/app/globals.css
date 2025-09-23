@@ -47,34 +47,34 @@
   --radius: 0.625rem;
 
   /* 60% neutral white base */
-  --background: oklch(0.99 0 0); /* soft white */
+  --background: #f4f7fa; /* soft white */
   --foreground: oklch(0.35 0 0); /* dark gray, not pure black */
 
   /* Cards / popovers */
-  --card: oklch(0.985 0 0);
+  --card: #ffffff;
   --card-foreground: oklch(0.3 0 0);
-  --popover: oklch(0.985 0 0);
+  --popover: #ffffff;
   --popover-foreground: oklch(0.3 0 0);
 
   /* Brand primary (30%) */
-  --primary: #3b82f6;
+  --primary: #4682b4;
   --primary-foreground: white;
 
   /* Highlight (reserved, 10%) */
-  --secondary: #f59e0b;
-  --secondary-foreground: oklch(0.2 0 0);
+  --secondary: #2c3e50;
+  --secondary-foreground: #ffffff;
 
   /* Muted / subtle UI */
   --muted: oklch(0.95 0 0);
-  --muted-foreground: oklch(0.5 0 0);
+  --muted-foreground: #9ca3af;
 
   /* Accent = soft blue-gray */
-  --accent: #e0f2fe; /* sky-100 */
-  --accent-foreground: #075985; /* sky-900 */
+  --accent: #ff6f61; /* sky-100 */
+  --accent-foreground: #ffffff; /* sky-900 */
 
   /* States / borders */
   --destructive: oklch(0.6 0.2 30);
-  --border: oklch(0.9 0 0);
+  --border: #e5e7eb;
   --input: oklch(0.95 0 0);
   --ring: #4da3ff40;
 
@@ -86,12 +86,12 @@
   --chart-5: #34d399; /* green-400 */
 
   /* Sidebar */
-  --sidebar: oklch(0.97 0 0);
+  --sidebar: #ffffff;
   --sidebar-foreground: oklch(0.3 0 0);
-  --sidebar-primary: #4da3ff;
+  --sidebar-primary: #4682b4;
   --sidebar-primary-foreground: white;
-  --sidebar-accent: #e0f2fe;
-  --sidebar-accent-foreground: #075985;
+  --sidebar-accent: #ff6f61;
+  --sidebar-accent-foreground: white;
   --sidebar-border: oklch(0.9 0 0);
   --sidebar-ring: #4da3ff40;
 }
@@ -119,7 +119,7 @@
   --accent-foreground: white;
 
   --destructive: oklch(0.65 0.22 25);
-  --border: oklch(0.25 0 0);
+  --border: #e5e7eb;
   --input: oklch(0.25 0 0);
   --ring: #4da3ff80;
 
@@ -135,7 +135,7 @@
   --sidebar-primary-foreground: oklch(0.1 0 0);
   --sidebar-accent: #0ea5e9;
   --sidebar-accent-foreground: white;
-  --sidebar-border: oklch(0.25 0 0);
+  --sidebar-border: #e5e7eb;
   --sidebar-ring: #4da3ff80;
 }
 
