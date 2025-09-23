@@ -15,7 +15,6 @@ const layout = async ({
     <SidebarProvider>
       <AppSidebar />
       <main className="flex flex-row min-h-screen w-full">
-        <SidebarTrigger />
         <div className="flex-1">{children}</div>
       </main>
     </SidebarProvider>

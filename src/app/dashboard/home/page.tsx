@@ -1,0 +1,72 @@
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { CardLabel, Large } from "@/components/ui/Typography";
+
+const Page = async () => {
+  return (
+    <div className="flex flex-col min-h-screen px-[24px] py-[32px]">
+      <Card className="flex flex-col h-full pt-[32px] px-[32px]">
+        <Large>Dashboard</Large>
+        <div className="flex flex-row w-full gap-5">
+          <Card className="w-1/3 min-h-[146px]">Hello</Card>
+          <Card className="w-1/3 min-h-[146px]">Hello</Card>
+          <Card className="w-1/3 min-h-[146px]">Hello</Card>
+        </div>
+        <Card className="flex flex-col px-[24px]">
+          <CardLabel className="text-[16px]">Top posts this week</CardLabel>
+          <div className="flex flex-row gap-8">
+            <Card className="w-[400px] min-h-[420]">Hello</Card>
+            <Card className="w-[400px] min-h-[420]">Hello</Card>
+          </div>
+        </Card>
+        <Card className="flex flex-col pl-[24px] pr-[445px]">
+          <CardLabel className="text-[16px]">
+            Improve Your Post Quality
+          </CardLabel>
+          <div className="flex flex-col gap-3">
+            <div>
+              <b>💡 Define Your Brand Voice</b>
+            </div>
+            <div>
+              Tell the AI how you want your brand to sound (professional,
+              casual, witty, etc.). This helps generate captions that truly
+              match your identity and resonate with your audience.
+            </div>
+            <div>
+              <Button>Add Brand Voice</Button>
+            </div>
+          </div>
+          <div className="flex flex-col gap-3">
+            <div>
+              <b>💡 Link More Social Accounts</b>
+            </div>
+            <div>
+              Connect additional platforms (Twitter, Instagram, LinkedIn, etc.)
+              to publish simultaneously. This maximizes reach and ensures
+              consistent messaging across all your channels.
+            </div>
+            <div>
+              <Button>Link Accounts</Button>
+            </div>
+          </div>
+          <div className="flex flex-col gap-3">
+            <div>
+              {" "}
+              <b>💡Optimize Your Schedule</b>
+            </div>
+            <div>
+              Fine-tune your posting times based on when your audience is most
+              active. Better timing increases visibility and drives higher
+              engagement for your content.
+            </div>
+            <div>
+              <Button>Change Schedule</Button>
+            </div>
+          </div>
+        </Card>
+      </Card>
+    </div>
+  );
+};
+
+export default Page;

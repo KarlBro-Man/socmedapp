@@ -87,4 +87,29 @@ const Muted: React.FC<Props> = ({ className, children }) => {
   );
 };
 
-export { H1, H2, H3, H4, P, Lead, Large, Muted, Blockquote, InlineCode };
+const Tiny: React.FC<Props> = ({ className, children }) => {
+  return (
+    <p className={`text-sm text-secondary-text ${className}`}>{children}</p>
+  );
+};
+
+const CardLabel: React.FC<Props> = ({ className, children }) => {
+  return (
+    <div className={`text-[16px] font-semibold ${className}`}>{children}</div>
+  );
+};
+
+export {
+  H1,
+  H2,
+  H3,
+  H4,
+  P,
+  Lead,
+  Large,
+  Muted,
+  Blockquote,
+  InlineCode,
+  Tiny,
+  CardLabel,
+};

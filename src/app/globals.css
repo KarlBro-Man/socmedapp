@@ -50,6 +50,9 @@
   --background: #f4f7fa; /* soft white */
   --foreground: oklch(0.35 0 0); /* dark gray, not pure black */
 
+  /* Text */
+  --secondary-text: #4b5563;
+
   /* Cards / popovers */
   --card: #ffffff;
   --card-foreground: oklch(0.3 0 0);

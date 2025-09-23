@@ -11,39 +11,42 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-import { Calendar, CirclePlus, SquareUserRound } from "lucide-react";
+import {
+  Calendar,
+  CirclePlus,
+  SquareUserRound,
+  House,
+  BookDashed,
+  Rows4,
+  Users,
+  Settings,
+} from "lucide-react";
 
 import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "./ui/button";
-import { signOut } from "next-auth/react";
-import SignoutButton from "./SignoutButton";
+import { IoIosSend } from "react-icons/io";
+import { Large, Tiny } from "./ui/Typography";
+import { IoChevronDown } from "react-icons/io5";
 
 export function AppSidebar() {
   return (
     <Sidebar>
-      <SidebarHeader className="mb-3">
-        <SidebarMenu>
-          <SidebarMenuItem>
+      <SidebarHeader className="flex p-0">
+        <SidebarMenu className="flex w-full">
+          <SidebarMenuItem className="flex h-[100px] items-center px-2">
             <SidebarMenuButton asChild>
               <Link href="#">
-                <Avatar>
-                  <AvatarImage src="https://github.com/shadcn.png" />
-                  <AvatarFallback>CN</AvatarFallback>
-                </Avatar>
-                <span className="text-base font-semibold">Boopbeepdoobap</span>
+                <div className="flex flex-row gap-1 ">
+                  <IoIosSend size={32} className="text-primary" />
+                  <Large className="text-primary">Socmedapp</Large>
+                </div>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup>
-          <Button asChild>
-            <Link href="/dashboard">Create Post</Link>
-          </Button>
-        </SidebarGroup>
-        <SidebarGroup>
+      <hr />
+      <SidebarContent className="flex px-2">
+        {/* <SidebarGroup>
           <SidebarGroupLabel>Post Scheduling</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
@@ -71,13 +74,6 @@ export function AppSidebar() {
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarGroup>
-          <SidebarGroupLabel>Account Management</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link href="/dashboard/accounts">
@@ -86,13 +82,6 @@ export function AppSidebar() {
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarGroup>
-          <SidebarGroupLabel>Your Business</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link href="/dashboard/details">
@@ -103,10 +92,66 @@ export function AppSidebar() {
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
+        </SidebarGroup> */}
+        <SidebarGroup>
+          <SidebarGroupLabel>Overview</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="/dashboard/home">
+                    <House />
+                    <span>Dashboard</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="/dashboard/details">
+                    <BookDashed />
+                    <span>Draft Posts</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="/dashboard/details">
+                    <Rows4 />
+                    <span>Post Queue</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="/dashboard/details">
+                    <Users />
+                    <span>Social Accounts</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="/dashboard/details">
+                    <Settings />
+                    <span>Settings</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter>
-        <SignoutButton />
+      <SidebarFooter className="flex flex-col h-[120px] border-t px-6 py-2 items-baseline justify-center">
+        <Tiny>Account</Tiny>
+        <div className="flex flex-col gap-0 w-full">
+          <div className="flex flex-row items-center justify-between gap-2 w-full">
+            <Large className="text-[16px]">Boopbeepdoobap</Large>
+            <span>
+              <IoChevronDown />
+            </span>
+          </div>
+          <Tiny>email@gmail.com</Tiny>
+        </div>
       </SidebarFooter>
     </Sidebar>
   );
