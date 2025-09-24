@@ -16,7 +16,7 @@ const Header = async () => {
   const session = await getServerSession();
   return (
     <div>
-      <header className="flex flex-row py-4 px-10 w-full justify-between">
+      <header className="flex flex-row py-4 px-10 w-full justify-between bg-white">
         <div className="flex items-center ">
           <Link href="/">
             <span className="font-bold text-xl">Your Logo</span>

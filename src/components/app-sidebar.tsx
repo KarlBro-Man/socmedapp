@@ -115,7 +115,7 @@ export function AppSidebar() {
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link href="/dashboard/details">
+                  <Link href="/dashboard/queue">
                     <Rows4 />
                     <span>Post Queue</span>
                   </Link>
@@ -131,7 +131,7 @@ export function AppSidebar() {
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link href="/dashboard/details">
+                  <Link href="/dashboard/settings">
                     <Settings />
                     <span>Settings</span>
                   </Link>
