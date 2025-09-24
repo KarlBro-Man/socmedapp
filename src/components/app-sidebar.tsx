@@ -107,7 +107,7 @@ export function AppSidebar() {
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link href="/dashboard/details">
+                  <Link href="/dashboard/drafts">
                     <BookDashed />
                     <span>Draft Posts</span>
                   </Link>
@@ -123,7 +123,7 @@ export function AppSidebar() {
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link href="/dashboard/details">
+                  <Link href="/dashboard/socialaccounts">
                     <Users />
                     <span>Social Accounts</span>
                   </Link>

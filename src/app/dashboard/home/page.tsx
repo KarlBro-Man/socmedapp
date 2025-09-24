@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { CardLabel, Large } from "@/components/ui/Typography";
+import { CardLabel, H1, Large, Muted, Tiny } from "@/components/ui/Typography";
+import { CirclePlus } from "lucide-react";
+import { MdAddBox } from "react-icons/md";
 
 const Page = async () => {
   return (
@@ -8,9 +10,20 @@ const Page = async () => {
       <Card className="flex flex-col h-full pt-[32px] px-[32px]">
         <Large>Dashboard</Large>
         <div className="flex flex-row w-full gap-5">
-          <Card className="w-1/3 min-h-[146px]">Hello</Card>
-          <Card className="w-1/3 min-h-[146px]">Hello</Card>
-          <Card className="w-1/3 min-h-[146px]">Hello</Card>
+          <Card className="flex w-1/3 min-h-[146px] py-[16px] px-[24px] gap-2">
+            <CardLabel>Drafted posts:</CardLabel>
+            <H1 className="text-primary">12</H1>
+            <Tiny>Review them now</Tiny>
+          </Card>
+          <Card className="flex w-1/3 min-h-[146px] py-[16px] px-[24px] gap-2">
+            <CardLabel>Posts in queue:</CardLabel>
+            <H1 className=" text-primary">6</H1>
+            <Tiny>View Calendar</Tiny>
+          </Card>
+          <Card className="flex flex-col w-1/3 min-h-[146px] items-center justify-center gap-0">
+            <CardLabel className="text-primary">Create Manual Post</CardLabel>
+            <MdAddBox className="text-primary" size={54} />
+          </Card>
         </div>
         <Card className="flex flex-col px-[24px]">
           <CardLabel className="text-[16px]">Top posts this week</CardLabel>
