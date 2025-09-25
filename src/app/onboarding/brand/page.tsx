@@ -16,14 +16,26 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import React from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
-const page = () => {
+const Page = () => {
+  const router = useRouter();
+  const [brandName, setBrandName] = useState<string>("");
+  const [industry, setIndustry] = useState<string>("");
+  const [audience, setAudience] = useState<string>("");
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Submit");
+    const data = {
+      brandName,
+      industry,
+      audience,
+    };
+    console.log(data);
+    router.push("/onboarding/preference");
   };
   return (
     <div className="flex min-h-screen items-center justify-center">
@@ -51,6 +63,7 @@ const page = () => {
                 <Large>What’s the name of your business/brand?</Large>
               </label>
               <input
+                onChange={(e) => setBrandName(e.target.value)}
                 id="brandName"
                 type="text"
                 placeholder="e.g. Acme Co."
@@ -66,7 +79,7 @@ const page = () => {
               <label htmlFor="industry">
                 <Large>What industry are you in?</Large>
               </label>
-              <Select>
+              <Select value={industry} onValueChange={setIndustry}>
                 <SelectTrigger id="industry" className="w-[300px]">
                   <SelectValue placeholder="Select your industry" />
                 </SelectTrigger>
@@ -86,7 +99,7 @@ const page = () => {
               <label htmlFor="targetAudience">
                 <Large>Who is your target audience?</Large>
               </label>
-              <Select>
+              <Select value={audience} onValueChange={setAudience}>
                 <SelectTrigger id="targetAudience" className="w-[300px]">
                   <SelectValue placeholder="Select your audience" />
                 </SelectTrigger>
@@ -107,7 +120,8 @@ const page = () => {
         <CardFooter className="flex flex-row items-center justify-between">
           <Muted>You can update these details anytime in Settings.</Muted>
           <Button type="submit" form="brandForm">
-            <Link href="/onboarding/preference">Next</Link>
+            Next
+            {/* <Link href="/onboarding/preference">Next</Link> */}
           </Button>
         </CardFooter>
       </Card>
@@ -115,4 +129,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

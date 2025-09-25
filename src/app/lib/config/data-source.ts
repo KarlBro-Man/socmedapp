@@ -4,6 +4,7 @@ import { SocialMediaPlatform } from "../database/models/SocialMediaPlatform";
 import { UserSocialMediaAccount } from "../database/models/UserSocialMediaAccount";
 import { Post } from "../database/models/Post";
 import { CompanyDetails } from "../database/models/CompanyDetails";
+import { BrandDetails } from "../database/models/BrandDetails";
 
 const AppDataSource = new DataSource({
   type: "postgres",
@@ -20,6 +21,7 @@ const AppDataSource = new DataSource({
     UserSocialMediaAccount,
     Post,
     CompanyDetails,
+    BrandDetails,
   ],
   subscribers: [],
   migrations: [],

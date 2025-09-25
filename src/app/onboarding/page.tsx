@@ -3,7 +3,7 @@ import React from "react";
 
 const page = () => {
   if (true) {
-    redirect("/dashboard");
+    redirect("/onboarding/brand");
   }
   return <div>page</div>;
 };
