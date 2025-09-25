@@ -16,6 +16,7 @@ import type { Post } from "./Post";
 import { SocialMediaPlatform } from "./SocialMediaPlatform";
 import { CompanyDetails } from "./CompanyDetails";
 import { BrandDetails } from "./BrandDetails";
+import { Preference } from "./Preference";
 
 @Entity("users")
 export class User {
@@ -48,4 +49,7 @@ export class User {
 
   @OneToMany("BrandDetails", "user")
   brand_details?: BrandDetails[];
+
+  @OneToMany("Preference", "user")
+  preference?: Preference[];
 }

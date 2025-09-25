@@ -16,15 +16,45 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import React from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import axios from "axios";
 
-const page = () => {
-  const handleSubmit = (e) => {
+const Page = () => {
+  const [tone, setTone] = useState<string>();
+  const [length, setLength] = useState<string>();
+  const [contentFocus, setContentFocus] = useState<string[]>([]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const data = {
+      tone,
+      length,
+      contentFocus: contentFocus.toString(),
+    };
+
+    const response = await axios.post("/api/savePreferences", data);
+    console.log(response);
     console.log("Submit");
   };
+
+  const handleCheckBox = (value: string) => {
+    setContentFocus((prev) => {
+      if (prev.includes(value)) {
+        // Value is already checked. Must uncheck and remove
+        return prev.filter((item) => item !== value);
+      } else if (prev.length < 2) {
+        // Value not checked. Must add
+        // Previous is less than 2, add
+        return [...prev, value];
+      } else {
+        // Previous is more than 2. Dont do anything
+        return prev;
+      }
+    });
+  };
+
   return (
     <div className="flex min-h-screen items-center justify-center">
       <Card className="flex flex-col w-[985px] h-fit p-16">
@@ -42,7 +72,7 @@ const page = () => {
         <CardContent>
           <form
             className="flex flex-col gap-6"
-            id="brandForm"
+            id="preferenceForm"
             onSubmit={handleSubmit}
           >
             {/* Tone Field */}
@@ -51,6 +81,7 @@ const page = () => {
                 <Large>What tone do you want your posts to have?</Large>
               </label>
               <input
+                onChange={(e) => setTone(e.target.value)}
                 id="tone"
                 type="text"
                 placeholder="e.g. Professional, Friendly, Witty"
@@ -65,7 +96,7 @@ const page = () => {
               <label htmlFor="length">
                 <Large>How long should your posts usually be?</Large>
               </label>
-              <Select>
+              <Select value={length} onValueChange={setLength}>
                 <SelectTrigger id="length" className="w-[300px]">
                   <SelectValue placeholder="Select length" />
                 </SelectTrigger>
@@ -100,6 +131,8 @@ const page = () => {
                 ].map((option) => (
                   <div key={option.id} className="flex items-center gap-2">
                     <input
+                      onChange={() => handleCheckBox(option.id)}
+                      checked={contentFocus.includes(option.id)}
                       type="checkbox"
                       id={option.id}
                       name="content"
@@ -126,7 +159,7 @@ const page = () => {
             <Button>
               <Link href="/onboarding/brand">Back</Link>
             </Button>
-            <Button type="submit" form="brandForm">
+            <Button type="submit" form="preferenceForm">
               Finish Setup
             </Button>
           </div>
@@ -136,4 +169,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;
