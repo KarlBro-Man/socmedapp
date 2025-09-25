@@ -20,13 +20,14 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import axios from "axios";
 
 const Page = () => {
   const router = useRouter();
   const [brandName, setBrandName] = useState<string>("");
   const [industry, setIndustry] = useState<string>("");
   const [audience, setAudience] = useState<string>("");
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     console.log("Submit");
     const data = {
@@ -35,6 +36,9 @@ const Page = () => {
       audience,
     };
     console.log(data);
+    const response = await axios.post("/api/saveBrandDetails", data);
+
+    console.log("Response: ", response.data);
     router.push("/onboarding/preference");
   };
   return (

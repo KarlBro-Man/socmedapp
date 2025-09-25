@@ -21,7 +21,7 @@ export class BrandDetails {
   industry?: string;
 
   @Column({ type: "text", nullable: true })
-  target_customers?: string;
+  audience?: string;
 
   @CreateDateColumn()
   created_at?: Date;

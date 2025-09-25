@@ -1,4 +1,8 @@
+import { NextResponse } from "next/server";
 import { brandDetailsRepository } from "../repositories/branddetails.repository";
+import { BrandDetails } from "../database/models/BrandDetails";
+import { getServerSession } from "next-auth";
+import { userRepository } from "../repositories/user.repository";
 
 interface Details {
   brandName: string;
@@ -7,5 +11,47 @@ interface Details {
 }
 
 export class BrandDetailsService {
-  async saveBrandDetails(details: Details) {}
+  async saveBrandDetails(details: Details) {
+    // Validate if session is existing
+    const session = await getServerSession();
+    if (!session || !session.user?.name || !session.user?.email) {
+      return NextResponse.json(
+        { message: "No session testingers" },
+        { status: 400 }
+      );
+    }
+    try {
+      // Validate if user exists
+      const user = await userRepository.findOneBy({
+        username: session.user?.name,
+        email: session.user?.email,
+      });
+      if (!user) {
+        return NextResponse.json(
+          { message: "User not found" },
+          { status: 404 }
+        );
+      }
+
+      // Construct new brandDetails data
+      const brandDetails = new BrandDetails();
+      brandDetails.business_name = details.brandName;
+      brandDetails.industry = details.industry;
+      brandDetails.audience = details.audience;
+      brandDetails.user = user;
+
+      // Save
+      const response = await brandDetailsRepository.save(brandDetails);
+
+      return NextResponse.json(
+        { message: "Brand details saved", data: response },
+        { status: 201 }
+      );
+    } catch (e) {
+      return NextResponse.json(
+        { message: "Internal server error", error: e },
+        { status: 500 }
+      );
+    }
+  }
 }
