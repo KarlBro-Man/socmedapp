@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CardLabel, Large, Muted } from "@/components/ui/Typography";
+import axios from "axios";
 import { useState } from "react";
 
 interface BrandDetails {
@@ -21,17 +22,59 @@ interface BrandDetails {
 interface Preferences {
   tone?: string;
   length?: string;
-  contentFocus?: string;
+  contentFocus?: string[];
 }
 
 const Page = () => {
   const [brandDetails, setBrandDetails] = useState<BrandDetails>({});
   const [preferences, setPreferences] = useState<Preferences>({});
 
-  const handleSubmit = (e) => {
+  const handleContentFocus = (id) => {
+    setPreferences((prev) => {
+      const current = prev.contentFocus || [];
+
+      if (current.includes(id)) {
+        // Remove the item
+        return {
+          ...prev,
+          contentFocus: current.filter((item) => item !== id),
+        };
+      } else if (current.length < 2) {
+        // Add the item if less than 2
+        return {
+          ...prev,
+          contentFocus: [...current, id],
+        };
+      } else {
+        // Already 2 selected, do nothing
+        return prev;
+      }
+    });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     console.log("Submit");
-    console.log(brandDetails);
+    const brandDetailsData = brandDetails;
+    const preferencesData = {
+      ...preferences,
+      contentFocus: preferences.contentFocus?.join(",") || "",
+    };
+
+    console.log(brandDetailsData);
+    console.log(preferencesData);
+
+    const brandDetailsResponse = await axios.post(
+      "/api/saveBrandDetails",
+      brandDetailsData
+    );
+    const preferencesResponse = await axios.post(
+      "/api/savePreferences",
+      preferencesData
+    );
+
+    console.log(brandDetailsResponse.data);
+    console.log(preferencesResponse.data);
   };
   return (
     <div className="flex flex-col min-h-screen px-[24px] py-[32px]">
@@ -152,6 +195,12 @@ const Page = () => {
                   </CardLabel>
                 </label>
                 <input
+                  onChange={(e) =>
+                    setPreferences((prev) => ({
+                      ...prev,
+                      tone: e.target.value,
+                    }))
+                  }
                   id="tone"
                   type="text"
                   placeholder="e.g. Professional, Friendly, Witty"
@@ -167,7 +216,12 @@ const Page = () => {
                     How long should your posts usually be?
                   </CardLabel>
                 </label>
-                <Select>
+                <Select
+                  value={preferences.length}
+                  onValueChange={(value) =>
+                    setPreferences((prev) => ({ ...prev, length: value }))
+                  }
+                >
                   <SelectTrigger id="length" className="w-[300px]">
                     <SelectValue placeholder="Select length" />
                   </SelectTrigger>
@@ -205,6 +259,10 @@ const Page = () => {
                   ].map((option) => (
                     <div key={option.id} className="flex items-center gap-2">
                       <input
+                        onChange={() => handleContentFocus(option.id)}
+                        checked={
+                          preferences.contentFocus?.includes(option.id) ?? false
+                        }
                         type="checkbox"
                         id={option.id}
                         name="content"
