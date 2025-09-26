@@ -28,6 +28,13 @@ interface Preferences {
 const Page = () => {
   const [brandDetails, setBrandDetails] = useState<BrandDetails>({});
   const [preferences, setPreferences] = useState<Preferences>({});
+  const [postInterval, setPostInterval] = useState<string>();
+  const [draftQuantity, setdraftQuantity] = useState<string>();
+  const [timeSlot, setTimeSlot] = useState<string>();
+  const [smartSchedulingOpt, setSmartSchedulingOpt] = useState<string>("false");
+  const [notifNewPost, setNotifNewPost] = useState();
+  const [notifFailedPost, setNotifFailedPost] = useState();
+  const [notifNewDraft, setNotifNewDraf] = useState();
 
   const handleContentFocus = (id) => {
     setPreferences((prev) => {
@@ -294,6 +301,7 @@ const Page = () => {
                   <CardLabel className="text-secondary">Interval</CardLabel>
                 </label>
                 <input
+                  onChange={(e) => setPostInterval(e.target.value)}
                   id="brandName"
                   type="text"
                   placeholder="e.g. Acme Co."
@@ -310,6 +318,7 @@ const Page = () => {
                   </CardLabel>
                 </label>
                 <input
+                  onChange={(e) => setdraftQuantity(e.target.value)}
                   id="brandName"
                   type="text"
                   placeholder="e.g. Acme Co."
@@ -332,6 +341,7 @@ const Page = () => {
                   <CardLabel className="text-secondary">Timeslots</CardLabel>
                 </label>
                 <input
+                  onChange={(e) => setTimeSlot(e.target.value)}
                   id="brandName"
                   type="text"
                   placeholder="e.g. Acme Co."
@@ -343,10 +353,10 @@ const Page = () => {
               </div>
               <div className="flex flex-row gap-2">
                 <input
+                  value={smartSchedulingOpt}
                   type="checkbox"
                   id="smartscheduling"
                   name="content"
-                  value="true"
                   className="h-4 w-4 rounded border-gray-300 text-primary 
                                    focus:ring-2 focus:ring-ring focus:ring-offset-2"
                 />
