@@ -33,6 +33,25 @@ export class BrandDetailsService {
         );
       }
 
+      const userId = user.id;
+
+      // Search if brandDetails exists for user
+      const dbDetails = await brandDetailsRepository.findOneBy({
+        user: { id: userId },
+      });
+
+      if (dbDetails) {
+        dbDetails.business_name = details.brandName;
+        dbDetails.industry = details.industry;
+        dbDetails.audience = details.audience;
+        dbDetails.user = user;
+        const response = await brandDetailsRepository.save(dbDetails);
+        return NextResponse.json(
+          { message: "Brand Details Updated", data: response },
+          { status: 200 }
+        );
+      }
+
       // Construct new brandDetails data
       const brandDetails = new BrandDetails();
       brandDetails.business_name = details.brandName;

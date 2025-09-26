@@ -54,7 +54,7 @@ const Header = async () => {
         ) : (
           <div className="flex flex-row items-center justify-between gap-3">
             <Button size="sm">
-              <Link href="/dashboard">Go to dashboard</Link>
+              <Link href="/dashboard/home">Go to dashboard</Link>
             </Button>
           </div>
         )}
