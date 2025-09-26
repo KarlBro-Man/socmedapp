@@ -10,8 +10,29 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CardLabel, Large, Muted } from "@/components/ui/Typography";
+import { useState } from "react";
+
+interface BrandDetails {
+  brandName?: string;
+  industry?: string;
+  audience?: string;
+}
+
+interface Preferences {
+  tone?: string;
+  length?: string;
+  contentFocus?: string;
+}
 
 const Page = () => {
+  const [brandDetails, setBrandDetails] = useState<BrandDetails>({});
+  const [preferences, setPreferences] = useState<Preferences>({});
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Submit");
+    console.log(brandDetails);
+  };
   return (
     <div className="flex flex-col min-h-screen px-[24px] py-[32px]">
       <Card className="flex flex-col min-h-full pt-[32px] px-[32px]">
@@ -22,8 +43,9 @@ const Page = () => {
             posts aligned with your brand
           </Muted>
         </div>
-        <form id="settingsForm">
+        <form id="settingsForm" onSubmit={handleSubmit}>
           <div className="flex flex-col gap-8">
+            {/* Brand Details Section*/}
             <Card className="flex flex-col px-[32px] w-4/7">
               <div>
                 <Large className="text-[18px] text-secondary">
@@ -31,6 +53,7 @@ const Page = () => {
                 </Large>
                 <Muted>How often should AI draft posts for you?</Muted>
               </div>
+              {/* Brand Name Field*/}
               <div className="flex flex-col gap-2">
                 <label htmlFor="brandName">
                   <CardLabel className="text-secondary">
@@ -38,6 +61,12 @@ const Page = () => {
                   </CardLabel>
                 </label>
                 <input
+                  onChange={(e) =>
+                    setBrandDetails((prev) => ({
+                      ...prev,
+                      brandName: e.target.value,
+                    }))
+                  }
                   id="brandName"
                   type="text"
                   placeholder="e.g. Acme Co."
@@ -54,7 +83,12 @@ const Page = () => {
                     What industry are you in?
                   </CardLabel>
                 </label>
-                <Select>
+                <Select
+                  value={brandDetails.industry}
+                  onValueChange={(value) =>
+                    setBrandDetails((prev) => ({ ...prev, industry: value }))
+                  }
+                >
                   <SelectTrigger id="industry" className="w-[300px]">
                     <SelectValue placeholder="Select your industry" />
                   </SelectTrigger>
@@ -76,7 +110,12 @@ const Page = () => {
                     Who is your target audience?
                   </CardLabel>
                 </label>
-                <Select>
+                <Select
+                  value={brandDetails.audience}
+                  onValueChange={(value) =>
+                    setBrandDetails((prev) => ({ ...prev, audience: value }))
+                  }
+                >
                   <SelectTrigger id="targetAudience" className="w-[300px]">
                     <SelectValue placeholder="Select your audience" />
                   </SelectTrigger>
@@ -93,6 +132,8 @@ const Page = () => {
                 </Select>
               </div>
             </Card>
+
+            {/* Preference Section */}
             <Card className="flex flex-col px-[32px] w-4/7">
               <div>
                 <Large className="text-[18px] text-secondary">
@@ -318,7 +359,7 @@ const Page = () => {
             </Card>
           </div>
           <br />
-          <Button>Save</Button>
+          <Button type="submit">Save</Button>
         </form>
       </Card>
     </div>
