@@ -33,7 +33,28 @@ export class PreferenceService {
         );
       }
 
-      // Construct new brandDetails data
+      // Find existing preference data for user
+      const userId = user.id;
+      const dbPreference = await preferenceRepository.findOneBy({
+        user: { id: userId },
+      });
+
+      // Apply update if already existing
+      if (dbPreference) {
+        dbPreference.tone = details.tone;
+        dbPreference.length = details.length;
+        dbPreference.content_focus = details.contentFocus;
+        dbPreference.user = user;
+
+        const response = await preferenceRepository.save(dbPreference);
+
+        return NextResponse.json(
+          { message: "Preferences Updated", data: response },
+          { status: 200 }
+        );
+      }
+
+      // Construct new preference data
       const preferences = new Preference();
       preferences.tone = details.tone;
       preferences.length = details.length;
