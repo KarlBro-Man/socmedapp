@@ -17,6 +17,7 @@ import { SocialMediaPlatform } from "./SocialMediaPlatform";
 import { CompanyDetails } from "./CompanyDetails";
 import { BrandDetails } from "./BrandDetails";
 import { Preference } from "./Preference";
+import { GeneralSetting } from "./GeneralSetting";
 
 @Entity("users")
 export class User {
@@ -52,4 +53,7 @@ export class User {
 
   @OneToMany("Preference", "user")
   preference?: Preference[];
+
+  @OneToMany("GeneralSetting", "user")
+  settings?: GeneralSetting[];
 }
