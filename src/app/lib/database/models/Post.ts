@@ -10,6 +10,14 @@ import {
 import type { User } from "./User";
 import type { SocialMediaPlatform } from "./SocialMediaPlatform";
 
+export enum PostStatus {
+  DRAFT = "draft",
+  APPROVED = "approved",
+  SCHEDULED = "scheduled",
+  POSTED = "posted",
+  FAILED = "failed", // optional, for when posting via cron fails
+}
+
 @Entity("posts")
 export class Post {
   @PrimaryGeneratedColumn()
@@ -18,10 +26,10 @@ export class Post {
   @Column({ type: "text" })
   content?: string;
 
-  @Column({ type: "varchar", default: "pending" })
-  status?: string;
+  @Column({ type: "enum", enum: PostStatus, default: PostStatus.DRAFT })
+  status?: PostStatus;
 
-  @Column({ type: "timestamp" })
+  @Column({ type: "timestamp", nullable: true })
   scheduled_at?: Date;
 
   @Column({ type: "timestamp", nullable: true })
