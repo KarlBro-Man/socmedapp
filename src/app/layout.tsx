@@ -11,7 +11,7 @@ export default async function RootLayout({
     <html lang="en">
       <body>
         <Providers>{children}</Providers>
-        <Toaster position="top-center" />
+        <Toaster position="top-right" />
       </body>
     </html>
   );

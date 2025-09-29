@@ -12,6 +12,7 @@ import {
 import { CardLabel, Large, Muted } from "@/components/ui/Typography";
 import axios from "axios";
 import { useState } from "react";
+import { toast } from "sonner";
 
 interface BrandDetails {
   brandName?: string;
@@ -31,10 +32,10 @@ const Page = () => {
   const [postInterval, setPostInterval] = useState<string>();
   const [draftQuantity, setdraftQuantity] = useState<string>();
   const [timeSlot, setTimeSlot] = useState<string>();
-  const [smartSchedulingOpt, setSmartSchedulingOpt] = useState<string>("false");
-  const [notifNewPost, setNotifNewPost] = useState();
-  const [notifFailedPost, setNotifFailedPost] = useState();
-  const [notifNewDraft, setNotifNewDraf] = useState();
+  const [smartSchedulingOpt, setSmartSchedulingOpt] = useState<boolean>(false);
+  const [notifNewPost, setNotifNewPost] = useState<boolean>(false);
+  const [notifFailedPost, setNotifFailedPost] = useState<boolean>(false);
+  const [notifNewDraft, setNotifNewDraft] = useState<boolean>(false);
 
   const handleContentFocus = (id) => {
     setPreferences((prev) => {
@@ -70,6 +71,13 @@ const Page = () => {
 
     console.log(brandDetailsData);
     console.log(preferencesData);
+    console.log(postInterval);
+    console.log(draftQuantity);
+    console.log(timeSlot);
+    console.log(smartSchedulingOpt);
+    console.log(notifNewPost);
+    console.log(notifFailedPost);
+    console.log(notifNewDraft);
 
     const brandDetailsResponse = await axios.post(
       "/api/saveBrandDetails",
@@ -82,6 +90,10 @@ const Page = () => {
 
     console.log(brandDetailsResponse.data);
     console.log(preferencesResponse.data);
+    toast("Settings updated", {
+      description: "All your changes have been saved successfully.",
+      duration: 4000,
+    });
   };
   return (
     <div className="flex flex-col min-h-screen px-[24px] py-[32px]">
@@ -353,7 +365,12 @@ const Page = () => {
               </div>
               <div className="flex flex-row gap-2">
                 <input
-                  value={smartSchedulingOpt}
+                  onChange={() =>
+                    setSmartSchedulingOpt((prev) =>
+                      prev === false ? true : false
+                    )
+                  }
+                  checked={smartSchedulingOpt}
                   type="checkbox"
                   id="smartscheduling"
                   name="content"
@@ -377,15 +394,20 @@ const Page = () => {
               <div className="flex flex-col gap-4">
                 <div className="flex flex-row gap-2">
                   <input
+                    onChange={() =>
+                      setNotifNewDraft((prev) =>
+                        prev === false ? true : false
+                      )
+                    }
                     type="checkbox"
-                    id="smartscheduling"
+                    id="notifDraftPost"
                     name="content"
-                    value="true"
+                    checked={notifNewDraft}
                     className="h-4 w-4 rounded border-gray-300 text-primary 
                                    focus:ring-2 focus:ring-ring focus:ring-offset-2"
                   />
                   <label
-                    htmlFor="smartscheduling "
+                    htmlFor="notifDraftPost "
                     className="text-sm text-secondary"
                   >
                     Notify when a new drafted post has been created
@@ -393,15 +415,18 @@ const Page = () => {
                 </div>
                 <div className="flex flex-row gap-2">
                   <input
+                    onChange={() =>
+                      setNotifNewPost((prev) => (prev === false ? true : false))
+                    }
                     type="checkbox"
-                    id="smartscheduling"
+                    id="notifPublished"
                     name="content"
-                    value="true"
+                    checked={notifNewPost}
                     className="h-4 w-4 rounded border-gray-300 text-primary 
                                    focus:ring-2 focus:ring-ring focus:ring-offset-2"
                   />
                   <label
-                    htmlFor="smartscheduling "
+                    htmlFor="notifPublished "
                     className="text-sm text-secondary"
                   >
                     Notify when scheduled post is published
@@ -409,15 +434,20 @@ const Page = () => {
                 </div>
                 <div className="flex flex-row gap-2">
                   <input
+                    onChange={() =>
+                      setNotifFailedPost((prev) =>
+                        prev === false ? true : false
+                      )
+                    }
                     type="checkbox"
-                    id="smartscheduling"
+                    id="notifFailedPublish"
                     name="content"
-                    value="true"
+                    checked={notifFailedPost}
                     className="h-4 w-4 rounded border-gray-300 text-primary 
                                    focus:ring-2 focus:ring-ring focus:ring-offset-2"
                   />
                   <label
-                    htmlFor="smartscheduling "
+                    htmlFor="notifFailedPublish "
                     className="text-sm text-secondary"
                   >
                     Notify on failed publish
