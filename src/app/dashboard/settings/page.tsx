@@ -87,9 +87,22 @@ const Page = () => {
       "/api/savePreferences",
       preferencesData
     );
+    const generalSettingsResponse = await axios.post(
+      "/api/saveGeneralSettings",
+      {
+        postInterval: postInterval,
+        draftQuantity: draftQuantity,
+        timeSlot: timeSlot,
+        smartSchedulingOpt: smartSchedulingOpt,
+        notifNewPost: notifNewPost,
+        notifFailedPost: notifFailedPost,
+        notifNewDraft: notifNewDraft,
+      }
+    );
 
     console.log(brandDetailsResponse.data);
     console.log(preferencesResponse.data);
+    console.log(generalSettingsResponse.data);
     toast("Settings updated", {
       description: "All your changes have been saved successfully.",
       duration: 4000,
