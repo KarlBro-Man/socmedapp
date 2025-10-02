@@ -11,8 +11,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import { CardLabel, Large, P } from "@/components/ui/Typography";
 import axios from "axios";
+import Preview from "@/components/Preview";
 
 interface Post {
   content: string;
@@ -123,6 +131,23 @@ const Page = () => {
 
           <Card className="flex border w-2/3 px-[24px]">
             <CardLabel>Results</CardLabel>
+            <div className="w-full overflow-hidden">
+              <Carousel className="w-full">
+                <CarouselContent className="-ml-2 flex-nowrap">
+                  <CarouselItem className="pl-2 shrink-0">
+                    <Preview>First Draft...</Preview>
+                  </CarouselItem>
+                  <CarouselItem className="pl-2 shrink-0">
+                    <Preview>Second Draft...</Preview>
+                  </CarouselItem>
+                  <CarouselItem className="pl-2 shrink-0">
+                    <Preview>Third Draft...</Preview>
+                  </CarouselItem>
+                </CarouselContent>
+                <CarouselPrevious />
+                <CarouselNext />
+              </Carousel>
+            </div>
           </Card>
         </div>
       </Card>
