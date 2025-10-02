@@ -24,7 +24,7 @@ const Page = async () => {
   return (
     <div className="flex flex-col h-screen px-[24px] py-[32px]">
       <Card className="flex flex-col min-h-full pt-[32px] px-[32px]">
-        <Large>Draft Posts</Large>
+        <Large>Saved Drafts</Large>
         <div className="flex flex-row w-full gap-4 flex-1">
           <div className="flex flex-col min-h-full w-11/20">
             <DataTable columns={columns} data={data} />
