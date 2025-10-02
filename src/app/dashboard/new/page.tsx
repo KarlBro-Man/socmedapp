@@ -12,19 +12,40 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CardLabel, Large, P } from "@/components/ui/Typography";
+import axios from "axios";
+
+interface Post {
+  content: string;
+}
 
 const Page = () => {
   const [topic, setTopic] = useState("");
   const [numVersions, setNumVersions] = useState("1");
   const [file, setFile] = useState<File | null>(null);
+  const [results, setResults] = useState<Post[]>([]);
+  const [loading, setLoading] = useState<Boolean>(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    setLoading(true);
     e.preventDefault();
     console.log({
       topic,
       numVersions,
       file,
     });
+
+    try {
+      const response = await axios.post("/api/generateDrafts", {
+        topic: topic,
+        numVersions: numVersions,
+      });
+
+      console.log("Response: ", response.data);
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
