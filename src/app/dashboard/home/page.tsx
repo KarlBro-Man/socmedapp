@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CardLabel, H1, Large, Muted, Tiny } from "@/components/ui/Typography";
 import { CirclePlus } from "lucide-react";
+import Link from "next/link";
 import { MdAddBox } from "react-icons/md";
 
 const Page = async () => {
@@ -20,9 +21,15 @@ const Page = async () => {
             <H1 className=" text-primary">6</H1>
             <Tiny>View Calendar</Tiny>
           </Card>
+
           <Card className="flex flex-col w-1/3 min-h-[146px] items-center justify-center gap-0">
-            <CardLabel className="text-primary">Create Manual Post</CardLabel>
-            <MdAddBox className="text-primary" size={54} />
+            <Link
+              href="/dashboard/createpost"
+              className="flex flex-col items-center justify-center gap-0"
+            >
+              <CardLabel className="text-primary">Create Manual Post</CardLabel>
+              <MdAddBox className="text-primary" size={54} />
+            </Link>
           </Card>
         </div>
         <Card className="flex flex-col px-[24px]">
