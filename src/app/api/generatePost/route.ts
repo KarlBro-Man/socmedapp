@@ -4,6 +4,7 @@ import { chatModel } from "@/app/lib/chatModel/model";
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 import { SystemMessage, HumanMessage } from "@langchain/core/messages";
+
 export async function POST(req: Request) {
   const { prompt } = await req.json();
   console.log("function starting");

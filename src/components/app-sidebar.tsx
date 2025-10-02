@@ -26,6 +26,7 @@ import Link from "next/link";
 import { IoIosSend } from "react-icons/io";
 import { Large, Tiny } from "./ui/Typography";
 import { IoChevronDown } from "react-icons/io5";
+import { Button } from "./ui/button";
 
 export function AppSidebar() {
   return (
@@ -45,7 +46,7 @@ export function AppSidebar() {
         </SidebarMenu>
       </SidebarHeader>
       <hr />
-      <SidebarContent className="flex px-2">
+      <SidebarContent className="flex px-2 pt-6">
         {/* <SidebarGroup>
           <SidebarGroupLabel>Post Scheduling</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -93,6 +94,9 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup> */}
+        <Button asChild>
+          <Link href="/dashboard/new">Create Drafts</Link>
+        </Button>
         <SidebarGroup>
           <SidebarGroupLabel>Overview</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -109,7 +113,7 @@ export function AppSidebar() {
                 <SidebarMenuButton asChild>
                   <Link href="/dashboard/drafts">
                     <BookDashed />
-                    <span>Draft Posts</span>
+                    <span>Saved Drafts</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
