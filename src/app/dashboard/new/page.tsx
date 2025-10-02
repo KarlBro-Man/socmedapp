@@ -21,9 +21,11 @@ import {
 import { CardLabel, Large, P } from "@/components/ui/Typography";
 import axios from "axios";
 import Preview from "@/components/Preview";
+import { Results } from "@/components/Results";
 
 interface Post {
   content: string;
+  id: number;
 }
 
 const Page = () => {
@@ -31,7 +33,7 @@ const Page = () => {
   const [numVersions, setNumVersions] = useState("1");
   const [file, setFile] = useState<File | null>(null);
   const [results, setResults] = useState<Post[]>([]);
-  const [loading, setLoading] = useState<Boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     setLoading(true);
@@ -49,6 +51,8 @@ const Page = () => {
       });
 
       console.log("Response: ", response.data);
+
+      setResults(response.data.data);
     } catch (e) {
       console.log(e);
     } finally {
@@ -124,30 +128,33 @@ const Page = () => {
 
               {/* Submit button */}
               <div className="mt-auto flex justify-end">
-                <Button type="submit">Create Drafts</Button>
+                <Button
+                  type="submit"
+                  disabled={loading} // disable when loading is true
+                >
+                  {loading ? "Creating..." : "Create Drafts"}
+                </Button>
               </div>
             </form>
           </Card>
 
           <Card className="flex border w-2/3 px-[24px]">
             <CardLabel>Results</CardLabel>
-            <div className="w-full overflow-hidden">
-              <Carousel className="w-full">
-                <CarouselContent className="-ml-2 flex-nowrap">
-                  <CarouselItem className="pl-2 shrink-0">
-                    <Preview>First Draft...</Preview>
-                  </CarouselItem>
-                  <CarouselItem className="pl-2 shrink-0">
-                    <Preview>Second Draft...</Preview>
-                  </CarouselItem>
-                  <CarouselItem className="pl-2 shrink-0">
-                    <Preview>Third Draft...</Preview>
-                  </CarouselItem>
-                </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
-              </Carousel>
-            </div>
+            {results.length > 0 ? (
+              <Results items={results} />
+            ) : loading === false ? (
+              <div className="flex flex-col items-center justify-center w-full h-full">
+                <P className="text-gray-400">
+                  No results yet. Create drafts to see them here.
+                </P>
+              </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center w-full h-full">
+                <P className="text-gray-400">
+                  Creating your drafts. Please wait a moment...
+                </P>
+              </div>
+            )}
           </Card>
         </div>
       </Card>

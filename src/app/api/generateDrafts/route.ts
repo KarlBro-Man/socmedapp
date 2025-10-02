@@ -48,7 +48,11 @@ export async function POST(req: Request) {
     );
 
     // Loop through number of versions to create
-    const results: string[] = [];
+    interface Post {
+      content: string;
+      id: number;
+    }
+    const results: Post[] = [];
 
     for (let i = 0; i < numVersions; i++) {
       console.log("Version ", i + 1);
@@ -56,7 +60,9 @@ export async function POST(req: Request) {
       const messages = [systemMessage, new HumanMessage(`Topic: ${topic}`)];
       // Invoking the prompt
       const res = await chatModel.invoke(messages);
-      results.push(res.content as string);
+      const content = res.content as string;
+      const post = { content: content, id: i + 1 };
+      results.push(post);
       console.log(res.content);
     }
 
