@@ -24,7 +24,7 @@ const Page = async () => {
 
           <Card className="flex flex-col w-1/3 min-h-[146px] items-center justify-center gap-0">
             <Link
-              href="/dashboard/createpost"
+              href="/dashboard/new"
               className="flex flex-col items-center justify-center gap-0"
             >
               <CardLabel className="text-primary">Create Manual Post</CardLabel>
