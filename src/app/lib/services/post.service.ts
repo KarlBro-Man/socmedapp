@@ -58,6 +58,60 @@ export class PostService {
     }
   }
 
+  async getDraftPosts() {
+    try {
+      const session = await getServerSession();
+
+      const email = session?.user?.email;
+      const name = session?.user?.name;
+      if (!session || !email || !name) {
+        return NextResponse.json(
+          { message: "Unauthorized Request" },
+          { status: 401 }
+        );
+      }
+      const user = await userRepository.findOneByOrFail({
+        email: email,
+        username: name,
+      });
+
+      const userID = user.id;
+      const posts = await postRepository.find({
+        where: {
+          user: { id: userID },
+          status: PostStatus.DRAFT,
+        },
+        select: {
+          id: true,
+          content: true,
+          created_at: true,
+        },
+      });
+      console.log("POSTS: ", posts);
+
+      const formattedPosts = posts.map((post) => ({
+        ...post,
+        created_at: post.created_at
+          ? new Date(post.created_at).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+            })
+          : "", // fallback if created_at is undefined
+      }));
+
+      return NextResponse.json(
+        { message: "Draft Posts found", data: formattedPosts },
+        { status: 201 }
+      );
+    } catch (e) {
+      return NextResponse.json(
+        { message: "Internal server error", error: e },
+        { status: 500 }
+      );
+    }
+  }
+
   async saveDraftPost(draftPost: DraftPostDTO) {
     try {
       const session = await getServerSession();

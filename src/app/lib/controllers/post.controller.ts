@@ -15,4 +15,8 @@ export class PostController {
   async saveDraftPost(draftPost: DraftPostDTO) {
     return await postService.saveDraftPost(draftPost);
   }
+
+  async getDraftPosts() {
+    return await postService.getDraftPosts();
+  }
 }

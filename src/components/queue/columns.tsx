@@ -23,16 +23,18 @@ export type Post = {
 
 export const columns: ColumnDef<Post>[] = [
   {
-    accessorKey: "platform",
-    header: "Platform",
+    accessorKey: "content",
+    header: "Content",
+    cell: ({ row }) => {
+      const content = row.getValue("content") as string;
+      const truncated =
+        content.length > 10 ? content.substring(0, 50) + "..." : content;
+      return <span>{truncated}</span>;
+    },
   },
   {
-    accessorKey: "title",
-    header: "Title",
-  },
-  {
-    accessorKey: "date",
-    header: "Date",
+    accessorKey: "created_at",
+    header: "Date Saved",
   },
   {
     id: "actions",
