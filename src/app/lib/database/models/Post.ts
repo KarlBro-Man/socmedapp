@@ -35,7 +35,7 @@ export class Post {
   @Column({ type: "timestamp", nullable: true })
   posted_at?: Date;
 
-  @Column()
+  @Column({ nullable: true })
   social_media_platform?: string;
 
   @CreateDateColumn()

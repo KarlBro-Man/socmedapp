@@ -1,6 +1,8 @@
+import { PostStatus } from "../database/models/Post";
+
 export class ScheduledPostDTO {
   content?: string;
-  status?: string;
+  status?: PostStatus;
   scheduledAt?: Date;
   createdAt?: Date;
   socialMediaPlatform?: string;

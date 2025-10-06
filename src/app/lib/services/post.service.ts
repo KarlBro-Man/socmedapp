@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { postRepository } from "../repositories/post.repository";
 import { ScheduledPostDTO } from "../dtos/scheduledpost-request.dto";
-import { Post } from "../database/models/Post";
+import { Post, PostStatus } from "../database/models/Post";
 import { User } from "../database/models/User";
 import { userRepository } from "../repositories/user.repository";
 import { getServerSession } from "next-auth";
 import { error } from "console";
+import { DraftPostDTO } from "../dtos/draftpost-request.dto";
 
 export class PostService {
   async saveScheduledPost(scheduledPost: ScheduledPostDTO) {
@@ -52,6 +53,52 @@ export class PostService {
     } catch (e) {
       return NextResponse.json(
         { message: "Internal server error", error: e },
+        { status: 500 }
+      );
+    }
+  }
+
+  async saveDraftPost(draftPost: DraftPostDTO) {
+    try {
+      const session = await getServerSession();
+
+      const email = session?.user?.email;
+      const name = session?.user?.name;
+
+      if (!session || !email || !name) {
+        return NextResponse.json(
+          { message: "Unauthorized Request" },
+          { status: 401 }
+        );
+      }
+
+      if (!draftPost.content?.trim()) {
+        return NextResponse.json(
+          { message: "Post content cannot be empty" },
+          { status: 400 }
+        );
+      }
+      const user = await userRepository.findOneByOrFail({
+        email: email,
+        username: name,
+      });
+
+      const post = new Post();
+      post.content = draftPost.content;
+      post.status = PostStatus.DRAFT;
+      post.user = user;
+
+      console.log("post: ", post);
+
+      const response = await postRepository.save(post);
+
+      return NextResponse.json(
+        { message: "Draft post saved successfully", data: response },
+        { status: 201 }
+      );
+    } catch (e) {
+      return NextResponse.json(
+        { message: "Internal Server Error" },
         { status: 500 }
       );
     }
