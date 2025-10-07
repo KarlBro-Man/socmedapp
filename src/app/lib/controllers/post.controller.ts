@@ -19,6 +19,11 @@ export class PostController {
   async getDraftPosts() {
     return await postService.getDraftPosts();
   }
+
+  async getApprovedPosts() {
+    return await postService.getApprovedPosts();
+  }
+
   async approvePost(id: number) {
     return await postService.approvePost(id);
   }
