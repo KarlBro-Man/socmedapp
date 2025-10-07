@@ -6,9 +6,13 @@ import { DataTable } from "@/components/queue/data-table";
 import { Card } from "@/components/ui/card";
 import { CardLabel, Large } from "@/components/ui/Typography";
 import axios from "axios";
+import LinkedInPreview from "@/components/previews/LinkedInPreview";
 
 export default function Page() {
   const [data, setData] = useState<Post[]>([]);
+  const [preview, setPreview] = useState<string>(
+    "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
+  );
 
   useEffect(() => {
     async function getData() {
@@ -23,16 +27,17 @@ export default function Page() {
   }, []);
 
   return (
-    <div className="flex flex-col h-screen px-[24px] py-[32px]">
-      <Card className="flex flex-col pt-[32px] px-[32px] h-full">
+    <div className="flex flex-col min-h-screen px-[24px] py-[32px]">
+      <Card className="flex flex-col pt-[32px] px-[32px] ">
         <Large>Saved Drafts</Large>
-        <div className="flex flex-row w-full gap-4 min-h-full items-start">
-          <div className="flex flex-col h-auto w-11/20">
-            <DataTable columns={columns} data={data} />
+        <div className="flex flex-row w-full gap-4 items-start">
+          <div className="flex flex-col  w-11/20">
+            <DataTable columns={columns} data={data} setPreview={setPreview} />
           </div>
-          <div className="flex h-full w-9/20 pb-20">
+          <div className="flex min-h-[600px] h-auto w-9/20">
             <Card className="flex flex-col px-[24px] w-full">
-              <CardLabel className="text-[16px]">Top posts this week</CardLabel>
+              <CardLabel className="text-[16px]">Post Preview</CardLabel>
+              <LinkedInPreview content={preview} />
             </Card>
           </div>
         </div>
