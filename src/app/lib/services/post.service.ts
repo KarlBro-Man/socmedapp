@@ -157,4 +157,30 @@ export class PostService {
       );
     }
   }
+
+  async approvePost(id: number) {
+    try {
+      const dbPost = await postRepository.findOneBy({ id });
+
+      if (!dbPost) {
+        return NextResponse.json(
+          { message: "Post not found" },
+          { status: 404 }
+        );
+      }
+
+      dbPost.status = PostStatus.APPROVED;
+      const response = await postRepository.save(dbPost);
+
+      return NextResponse.json(
+        { message: "Post successfully approved", data: response },
+        { status: 200 }
+      );
+    } catch (e) {
+      return NextResponse.json(
+        { message: "Internal Server Error" },
+        { status: 500 }
+      );
+    }
+  }
 }

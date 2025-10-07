@@ -27,12 +27,14 @@ interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
   setPreview?: (value: string) => void; // optional setter
+  setSelectedPost?: (value: TData) => void; // optional setter
 }
 
 export function DataTable<TData, TValue>({
   columns,
   data,
-  setPreview, // 👈 receive it here
+  setPreview,
+  setSelectedPost,
 }: DataTableProps<TData, TValue>) {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
@@ -96,6 +98,10 @@ export function DataTable<TData, TValue>({
                   onClick={() => {
                     if (setPreview) {
                       setPreview(row.getValue("content"));
+                    }
+
+                    if (setSelectedPost) {
+                      setSelectedPost(row.original);
                     }
                   }}
                 >
