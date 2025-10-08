@@ -76,6 +76,7 @@ export class PostService {
       });
 
       const userID = user.id;
+      console.log("UserID: ", userID);
       const posts = await postRepository.find({
         where: {
           user: { id: userID },

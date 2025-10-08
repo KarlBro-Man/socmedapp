@@ -9,12 +9,25 @@ import axios from "axios";
 import LinkedInPreview from "@/components/previews/LinkedInPreview";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { CalendarIcon, ChevronDownIcon } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 
 export default function Page() {
   const [data, setData] = useState<Post[]>([]);
   const [preview, setPreview] = useState<string>("");
   const [selectedPost, setSelectedPost] = useState<Post>();
   const [refresh, setRefresh] = useState<boolean>(false);
+  const [date, setDate] = React.useState<Date>();
+  const [open, setOpen] = React.useState(false);
+  const [time, setTime] = useState("00:00:00");
 
   useEffect(() => {
     async function getData() {
@@ -72,7 +85,47 @@ export default function Page() {
               {preview === "" ? (
                 <div></div>
               ) : (
-                <div className="flex flex-row w-full items-end justify-end">
+                <div className="flex flex-row w-full items-center justify-between">
+                  <div className="flex gap-4">
+                    <div className="flex flex-col gap-3">
+                      <Label htmlFor="date-picker" className="px-1">
+                        Schedule post on:
+                      </Label>
+                      <Popover open={open} onOpenChange={setOpen}>
+                        <PopoverTrigger asChild>
+                          <Button
+                            variant="outline"
+                            id="date-picker"
+                            className="w-32 justify-between font-normal bg-white"
+                          >
+                            {date ? date.toLocaleDateString() : "Select date"}
+                            <ChevronDownIcon />
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent
+                          className="flex flex-col items-center w-auto overflow-hidden p-2 gap-1"
+                          align="start"
+                        >
+                          <Calendar
+                            mode="single"
+                            selected={date}
+                            captionLayout="dropdown"
+                            onSelect={(date) => {
+                              setDate(date);
+                              setOpen(false);
+                            }}
+                            disabled={(date) => {
+                              const today = new Date();
+                              today.setHours(0, 0, 0, 0); // remove time part
+                              const d = new Date(date);
+                              d.setHours(0, 0, 0, 0);
+                              return d < today; // disables only past days, not today
+                            }}
+                          />
+                        </PopoverContent>
+                      </Popover>
+                    </div>
+                  </div>
                   <Button
                     onClick={() => handleApprove(selectedPost?.id)}
                     className="cursor-pointer"
