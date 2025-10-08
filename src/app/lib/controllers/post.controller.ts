@@ -24,7 +24,7 @@ export class PostController {
     return await postService.getApprovedPosts();
   }
 
-  async approvePost(id: number) {
-    return await postService.approvePost(id);
+  async approvePost(id: number, scheduledAt: Date) {
+    return await postService.approvePost(id, scheduledAt);
   }
 }

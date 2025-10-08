@@ -3,9 +3,12 @@ import { NextResponse } from "next/server";
 
 const postController = new PostController();
 export async function PATCH(req) {
-  const { postId } = await req.json();
-  if (!postId) {
-    return NextResponse.json({ message: "No postId" }, { status: 400 });
+  const { postId, scheduledAt } = await req.json();
+  if (!postId || !scheduledAt) {
+    return NextResponse.json(
+      { message: "Invalid request body" },
+      { status: 400 }
+    );
   }
-  return postController.approvePost(postId);
+  return postController.approvePost(postId, scheduledAt);
 }

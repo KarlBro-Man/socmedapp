@@ -213,9 +213,10 @@ export class PostService {
     }
   }
 
-  async approvePost(id: number) {
+  async approvePost(id: number, scheduledAt: Date) {
     try {
       const dbPost = await postRepository.findOneBy({ id });
+      console.log("scheduledAt: ", scheduledAt);
 
       if (!dbPost) {
         return NextResponse.json(
@@ -225,6 +226,7 @@ export class PostService {
       }
 
       dbPost.status = PostStatus.APPROVED;
+      dbPost.scheduled_at = scheduledAt;
       const response = await postRepository.save(dbPost);
 
       return NextResponse.json(

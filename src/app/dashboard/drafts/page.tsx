@@ -47,16 +47,21 @@ export default function Page() {
 
   const handleApprove = async (id) => {
     try {
-      const response = await axios.patch("/api/approvePost", { postId: id });
+      const response = await axios.patch("/api/approvePost", {
+        postId: id,
+        scheduledAt: date,
+      });
       const result = response.data;
       console.log(result);
-      toast("Post approved", {
-        description:
-          "The post has been successfully moved from Draft to Approved.",
-        duration: 4000,
-      });
-      setPreview("");
-      setRefresh((prev) => !prev);
+      if (response.status === 200) {
+        toast("Post approved", {
+          description:
+            "The post has been successfully moved from Draft to Approved.",
+          duration: 4000,
+        });
+        setPreview("");
+        setRefresh((prev) => !prev);
+      }
     } catch (e) {
       console.log("Error in approving post");
     }
