@@ -41,6 +41,10 @@ export default function Page() {
     getData();
   }, [refresh]);
 
+  useEffect(() => {
+    setDate(new Date());
+  }, [selectedPost]);
+
   const handleApprove = async (id) => {
     try {
       const response = await axios.patch("/api/approvePost", { postId: id });
@@ -113,6 +117,7 @@ export default function Page() {
                             onSelect={(date) => {
                               setDate(date);
                               setOpen(false);
+                              console.log(date);
                             }}
                             disabled={(date) => {
                               const today = new Date();
