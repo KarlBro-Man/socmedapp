@@ -240,4 +240,20 @@ export class PostService {
       );
     }
   }
+
+  async deletePost(id: number) {
+    try {
+      const response = await postRepository.delete({ id: id });
+
+      return NextResponse.json(
+        { message: "Post deleted successfully", data: response },
+        { status: 200 }
+      );
+    } catch (e) {
+      return NextResponse.json(
+        { message: "Internal Server Error" },
+        { status: 500 }
+      );
+    }
+  }
 }

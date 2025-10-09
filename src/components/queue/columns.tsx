@@ -11,6 +11,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import axios from "axios";
+import { toast } from "sonner";
 
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.
@@ -51,14 +53,34 @@ export const columns: ColumnDef<Post>[] = [
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem
+            {/* <DropdownMenuItem
               onClick={() => navigator.clipboard.writeText(post.id)}
             >
               Copy payment ID
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>View customer</DropdownMenuItem>
-            <DropdownMenuItem>View payment details</DropdownMenuItem>
+            <DropdownMenuSeparator /> */}
+            <DropdownMenuItem
+              className="text-destructive"
+              onClick={async () => {
+                //call delete api here
+                try {
+                  const response = await axios.delete("/api/deletePost", {
+                    data: { id: post.id },
+                  });
+                  console.log(response);
+                  toast("Post discarded", {
+                    description:
+                      "The post has been successfully removed from Drafts.",
+                    duration: 4000,
+                  });
+                } catch (e) {
+                  console.error(e);
+                }
+                console.log(post.id);
+              }}
+            >
+              Discard Draft
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       );
