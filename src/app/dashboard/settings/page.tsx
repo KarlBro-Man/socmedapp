@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import { CardLabel, Large, Muted } from "@/components/ui/Typography";
 import axios from "axios";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 interface BrandDetails {
@@ -36,6 +36,31 @@ const Page = () => {
   const [notifNewPost, setNotifNewPost] = useState<boolean>(false);
   const [notifFailedPost, setNotifFailedPost] = useState<boolean>(false);
   const [notifNewDraft, setNotifNewDraft] = useState<boolean>(false);
+  const [dbBrandDetails, setDbBrandDetails] = useState<BrandDetails>({});
+  const [dbPreferences, setDbPreferences] = useState<Preferences>({});
+
+  useEffect(() => {
+    setDbBrandDetails({
+      brandName: "Test",
+      industry: "fashion",
+      audience: "genz",
+    });
+    setDbPreferences({
+      tone: "Test",
+      length: "short",
+      contentFocus: ["educational", "promotional"],
+    });
+  }, []);
+
+  // when DB data is ready, prefill preferences content focus
+  useEffect(() => {
+    if (dbPreferences.contentFocus && preferences.contentFocus === undefined) {
+      setPreferences((prev) => ({
+        ...prev,
+        contentFocus: dbPreferences.contentFocus,
+      }));
+    }
+  }, [dbPreferences]);
 
   const handleContentFocus = (id) => {
     setPreferences((prev) => {
@@ -144,7 +169,7 @@ const Page = () => {
                   }
                   id="brandName"
                   type="text"
-                  placeholder="e.g. Acme Co."
+                  placeholder={dbBrandDetails.brandName}
                   className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background 
                            file:border-0 file:bg-transparent file:text-sm file:font-medium 
                            placeholder:text-muted-foreground 
@@ -165,7 +190,7 @@ const Page = () => {
                   }
                 >
                   <SelectTrigger id="industry" className="w-[300px]">
-                    <SelectValue placeholder="Select your industry" />
+                    <SelectValue placeholder={dbBrandDetails.industry} />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="tech">Technology</SelectItem>
@@ -192,7 +217,7 @@ const Page = () => {
                   }
                 >
                   <SelectTrigger id="targetAudience" className="w-[300px]">
-                    <SelectValue placeholder="Select your audience" />
+                    <SelectValue placeholder={dbBrandDetails.audience} />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="genz">Gen Z (18–24)</SelectItem>
@@ -235,7 +260,7 @@ const Page = () => {
                   }
                   id="tone"
                   type="text"
-                  placeholder="e.g. Professional, Friendly, Witty"
+                  placeholder={dbPreferences.tone}
                   className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm 
                              placeholder:text-muted-foreground 
                              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -255,7 +280,7 @@ const Page = () => {
                   }
                 >
                   <SelectTrigger id="length" className="w-[300px]">
-                    <SelectValue placeholder="Select length" />
+                    <SelectValue placeholder={dbPreferences.length} />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="short">Short (1–2 sentences)</SelectItem>
