@@ -6,27 +6,24 @@ import {
   dateFnsLocalizer,
   Event,
 } from "react-big-calendar";
-import withDragAndDrop, {
-  withDragAndDropProps,
-} from "react-big-calendar/lib/addons/dragAndDrop";
-import {
-  format,
-  parse,
-  startOfWeek,
-  getDay,
-  addHours,
-  startOfHour,
-} from "date-fns";
+import { format, parse, startOfWeek, getDay } from "date-fns";
 import { enUS } from "date-fns/locale";
-
 import "react-big-calendar/lib/addons/dragAndDrop/styles.css";
-// import "react-big-calendar/lib/css/react-big-calendar.css";
 import "@/lib/css/react-big-calendar.css";
 
-const locales = {
-  "en-US": enUS,
-};
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Card } from "./ui/card";
+import Preview from "./Preview";
+import LinkedInPreview from "./previews/LinkedInPreview";
 
+const locales = { "en-US": enUS };
 const localizer = dateFnsLocalizer({
   format,
   parse,
@@ -35,69 +32,28 @@ const localizer = dateFnsLocalizer({
   locales,
 });
 
-const now = new Date();
-const start = addHours(startOfHour(now), 1);
-const end = addHours(start, 2);
-
-const DnDCalendar = withDragAndDrop(RBCalendar);
-
 interface BigCalendarProps {
-  initialEvents?: Event[];
+  events: Event[];
 }
-const BigCalendar = ({ initialEvents = [] }: BigCalendarProps) => {
-  const [events, setEvents] = useState<Event[]>(
-    initialEvents.length
-      ? initialEvents
-      : [
-          {
-            title: "Learn cool stuff",
-            start,
-            end,
-          },
-        ]
-  );
 
-  const onEventResize: withDragAndDropProps["onEventResize"] = (data) => {
-    const { start, end } = data;
+const BigCalendar = ({ events }: BigCalendarProps) => {
+  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
 
-    setEvents((currentEvents) => {
-      const updatedEvent = {
-        ...currentEvents[0],
-        start: new Date(start),
-        end: new Date(end),
-      };
-      return [updatedEvent];
-    });
-  };
-
-  const onEventDrop: withDragAndDropProps["onEventDrop"] = (data) => {
-    const { start, end } = data;
-
-    setEvents((currentEvents) => {
-      const updatedEvent = {
-        ...currentEvents[0],
-        start: new Date(start),
-        end: new Date(end),
-      };
-      return [updatedEvent];
-    });
-  };
-
-  const onSelectEvent: withDragAndDropProps["onSelectEvent"] = (data) => {
-    console.log(data);
+  const onSelectEvent = (event: Event) => {
+    setSelectedEvent(event);
+    setIsOpen(true);
   };
 
   return (
     <div className="flex-1 overflow-hidden">
-      <DnDCalendar
+      <RBCalendar
         defaultView="month"
-        events={events}
         localizer={localizer}
-        // onEventDrop={onEventDrop}
-        // onEventResize={onEventResize}
+        events={events}
         onSelectEvent={onSelectEvent}
+        popup
         resizable
-        popup={true}
         style={{ height: "100%", width: "100%" }}
         components={{
           event: ({ event }) => (
@@ -109,6 +65,22 @@ const BigCalendar = ({ initialEvents = [] }: BigCalendarProps) => {
           ),
         }}
       />
+
+      {/* Dialog for selected event */}
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        <DialogContent className="bg-white">
+          <DialogHeader className="flex flex-row items-center">
+            <DialogTitle>Post Preview</DialogTitle>
+            <span>LinkedIn</span>
+          </DialogHeader>
+          <LinkedInPreview content={selectedEvent.title} />
+          <div className="flex justify-end">
+            <Button variant="secondary" onClick={() => setIsOpen(false)}>
+              Close
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

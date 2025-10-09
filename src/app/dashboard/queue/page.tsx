@@ -20,14 +20,14 @@ const Page = () => {
     async function getData() {
       // Fetch data from your API or server here
       const response = await axios.get("/api/getApprovedPosts");
-      const result: Post[] = response.data.data;
-      console.log(result);
+      const result = response.data.data;
+      console.log("Result: ", result);
       const posts: Event[] = [];
       result.forEach((post) => {
         const event: Event = {
           title: post.content,
-          start: new Date(),
-          end: new Date(),
+          start: new Date(post.scheduled_at),
+          end: new Date(post.scheduled_at),
         };
         console.log("event:", event);
         posts.push(event);
@@ -46,7 +46,7 @@ const Page = () => {
     <div className="flex flex-col h-screen px-[24px] py-[32px]">
       <Card className="flex flex-col h-full pt-[32px] px-[32px]">
         <Large>Queue</Large>
-        {events.length > 0 && <BigCalendar initialEvents={events} />}
+        <BigCalendar events={events} />
       </Card>
     </div>
   );
