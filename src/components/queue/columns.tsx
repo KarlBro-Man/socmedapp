@@ -40,7 +40,7 @@ export const columns: ColumnDef<Post>[] = [
   },
   {
     id: "actions",
-    cell: ({ row }) => {
+    cell: ({ row, column }) => {
       const post = row.original;
 
       return (
@@ -60,7 +60,7 @@ export const columns: ColumnDef<Post>[] = [
             </DropdownMenuItem>
             <DropdownMenuSeparator /> */}
             <DropdownMenuItem
-              className="text-destructive"
+              className="text-destructive cursor-pointer"
               onClick={async () => {
                 //call delete api here
                 try {
@@ -68,11 +68,13 @@ export const columns: ColumnDef<Post>[] = [
                     data: { id: post.id },
                   });
                   console.log(response);
-                  toast("Post discarded", {
-                    description:
-                      "The post has been successfully removed from Drafts.",
-                    duration: 4000,
-                  });
+
+                  window.location.reload();
+                  // toast("Post discarded", {
+                  //   description:
+                  //     "The post has been successfully removed from Drafts.",
+                  //   duration: 4000,
+                  // });
                 } catch (e) {
                   console.error(e);
                 }

@@ -139,10 +139,11 @@ const Page = () => {
               </p>
 
               {/* Submit button */}
-              <div className="mt-auto flex justify-end">
+              <div className="mt-auto flex justify-end ">
                 <Button
                   type="submit"
                   disabled={loading} // disable when loading is true
+                  className="cursor-pointer"
                 >
                   {loading ? "Creating..." : "Create Drafts"}
                 </Button>

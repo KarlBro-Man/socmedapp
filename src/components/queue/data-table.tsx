@@ -41,7 +41,14 @@ export function DataTable<TData, TValue>({
   );
   const table = useReactTable({
     data,
-    columns,
+    columns: columns.map((col) => ({
+      ...col,
+      meta: {
+        ...(col.meta ?? {}),
+        setPreview,
+        setSelectedPost,
+      },
+    })),
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     onColumnFiltersChange: setColumnFilters,
