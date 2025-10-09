@@ -8,7 +8,7 @@ const Signin = () => {
     <div>
       <Button
         variant={"secondary"}
-        onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+        onClick={() => signIn("google", { callbackUrl: "/dashboard/new" })}
       >
         Log in
       </Button>

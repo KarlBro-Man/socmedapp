@@ -1,3 +1,4 @@
+"use client";
 import {
   Sidebar,
   SidebarContent,
@@ -27,15 +28,24 @@ import { IoIosSend } from "react-icons/io";
 import { Large, Tiny } from "./ui/Typography";
 import { IoChevronDown } from "react-icons/io5";
 import { Button } from "./ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { signOut } from "next-auth/react";
 
 export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader className="flex p-0">
         <SidebarMenu className="flex w-full">
-          <SidebarMenuItem className="flex h-[100px] items-center px-2">
-            <SidebarMenuButton asChild>
-              <Link href="#">
+          <SidebarMenuItem className="flex h-[100px] items-center px-2 ">
+            <SidebarMenuButton
+              asChild
+              className="hover:bg-white focus:bg-white active:bg-white"
+            >
+              <Link href="/dashboard/new">
                 <div className="flex flex-row gap-1 ">
                   <IoIosSend size={32} className="text-primary" />
                   <Large className="text-primary">Socmedapp</Large>
@@ -147,15 +157,45 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="flex flex-col h-[120px] border-t px-6 py-2 items-baseline justify-center">
         <Tiny>Account</Tiny>
-        <div className="flex flex-col gap-0 w-full">
-          <div className="flex flex-row items-center justify-between gap-2 w-full">
-            <Large className="text-[16px]">Boopbeepdoobap</Large>
-            <span>
-              <IoChevronDown />
-            </span>
-          </div>
-          <Tiny>email@gmail.com</Tiny>
-        </div>
+
+        <Popover>
+          {/* This is the clickable element */}
+          <PopoverTrigger asChild>
+            <div className="flex flex-col gap-0 w-full cursor-pointer">
+              <div className="flex flex-row items-center justify-between gap-2 w-full hover:underline">
+                <Large className="text-[16px]">Boopbeepdoobap</Large>
+                <span>
+                  <IoChevronDown />
+                </span>
+              </div>
+              <Tiny className="hover:underline">email@gmail.com</Tiny>
+            </div>
+          </PopoverTrigger>
+
+          {/* This is the popover content */}
+          <PopoverContent className="w-60 p-4">
+            <div className="flex flex-col gap-2">
+              <Link
+                href="/dashboard/profile"
+                className="hover:bg-gray-100 p-2 rounded"
+              >
+                Profile
+              </Link>
+              <Link
+                href="/dashboard/settings"
+                className="hover:bg-gray-100 p-2 rounded"
+              >
+                Settings
+              </Link>
+              <button
+                className="hover:bg-gray-100 p-2 rounded text-left cursor-pointer"
+                onClick={() => signOut()}
+              >
+                Logout
+              </button>
+            </div>
+          </PopoverContent>
+        </Popover>
       </SidebarFooter>
     </Sidebar>
   );

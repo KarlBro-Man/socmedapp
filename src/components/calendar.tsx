@@ -73,7 +73,7 @@ const BigCalendar = ({ events }: BigCalendarProps) => {
             <DialogTitle>Post Preview</DialogTitle>
             <span>LinkedIn</span>
           </DialogHeader>
-          <LinkedInPreview content={selectedEvent.title} />
+          <LinkedInPreview content={selectedEvent?.title} />
           <div className="flex justify-end">
             <Button variant="secondary" onClick={() => setIsOpen(false)}>
               Close
