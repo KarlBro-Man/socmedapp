@@ -41,14 +41,21 @@ const end = addHours(start, 2);
 
 const DnDCalendar = withDragAndDrop(RBCalendar);
 
-const BigCalendar = () => {
-  const [events, setEvents] = useState<Event[]>([
-    {
-      title: "Learn cool stuff",
-      start,
-      end,
-    },
-  ]);
+interface BigCalendarProps {
+  initialEvents?: Event[];
+}
+const BigCalendar = ({ initialEvents = [] }: BigCalendarProps) => {
+  const [events, setEvents] = useState<Event[]>(
+    initialEvents.length
+      ? initialEvents
+      : [
+          {
+            title: "Learn cool stuff",
+            start,
+            end,
+          },
+        ]
+  );
 
   const onEventResize: withDragAndDropProps["onEventResize"] = (data) => {
     const { start, end } = data;
@@ -76,16 +83,31 @@ const BigCalendar = () => {
     });
   };
 
+  const onSelectEvent: withDragAndDropProps["onSelectEvent"] = (data) => {
+    console.log(data);
+  };
+
   return (
     <div className="flex-1 overflow-hidden">
       <DnDCalendar
-        defaultView="week"
+        defaultView="month"
         events={events}
         localizer={localizer}
-        onEventDrop={onEventDrop}
-        onEventResize={onEventResize}
+        // onEventDrop={onEventDrop}
+        // onEventResize={onEventResize}
+        onSelectEvent={onSelectEvent}
         resizable
+        popup={true}
         style={{ height: "100%", width: "100%" }}
+        components={{
+          event: ({ event }) => (
+            <span>
+              {event.title.length > 10
+                ? event.title.substring(0, 10) + "..."
+                : event.title}
+            </span>
+          ),
+        }}
       />
     </div>
   );

@@ -19,7 +19,7 @@ import { toast } from "sonner";
 export type Post = {
   id: string;
   platform: string;
-  title: string;
+  content: string;
   date: string;
 };
 
@@ -35,7 +35,7 @@ export const columns: ColumnDef<Post>[] = [
     },
   },
   {
-    accessorKey: "created_at",
+    accessorKey: "date",
     header: "Date Saved",
   },
   {

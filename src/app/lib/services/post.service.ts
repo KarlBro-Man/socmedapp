@@ -7,6 +7,7 @@ import { userRepository } from "../repositories/user.repository";
 import { getServerSession } from "next-auth";
 import { error } from "console";
 import { DraftPostDTO } from "../dtos/draftpost-request.dto";
+import { IsNull, Not } from "typeorm";
 
 export class PostService {
   async saveScheduledPost(scheduledPost: ScheduledPostDTO) {
@@ -135,11 +136,14 @@ export class PostService {
         where: {
           user: { id: userID },
           status: PostStatus.APPROVED,
+          scheduled_at: Not(IsNull()),
         },
         select: {
           id: true,
           content: true,
           created_at: true,
+          scheduled_at: true,
+          social_media_platform: true,
         },
       });
       console.log("POSTS: ", posts);
