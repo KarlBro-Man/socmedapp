@@ -22,6 +22,7 @@ import { CardLabel, Large, P } from "@/components/ui/Typography";
 import axios from "axios";
 import Preview from "@/components/Preview";
 import { Results } from "@/components/Results";
+import Link from "next/link";
 
 interface Post {
   content: string;
@@ -125,6 +126,17 @@ const Page = () => {
                   Supported formats: JPG, PNG. Max file size: 5MB.
                 </p>
               </div>
+              <p className="text-xs text-muted-foreground mt-5">
+                Need to adjust tone or language?{" "}
+                <Link
+                  href="/dashboard/settings"
+                  className="text-blue-600 hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Set preferences in settings
+                </Link>
+              </p>
 
               {/* Submit button */}
               <div className="mt-auto flex justify-end">
