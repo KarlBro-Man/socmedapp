@@ -15,7 +15,7 @@ export default function Home() {
   const [date, setDate] = useState<Date>();
   const [posts, setPosts] = useState<Post[]>();
 
-  const fetchPosts = async () => {    
+  const fetchPosts = async () => {
     const response = await axios.post("/api/getPosts", { userId: 8 });
     setPosts(response.data.data);
   };

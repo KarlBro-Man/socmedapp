@@ -5,9 +5,9 @@ import { AccountDetailsDTO } from "@/app/lib/dtos/account-details.dto";
 import { UserController } from "@/app/lib/controllers/user.controller";
 import { getServerSession } from "next-auth";
 
-const client_id = process.env.LINKEDIN_CLIENT_ID || "client_id";
-const client_secret = process.env.LINKEDIN_CLIENT_SECRET || "client_secret";
-const redirect_url = process.env.LINKEDIN_REDIRECT_URL || "redirect_url";
+const client_id = process.env.NEXT_PUBLIC_LINKEDIN_CLIENT_ID!;
+const client_secret = process.env.NEXT_PUBLIC_LINKEDIN_CLIENT_SECRET!;
+const redirect_url = process.env.NEXT_PUBLIC_LINKEDIN_REDIRECT_URL!;
 
 export async function GET(request: Request) {
   const session = await getServerSession();
@@ -27,6 +27,8 @@ export async function GET(request: Request) {
     client_secret: client_secret,
     redirect_uri: redirect_url,
   });
+
+  console.log(params);
 
   try {
     const response = await axios.post(

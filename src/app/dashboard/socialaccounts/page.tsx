@@ -1,10 +1,27 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { CardLabel, H1, Large, Muted, Tiny } from "@/components/ui/Typography";
+import {
+  CardLabel,
+  H1,
+  H2,
+  Large,
+  Muted,
+  Tiny,
+} from "@/components/ui/Typography";
 import { CirclePlus } from "lucide-react";
 import { MdAddBox } from "react-icons/md";
+import { redirect } from "next/navigation";
 
-const Page = async () => {
+const Page = () => {
+  const handleLinkedIn = () => {
+    const client_id = process.env.NEXT_PUBLIC_LINKEDIN_CLIENT_ID!;
+    const state = process.env.NEXT_PUBLIC_LINKEDIN_STATE!;
+    const redirect_url = process.env.NEXT_PUBLIC_LINKEDIN_REDIRECT_URL!;
+    redirect(
+      `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${client_id}&redirect_uri=${redirect_url}&state=${state}&scope=openid%20profile%20w_member_social%20email`
+    );
+  };
   return (
     <div className="flex flex-col h-screen px-[24px] py-[32px]">
       <Card className="flex flex-col min-h-full pt-[32px] px-[32px]">
@@ -16,7 +33,13 @@ const Page = async () => {
               <Card className="flex h-[113px] w-[279px]">asdf</Card>
               <Card className="flex h-[113px] w-[279px]">asdf</Card>
               <Card className="flex h-[113px] w-[279px] items-center justify-center">
-                <MdAddBox className="text-muted" size={40} />
+                <div
+                  className="flex flex-col items-center text-primary cursor-pointer"
+                  onClick={handleLinkedIn}
+                >
+                  <H2 className="text-[16px]">Connect your Account</H2>
+                  <MdAddBox size={40} />
+                </div>
               </Card>
             </div>
           </div>
@@ -25,7 +48,10 @@ const Page = async () => {
             <div className="flex flex-row w-full gap-4">
               <Card className="flex h-[113px] w-[279px]">asdf</Card>
               <Card className="flex h-[113px] w-[279px] items-center justify-center">
-                <MdAddBox className="text-muted" size={40} />
+                <div className="flex flex-col items-center text-primary">
+                  <H2 className="text-[16px]">Connect your Account</H2>
+                  <MdAddBox size={40} />
+                </div>
               </Card>
             </div>
           </div>
