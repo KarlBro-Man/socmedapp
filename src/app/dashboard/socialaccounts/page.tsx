@@ -1,5 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
 import {
   CardLabel,
@@ -15,6 +16,7 @@ import { redirect } from "next/navigation";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { UserSocialMediaAccount } from "@/app/lib/database/models/UserSocialMediaAccount";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const Page = () => {
   const [accounts, setAccounts] = useState<any[]>([]);
@@ -22,8 +24,9 @@ const Page = () => {
   useEffect(() => {
     const getAccounts = async () => {
       const response = await axios.get("/api/getAccounts");
-      const data = response.data;
+      const data = response.data.data;
       console.log(data);
+      setAccounts((prev) => [...prev, data]);
     };
     getAccounts();
   }, []);
@@ -36,6 +39,11 @@ const Page = () => {
       `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${client_id}&redirect_uri=${redirect_url}&state=${state}&scope=openid%20profile%20w_member_social%20email`
     );
   };
+
+  const handleRemoveAccount = (index) => {
+    console.log(index);
+  };
+
   return (
     <div className="flex flex-col h-screen px-[24px] py-[32px]">
       <Card className="flex flex-col min-h-full pt-[32px] px-[32px]">
@@ -44,8 +52,46 @@ const Page = () => {
           <div className="flex flex-col gap-4">
             <CardLabel className="text-gray-800">LinkedIn</CardLabel>
             <div className="flex flex-row w-full gap-4">
-              <Card className="flex h-[113px] w-[279px]">asdf</Card>
-              <Card className="flex h-[113px] w-[279px]">asdf</Card>
+              {accounts.length > 0 ? (
+                accounts.map((account, index) => (
+                  <Card
+                    className="flex h-[113px] min-w-[279px] p-4 justify-center"
+                    key={index}
+                  >
+                    <div className="flex flex-row gap-3 items-center">
+                      <Avatar className="h-11 w-11">
+                        <AvatarImage src={account.picture} alt="@shadcn" />
+                        <AvatarFallback>CN</AvatarFallback>
+                      </Avatar>
+                      <div className="flex flex-col ">
+                        <div>
+                          <CardLabel>{account.name}</CardLabel>
+                          <Tiny>{account.email}</Tiny>
+                        </div>
+                        <div
+                          onClick={() => handleRemoveAccount(index)}
+                          className="flex flex-row gap-2 items-center"
+                        >
+                          <Tiny className="text-destructive hover:underline cursor-pointer">
+                            Remove Account
+                          </Tiny>
+                          {/* |<Tiny>asdf</Tiny> */}
+                        </div>
+                      </div>
+                    </div>
+                  </Card>
+                ))
+              ) : (
+                <Card className="flex h-[113px] w-[279px] p-2 gap-2 justify-center">
+                  <div>
+                    <Skeleton className="h-10 w-10 rounded-full" />
+                  </div>
+                  <div className="space-y-2">
+                    <Skeleton className="h-4 w-[250px] " />
+                    <Skeleton className="h-4 w-[200px]" />
+                  </div>
+                </Card>
+              )}
               <Card className="flex h-[113px] w-[279px] items-center justify-center">
                 <div
                   className="flex flex-col items-center text-primary cursor-pointer"
