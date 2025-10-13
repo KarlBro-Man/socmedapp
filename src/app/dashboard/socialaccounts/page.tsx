@@ -12,8 +12,22 @@ import {
 import { CirclePlus } from "lucide-react";
 import { MdAddBox } from "react-icons/md";
 import { redirect } from "next/navigation";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { UserSocialMediaAccount } from "@/app/lib/database/models/UserSocialMediaAccount";
 
 const Page = () => {
+  const [accounts, setAccounts] = useState<any[]>([]);
+
+  useEffect(() => {
+    const getAccounts = async () => {
+      const response = await axios.get("/api/getAccounts");
+      const data = response.data;
+      console.log(data);
+    };
+    getAccounts();
+  }, []);
+
   const handleLinkedIn = () => {
     const client_id = process.env.NEXT_PUBLIC_LINKEDIN_CLIENT_ID!;
     const state = process.env.NEXT_PUBLIC_LINKEDIN_STATE!;
@@ -28,7 +42,7 @@ const Page = () => {
         <Large>Social Accounts</Large>
         <div className="flex flex-col gap-12">
           <div className="flex flex-col gap-4">
-            <div>LinkedIn</div>
+            <CardLabel className="text-gray-800">LinkedIn</CardLabel>
             <div className="flex flex-row w-full gap-4">
               <Card className="flex h-[113px] w-[279px]">asdf</Card>
               <Card className="flex h-[113px] w-[279px]">asdf</Card>
@@ -44,11 +58,13 @@ const Page = () => {
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <div>Facebook</div>
+            <CardLabel className="text-gray-400">
+              Facebook (Coming soon)
+            </CardLabel>
             <div className="flex flex-row w-full gap-4">
-              <Card className="flex h-[113px] w-[279px]">asdf</Card>
-              <Card className="flex h-[113px] w-[279px] items-center justify-center">
-                <div className="flex flex-col items-center text-primary">
+              {/* <Card className="flex h-[113px] w-[279px]">asdf</Card> */}
+              <Card className="flex h-[113px] w-[279px] items-center justify-center ">
+                <div className="flex flex-col items-center text-gray-400">
                   <H2 className="text-[16px]">Connect your Account</H2>
                   <MdAddBox size={40} />
                 </div>

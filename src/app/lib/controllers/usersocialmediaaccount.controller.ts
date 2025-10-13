@@ -14,7 +14,7 @@ export class UserSocialMediaAccountController {
     return await userSocialMediaAccountService.findByUserID(id);
   }
 
-  async getAccountsByID(id) {
-    return await userSocialMediaAccountService.getAccountsByID(id);
+  async getAccountsByID() {
+    return await userSocialMediaAccountService.getAccountsByID();
   }
 }

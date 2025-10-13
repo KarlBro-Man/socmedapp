@@ -16,7 +16,7 @@ const AppDataSource = new DataSource({
   password: "devpassword",
   database: "socmedapp",
   synchronize: true,
-  logging: true,
+  logging: false,
   entities: [
     User,
     SocialMediaPlatform,

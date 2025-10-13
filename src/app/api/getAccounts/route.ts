@@ -2,20 +2,10 @@ import { NextResponse } from "next/server";
 import { UserSocialMediaAccountController } from "@/app/lib/controllers/usersocialmediaaccount.controller";
 
 const userSocialMediaAccountController = new UserSocialMediaAccountController();
-export async function POST(req) {
-  const { userId } = req.json();
-
+export async function GET() {
   try {
-    const accounts = await userSocialMediaAccountController.getAccountsByID(
-      userId
-    );
-    return NextResponse.json(
-      {
-        message: "Successfully fetched user accounts",
-        data: accounts,
-      },
-      { status: 200 }
-    );
+    const response = await userSocialMediaAccountController.getAccountsByID();
+    return response;
   } catch (e) {
     return NextResponse.error();
   }
