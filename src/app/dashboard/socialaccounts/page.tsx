@@ -31,14 +31,21 @@ import { toast } from "sonner";
 const Page = () => {
   const [accounts, setAccounts] = useState<any[]>([]);
   const [updated, setUpdated] = useState(1);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const getAccounts = async () => {
-      const response = await axios.get("/api/getAccounts");
-      const data = response.data.data;
-      console.log(data);
-      setAccounts([]);
-      setAccounts((prev) => [...prev, data]);
+      setLoading(true);
+      try {
+        const response = await axios.get("/api/getAccounts");
+        const data = response.data.data;
+        console.log(response.status);
+        console.log(data);
+        setAccounts([]);
+        setAccounts((prev) => [...prev, data]);
+      } catch (e) {
+        console.log(e);
+      }
     };
     getAccounts();
   }, [updated]);
