@@ -45,6 +45,8 @@ const Page = () => {
         setAccounts((prev) => [...prev, data]);
       } catch (e) {
         console.log(e);
+      } finally {
+        setLoading(false);
       }
     };
     getAccounts();
@@ -76,8 +78,13 @@ const Page = () => {
           "The connected social account has been successfully removed.",
         duration: 4000,
       });
+      setAccounts([]);
+      setLoading(false);
+      setUpdated((prev) => (prev += 1));
     } catch (e) {
       console.error(e);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -89,7 +96,17 @@ const Page = () => {
           <div className="flex flex-col gap-4">
             <CardLabel className="text-gray-800">LinkedIn</CardLabel>
             <div className="flex flex-row w-full gap-4">
-              {accounts.length > 0 ? (
+              {loading ? (
+                <Card className="flex h-[113px] w-[279px] p-2 gap-2 justify-center">
+                  <div>
+                    <Skeleton className="h-10 w-10 rounded-full" />
+                  </div>
+                  <div className="space-y-2">
+                    <Skeleton className="h-4 w-[250px] " />
+                    <Skeleton className="h-4 w-[200px]" />
+                  </div>
+                </Card>
+              ) : (
                 accounts.map((account, index) => (
                   <Card
                     className="flex h-[113px] min-w-[279px] p-4 justify-center"
@@ -141,16 +158,6 @@ const Page = () => {
                     </div>
                   </Card>
                 ))
-              ) : (
-                <Card className="flex h-[113px] w-[279px] p-2 gap-2 justify-center">
-                  <div>
-                    <Skeleton className="h-10 w-10 rounded-full" />
-                  </div>
-                  <div className="space-y-2">
-                    <Skeleton className="h-4 w-[250px] " />
-                    <Skeleton className="h-4 w-[200px]" />
-                  </div>
-                </Card>
               )}
               <Card className="flex h-[113px] w-[279px] items-center justify-center">
                 <div
