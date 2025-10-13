@@ -10,6 +10,15 @@ import {
   Muted,
   Tiny,
 } from "@/components/ui/Typography";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { CirclePlus } from "lucide-react";
 import { MdAddBox } from "react-icons/md";
 import { redirect } from "next/navigation";
@@ -17,19 +26,22 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { UserSocialMediaAccount } from "@/app/lib/database/models/UserSocialMediaAccount";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { toast } from "sonner";
 
 const Page = () => {
   const [accounts, setAccounts] = useState<any[]>([]);
+  const [updated, setUpdated] = useState(1);
 
   useEffect(() => {
     const getAccounts = async () => {
       const response = await axios.get("/api/getAccounts");
       const data = response.data.data;
       console.log(data);
+      setAccounts([]);
       setAccounts((prev) => [...prev, data]);
     };
     getAccounts();
-  }, []);
+  }, [updated]);
 
   const handleLinkedIn = () => {
     const client_id = process.env.NEXT_PUBLIC_LINKEDIN_CLIENT_ID!;
@@ -40,8 +52,26 @@ const Page = () => {
     );
   };
 
-  const handleRemoveAccount = (index) => {
+  const handleRemoveAccount = async (index) => {
     console.log(index);
+
+    try {
+      const response = await axios.delete("/api/removeAccount", {
+        data: { index: index },
+      });
+
+      console.log(response.data);
+
+      // Post removal
+      setUpdated((prev) => (prev += 1));
+      toast("Account removed", {
+        description:
+          "The connected social account has been successfully removed.",
+        duration: 4000,
+      });
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   return (
@@ -68,13 +98,36 @@ const Page = () => {
                           <CardLabel>{account.name}</CardLabel>
                           <Tiny>{account.email}</Tiny>
                         </div>
-                        <div
-                          onClick={() => handleRemoveAccount(index)}
-                          className="flex flex-row gap-2 items-center"
-                        >
-                          <Tiny className="text-destructive hover:underline cursor-pointer">
-                            Remove Account
-                          </Tiny>
+                        <div className="flex flex-row gap-2 items-center">
+                          <Dialog>
+                            <DialogTrigger>
+                              <Tiny className="text-destructive hover:underline cursor-pointer">
+                                Remove Account
+                              </Tiny>
+                            </DialogTrigger>
+                            <DialogContent>
+                              <DialogHeader>
+                                <DialogTitle>
+                                  Remove Connected Account
+                                </DialogTitle>
+                                <DialogDescription>
+                                  Are you sure you want to remove this connected
+                                  social account? You’ll need to reconnect it if
+                                  you want to use it again later.
+                                </DialogDescription>
+                              </DialogHeader>
+                              <DialogClose asChild>
+                                <Button
+                                  variant="destructive"
+                                  onClick={() => handleRemoveAccount(index)}
+                                  className="w-fit cursor-pointer"
+                                >
+                                  Remove Account
+                                </Button>
+                              </DialogClose>
+                            </DialogContent>
+                          </Dialog>
+
                           {/* |<Tiny>asdf</Tiny> */}
                         </div>
                       </div>

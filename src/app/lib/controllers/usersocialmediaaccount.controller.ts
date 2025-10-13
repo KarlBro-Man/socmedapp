@@ -17,4 +17,8 @@ export class UserSocialMediaAccountController {
   async getAccountsByID() {
     return await userSocialMediaAccountService.getAccountsByID();
   }
+
+  async deleteByIndex(index: number) {
+    return await userSocialMediaAccountService.deleteByIndex(index);
+  }
 }
