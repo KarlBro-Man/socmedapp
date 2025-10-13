@@ -70,7 +70,9 @@ export async function GET(request: Request) {
 
     const saveToDatabase =
       userSocialMediaAccountController.saveAccountDetails(accountDetails);
-    return NextResponse.redirect(new URL("/", request.url));
+    return NextResponse.redirect(
+      new URL("/dashboard/socialaccounts", request.url)
+    );
   } catch (e) {
     return console.error("Error", e);
   }
