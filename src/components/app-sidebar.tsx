@@ -34,8 +34,24 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { signOut } from "next-auth/react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 export function AppSidebar() {
+  const [userDetails, setUserDetails] = useState<any>();
+  useEffect(() => {
+    const getUserDetails = async () => {
+      try {
+        const response = await axios.get("/api/getUser");
+        const dbUserDetails = response.data.data;
+        console.log(dbUserDetails);
+        setUserDetails(dbUserDetails);
+      } catch (e) {
+        console.error(e);
+      }
+    };
+    getUserDetails();
+  }, []);
   return (
     <Sidebar>
       <SidebarHeader className="flex p-0">
@@ -163,24 +179,28 @@ export function AppSidebar() {
           <PopoverTrigger asChild>
             <div className="flex flex-col gap-0 w-full cursor-pointer">
               <div className="flex flex-row items-center justify-between gap-2 w-full hover:underline">
-                <Large className="text-[16px]">Boopbeepdoobap</Large>
+                <Large className="text-[16px]">
+                  {userDetails?.username || "Loading..."}
+                </Large>
                 <span>
                   <IoChevronDown />
                 </span>
               </div>
-              <Tiny className="hover:underline">email@gmail.com</Tiny>
+              <Tiny className="hover:underline">
+                {userDetails?.email || "Loading..."}
+              </Tiny>
             </div>
           </PopoverTrigger>
 
           {/* This is the popover content */}
           <PopoverContent className="w-60 p-4">
             <div className="flex flex-col gap-2">
-              <Link
+              {/* <Link
                 href="/dashboard/profile"
                 className="hover:bg-gray-100 p-2 rounded"
               >
                 Profile
-              </Link>
+              </Link> */}
               <Link
                 href="/dashboard/settings"
                 className="hover:bg-gray-100 p-2 rounded"

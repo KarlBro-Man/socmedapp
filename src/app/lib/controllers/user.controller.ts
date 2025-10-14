@@ -16,7 +16,7 @@ export class UserController {
     return await userService.findByNameAndEmail(name, email);
   }
 
-  async findById(id) {
-    return await userService.findById(id);
+  async findById() {
+    return await userService.findById();
   }
 }
