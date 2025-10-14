@@ -20,8 +20,8 @@ export class GeneralSetting {
   @Column({ nullable: true })
   draft_quantity?: string;
 
-  @Column({ nullable: true })
-  time_slot?: string;
+  @Column({ type: "time", nullable: true })
+  time_slot?: Date;
 
   @Column({ nullable: true })
   smart_scheduling_opt?: boolean;

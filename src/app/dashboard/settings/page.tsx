@@ -47,7 +47,7 @@ const Page = () => {
   const [notifNewDraft, setNotifNewDraft] = useState<boolean>(false);
   const [dbBrandDetails, setDbBrandDetails] = useState<BrandDetails>({});
   const [dbPreferences, setDbPreferences] = useState<Preferences>({});
-  const [time, setTime] = useState("10:30:00");
+  const [time, setTime] = useState("10:30");
 
   useEffect(() => {
     const setDbData = async () => {
@@ -153,7 +153,7 @@ const Page = () => {
       {
         postInterval: postInterval,
         draftQuantity: draftQuantity,
-        timeSlot: timeSlot,
+        timeSlot: time,
         smartSchedulingOpt: smartSchedulingOpt,
         notifNewPost: notifNewPost,
         notifFailedPost: notifFailedPost,

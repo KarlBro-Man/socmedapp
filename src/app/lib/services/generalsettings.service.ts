@@ -44,9 +44,14 @@ export class GeneralSettingsService {
       });
 
       if (dbSettings) {
+        const [hours, minutes, seconds = 0] = details.timeSlot
+          .split(":")
+          .map(Number);
+        const date = new Date();
+        date.setHours(hours, minutes, seconds || 0, 0);
         dbSettings.post_interval = details.postInterval;
         dbSettings.draft_quantity = details.draftQuantity;
-        dbSettings.time_slot = details.timeSlot;
+        dbSettings.time_slot = date;
         dbSettings.smart_scheduling_opt = details.smartSchedulingOpt;
         dbSettings.notif_new_post = details.notifNewPost;
         dbSettings.notif_new_draft = details.notifNewDraft;
@@ -62,10 +67,16 @@ export class GeneralSettingsService {
           { status: 200 }
         );
       }
+
+      const [hours, minutes, seconds = 0] = details.timeSlot
+        .split(":")
+        .map(Number);
+      const date = new Date();
+      date.setHours(hours, minutes, seconds || 0, 0);
       const generalSettings = new GeneralSetting();
       generalSettings.post_interval = details.postInterval;
       generalSettings.draft_quantity = details.draftQuantity;
-      generalSettings.time_slot = details.timeSlot;
+      generalSettings.time_slot = date;
       generalSettings.smart_scheduling_opt = details.smartSchedulingOpt;
       generalSettings.notif_new_post = details.notifNewPost;
       generalSettings.notif_new_draft = details.notifNewDraft;
@@ -77,7 +88,7 @@ export class GeneralSettingsService {
       return NextResponse.json(
         {
           message: "Successfully Added general settings",
-          data: dbSettings,
+          data: response,
         },
         { status: 200 }
       );
