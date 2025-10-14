@@ -456,7 +456,7 @@ const Page = () => {
             </Card>
 
             {/* Danger Zone */}
-            <Card className="flex flex-col px-[32px] w-4/7 border-destructive border">
+            {/* <Card className="flex flex-col px-[32px] w-4/7 border-destructive border">
               <div>
                 <Large className="text-[18px] text-destructive">
                   Danger Zone
@@ -523,117 +523,6 @@ const Page = () => {
                     </div>
                   </DialogContent>
                 </Dialog>
-              </div>
-            </Card>
-
-            {/* <Card className="flex flex-col px-[32px] w-4/7">
-              <div>
-                <Large className="text-[18px] text-secondary">
-                  Generation Settings
-                </Large>
-                <Muted>How often should AI draft posts for you?</Muted>
-              </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor="brandName">
-                  <CardLabel className="text-secondary">Interval</CardLabel>
-                </label>
-                <input
-                  onChange={(e) => setPostInterval(e.target.value)}
-                  id="brandName"
-                  type="text"
-                  placeholder="e.g. Acme Co."
-                  className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background 
-                           file:border-0 file:bg-transparent file:text-sm file:font-medium 
-                           placeholder:text-muted-foreground 
-                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                />
-              </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor="brandName">
-                  <CardLabel className="text-secondary">
-                    Draft Quantity
-                  </CardLabel>
-                </label>
-                <input
-                  onChange={(e) => setdraftQuantity(e.target.value)}
-                  id="brandName"
-                  type="text"
-                  placeholder="e.g. Acme Co."
-                  className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background 
-                           file:border-0 file:bg-transparent file:text-sm file:font-medium 
-                           placeholder:text-muted-foreground 
-                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                />
-              </div>
-            </Card>
-            <Card className="flex flex-col px-[32px] w-4/7">
-              <div>
-                <Large className="text-[18px] text-secondary">
-                  Notifications
-                </Large>
-              </div>
-              <div className="flex flex-col gap-4">
-                <div className="flex flex-row gap-2">
-                  <input
-                    onChange={() =>
-                      setNotifNewDraft((prev) =>
-                        prev === false ? true : false
-                      )
-                    }
-                    type="checkbox"
-                    id="notifDraftPost"
-                    name="content"
-                    checked={notifNewDraft}
-                    className="h-4 w-4 rounded border-gray-300 text-primary 
-                                   focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                  />
-                  <label
-                    htmlFor="notifDraftPost "
-                    className="text-sm text-secondary"
-                  >
-                    Notify when a new drafted post has been created
-                  </label>
-                </div>
-                <div className="flex flex-row gap-2">
-                  <input
-                    onChange={() =>
-                      setNotifNewPost((prev) => (prev === false ? true : false))
-                    }
-                    type="checkbox"
-                    id="notifPublished"
-                    name="content"
-                    checked={notifNewPost}
-                    className="h-4 w-4 rounded border-gray-300 text-primary 
-                                   focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                  />
-                  <label
-                    htmlFor="notifPublished "
-                    className="text-sm text-secondary"
-                  >
-                    Notify when scheduled post is published
-                  </label>
-                </div>
-                <div className="flex flex-row gap-2">
-                  <input
-                    onChange={() =>
-                      setNotifFailedPost((prev) =>
-                        prev === false ? true : false
-                      )
-                    }
-                    type="checkbox"
-                    id="notifFailedPublish"
-                    name="content"
-                    checked={notifFailedPost}
-                    className="h-4 w-4 rounded border-gray-300 text-primary 
-                                   focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                  />
-                  <label
-                    htmlFor="notifFailedPublish "
-                    className="text-sm text-secondary"
-                  >
-                    Notify on failed publish
-                  </label>
-                </div>
               </div>
             </Card> */}
           </div>
