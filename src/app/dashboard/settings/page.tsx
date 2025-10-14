@@ -2,6 +2,8 @@
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { DialogContent, DialogHeader } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -10,6 +12,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CardLabel, Large, Muted } from "@/components/ui/Typography";
+import {
+  Dialog,
+  DialogClose,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@radix-ui/react-dialog";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -38,6 +47,7 @@ const Page = () => {
   const [notifNewDraft, setNotifNewDraft] = useState<boolean>(false);
   const [dbBrandDetails, setDbBrandDetails] = useState<BrandDetails>({});
   const [dbPreferences, setDbPreferences] = useState<Preferences>({});
+  const [time, setTime] = useState("10:30:00");
 
   useEffect(() => {
     const setDbData = async () => {
@@ -57,14 +67,14 @@ const Page = () => {
         console.log(getGeneralSettingsResponse);
 
         setDbBrandDetails({
-          brandName: getBrandDetailsResponse.business_name,
-          industry: getBrandDetailsResponse.industry,
-          audience: getBrandDetailsResponse.audience,
+          brandName: getBrandDetailsResponse?.business_name,
+          industry: getBrandDetailsResponse?.industry,
+          audience: getBrandDetailsResponse?.audience,
         });
         setDbPreferences({
-          tone: getPreferencesResponse.tone,
-          length: getPreferencesResponse.length,
-          contentFocus: getPreferencesResponse.content_focus
+          tone: getPreferencesResponse?.tone,
+          length: getPreferencesResponse?.length,
+          contentFocus: getPreferencesResponse?.content_focus
             ? getPreferencesResponse.content_focus.split(",")
             : [],
         });
@@ -111,6 +121,7 @@ const Page = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     console.log("Submit");
+    console.log(time);
     const brandDetailsData = brandDetails;
     const preferencesData = {
       ...preferences,
@@ -364,50 +375,157 @@ const Page = () => {
                 </p>
               </div>
             </Card>
+            {/* Schedule Settings Section */}
             <Card className="flex flex-col px-[32px] w-4/7">
               <div>
                 <Large className="text-[18px] text-secondary">
                   Schedule Settings
                 </Large>
-                <Muted>When should your posts go live?</Muted>
+                <Muted>Choose how your posts should be scheduled.</Muted>
               </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor="brandName">
-                  <CardLabel className="text-secondary">Timeslots</CardLabel>
+
+              {/* Scheduling Mode Selector */}
+              <div className="mt-4 flex flex-col gap-3">
+                <label>
+                  <CardLabel className="text-secondary">
+                    Scheduling Mode
+                  </CardLabel>
                 </label>
-                <input
-                  onChange={(e) => setTimeSlot(e.target.value)}
-                  id="brandName"
-                  type="text"
-                  placeholder="e.g. Acme Co."
-                  className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background 
-                           file:border-0 file:bg-transparent file:text-sm file:font-medium 
-                           placeholder:text-muted-foreground 
-                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                />
+
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSmartSchedulingOpt(false)}
+                    className={`flex-1 border rounded-xl p-4 text-left transition ${
+                      !smartSchedulingOpt
+                        ? "border-primary bg-primary/5"
+                        : "border-muted hover:border-primary/30"
+                    }`}
+                  >
+                    <div className="font-medium text-secondary">
+                      Manual Scheduling
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      You’ll select the exact timeslots for each post.
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSmartSchedulingOpt(true)}
+                    className={`flex-1 border rounded-xl p-4 text-left transition ${
+                      smartSchedulingOpt
+                        ? "border-primary bg-primary/5"
+                        : "border-muted hover:border-primary/30"
+                    }`}
+                  >
+                    <div className="font-medium text-secondary">
+                      Automatic Scheduling
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      AI will automatically find the best posting times.
+                    </p>
+                  </button>
+                </div>
               </div>
-              <div className="flex flex-row gap-2">
-                <input
-                  onChange={() =>
-                    setSmartSchedulingOpt((prev) =>
-                      prev === false ? true : false
-                    )
-                  }
-                  checked={smartSchedulingOpt}
-                  type="checkbox"
-                  id="smartscheduling"
-                  name="content"
-                  className="h-4 w-4 rounded border-gray-300 text-primary 
-                                   focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                />
-                <label
-                  htmlFor="smartscheduling "
-                  className="text-sm text-secondary"
-                >
-                  Enable Smart Scheduling
-                </label>
+
+              {/* Manual Mode Fields */}
+              {!smartSchedulingOpt && (
+                <div className="mt-6 flex flex-col gap-2">
+                  <label htmlFor="timeSlots">
+                    <CardLabel className="text-secondary">
+                      Preferred Time to Post
+                    </CardLabel>
+                  </label>
+                  <Input
+                    type="time"
+                    id="time-picker"
+                    value={time}
+                    onChange={(e) => setTime(e.target.value)}
+                    className="appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none w-fit"
+                  />
+                </div>
+              )}
+
+              {/* Automatic Mode Placeholder (disabled) */}
+              {smartSchedulingOpt && (
+                <div className="mt-6 text-sm text-muted-foreground border rounded-lg border-dashed p-4 bg-muted/20">
+                  <p>Automatic scheduling setup is coming soon.</p>
+                </div>
+              )}
+            </Card>
+
+            {/* Danger Zone */}
+            <Card className="flex flex-col px-[32px] w-4/7 border-destructive border">
+              <div>
+                <Large className="text-[18px] text-destructive">
+                  Danger Zone
+                </Large>
+                <Muted>
+                  Deleting your account is permanent and cannot be undone.
+                </Muted>
+              </div>
+
+              <div className="mt-4 flex flex-col gap-2">
+                <CardLabel className="text-secondary">
+                  Permanently delete your account
+                </CardLabel>
+                <Muted className="text-sm">
+                  This will remove all your posts, preferences, and brand data
+                  from our servers.
+                </Muted>
+
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button variant="destructive" className="w-fit mt-4">
+                      Delete Account
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[425px]">
+                    <DialogHeader>
+                      <DialogTitle>Are you absolutely sure?</DialogTitle>
+                      <DialogDescription>
+                        This action cannot be undone. This will permanently
+                        delete your account and all associated data.
+                      </DialogDescription>
+                    </DialogHeader>
+
+                    <div className="flex justify-end gap-2 mt-4">
+                      <DialogClose asChild>
+                        <Button variant="outline">Cancel</Button>
+                      </DialogClose>
+                      <Button
+                        variant="destructive"
+                        onClick={async () => {
+                          try {
+                            const res = await axios.delete(
+                              "/api/deleteAccount"
+                            );
+                            toast("Account deleted", {
+                              description:
+                                "Your account and all related data have been permanently removed.",
+                              duration: 4000,
+                            });
+                            // optionally redirect user to login page
+                            window.location.href = "/login";
+                          } catch (error) {
+                            console.error(error);
+                            toast("Error deleting account", {
+                              description:
+                                "An unexpected error occurred. Please try again later.",
+                              duration: 4000,
+                            });
+                          }
+                        }}
+                      >
+                        Yes, delete my account
+                      </Button>
+                    </div>
+                  </DialogContent>
+                </Dialog>
               </div>
             </Card>
+
             {/* <Card className="flex flex-col px-[32px] w-4/7">
               <div>
                 <Large className="text-[18px] text-secondary">
