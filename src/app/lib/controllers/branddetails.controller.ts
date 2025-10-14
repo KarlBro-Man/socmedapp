@@ -10,4 +10,8 @@ export class BrandDetailsController {
   async saveBrandDetails(details: Details) {
     return brandDetailsService.saveBrandDetails(details);
   }
+
+  async getBrandDetails() {
+    return brandDetailsService.getBrandDetails();
+  }
 }

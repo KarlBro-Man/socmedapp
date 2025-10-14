@@ -73,4 +73,43 @@ export class BrandDetailsService {
       );
     }
   }
+
+  async getBrandDetails() {
+    // Validate if session is existing
+    const session = await getServerSession();
+    if (!session || !session.user?.name || !session.user?.email) {
+      return NextResponse.json(
+        { message: "No session testingers" },
+        { status: 400 }
+      );
+    }
+    try {
+      // Validate if user exists
+      const user = await userRepository.findOneBy({
+        username: session.user?.name,
+        email: session.user?.email,
+      });
+      if (!user) {
+        return NextResponse.json(
+          { message: "User not found" },
+          { status: 404 }
+        );
+      }
+      const userId = user.id;
+
+      const response = await brandDetailsRepository.findOneBy({
+        user: { id: userId },
+      });
+
+      return NextResponse.json(
+        { message: "Successfully retrieved brand details", data: response },
+        { status: 200 }
+      );
+    } catch (e) {
+      return NextResponse.json(
+        { message: "Internal Server Error", error: e },
+        { status: 500 }
+      );
+    }
+  }
 }

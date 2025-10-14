@@ -10,4 +10,8 @@ export class PreferenceController {
   async savePreferences(details: Details) {
     return preferenceService.savePreferences(details);
   }
+
+  async getPreferences() {
+    return preferenceService.getPreferences();
+  }
 }

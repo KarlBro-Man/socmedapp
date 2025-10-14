@@ -40,16 +40,39 @@ const Page = () => {
   const [dbPreferences, setDbPreferences] = useState<Preferences>({});
 
   useEffect(() => {
-    setDbBrandDetails({
-      brandName: "Test",
-      industry: "fashion",
-      audience: "genz",
-    });
-    setDbPreferences({
-      tone: "Test",
-      length: "short",
-      contentFocus: ["educational", "promotional"],
-    });
+    const setDbData = async () => {
+      try {
+        console.log("dbdata");
+        const getBrandDetailsResponse = (
+          await axios.get("/api/getBrandDetails")
+        ).data.data;
+        const getPreferencesResponse = (await axios.get("/api/getPreferences"))
+          .data.data;
+        const getGeneralSettingsResponse = (
+          await axios.get("/api/getGeneralSettings")
+        ).data.data;
+
+        console.log(getBrandDetailsResponse);
+        console.log(getPreferencesResponse);
+        console.log(getGeneralSettingsResponse);
+
+        setDbBrandDetails({
+          brandName: getBrandDetailsResponse.business_name,
+          industry: getBrandDetailsResponse.industry,
+          audience: getBrandDetailsResponse.audience,
+        });
+        setDbPreferences({
+          tone: getPreferencesResponse.tone,
+          length: getPreferencesResponse.length,
+          contentFocus: getPreferencesResponse.content_focus
+            ? getPreferencesResponse.content_focus.split(",")
+            : [],
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    };
+    setDbData();
   }, []);
 
   // when DB data is ready, prefill preferences content focus
@@ -91,7 +114,9 @@ const Page = () => {
     const brandDetailsData = brandDetails;
     const preferencesData = {
       ...preferences,
-      contentFocus: preferences.contentFocus?.join(",") || "",
+      contentFocus: Array.isArray(preferences.contentFocus)
+        ? preferences.contentFocus.join(",")
+        : preferences.contentFocus || "",
     };
 
     console.log(brandDetailsData);
@@ -342,46 +367,6 @@ const Page = () => {
             <Card className="flex flex-col px-[32px] w-4/7">
               <div>
                 <Large className="text-[18px] text-secondary">
-                  Generation Settings
-                </Large>
-                <Muted>How often should AI draft posts for you?</Muted>
-              </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor="brandName">
-                  <CardLabel className="text-secondary">Interval</CardLabel>
-                </label>
-                <input
-                  onChange={(e) => setPostInterval(e.target.value)}
-                  id="brandName"
-                  type="text"
-                  placeholder="e.g. Acme Co."
-                  className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background 
-                           file:border-0 file:bg-transparent file:text-sm file:font-medium 
-                           placeholder:text-muted-foreground 
-                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                />
-              </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor="brandName">
-                  <CardLabel className="text-secondary">
-                    Draft Quantity
-                  </CardLabel>
-                </label>
-                <input
-                  onChange={(e) => setdraftQuantity(e.target.value)}
-                  id="brandName"
-                  type="text"
-                  placeholder="e.g. Acme Co."
-                  className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background 
-                           file:border-0 file:bg-transparent file:text-sm file:font-medium 
-                           placeholder:text-muted-foreground 
-                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                />
-              </div>
-            </Card>
-            <Card className="flex flex-col px-[32px] w-4/7">
-              <div>
-                <Large className="text-[18px] text-secondary">
                   Schedule Settings
                 </Large>
                 <Muted>When should your posts go live?</Muted>
@@ -421,6 +406,46 @@ const Page = () => {
                 >
                   Enable Smart Scheduling
                 </label>
+              </div>
+            </Card>
+            {/* <Card className="flex flex-col px-[32px] w-4/7">
+              <div>
+                <Large className="text-[18px] text-secondary">
+                  Generation Settings
+                </Large>
+                <Muted>How often should AI draft posts for you?</Muted>
+              </div>
+              <div className="flex flex-col gap-2">
+                <label htmlFor="brandName">
+                  <CardLabel className="text-secondary">Interval</CardLabel>
+                </label>
+                <input
+                  onChange={(e) => setPostInterval(e.target.value)}
+                  id="brandName"
+                  type="text"
+                  placeholder="e.g. Acme Co."
+                  className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background 
+                           file:border-0 file:bg-transparent file:text-sm file:font-medium 
+                           placeholder:text-muted-foreground 
+                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                />
+              </div>
+              <div className="flex flex-col gap-2">
+                <label htmlFor="brandName">
+                  <CardLabel className="text-secondary">
+                    Draft Quantity
+                  </CardLabel>
+                </label>
+                <input
+                  onChange={(e) => setdraftQuantity(e.target.value)}
+                  id="brandName"
+                  type="text"
+                  placeholder="e.g. Acme Co."
+                  className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background 
+                           file:border-0 file:bg-transparent file:text-sm file:font-medium 
+                           placeholder:text-muted-foreground 
+                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                />
               </div>
             </Card>
             <Card className="flex flex-col px-[32px] w-4/7">
@@ -492,7 +517,7 @@ const Page = () => {
                   </label>
                 </div>
               </div>
-            </Card>
+            </Card> */}
           </div>
           <br />
           <Button type="submit">Save</Button>

@@ -16,4 +16,8 @@ export class GeneralSettingsController {
   async saveGeneralSettings(details: Details) {
     return generalSettingsService.saveGeneralSettings(details);
   }
+
+  async getGeneralSettings() {
+    return generalSettingsService.getGeneralSettings();
+  }
 }
