@@ -146,7 +146,7 @@ export class PostService {
           social_media_platform: true,
         },
       });
-      console.log("POSTS: ", posts);
+      console.log("POSTS bro: ", posts);
 
       const formattedPosts = posts.map((post) => ({
         ...post,
@@ -240,6 +240,33 @@ export class PostService {
     } catch (e) {
       return NextResponse.json(
         { message: "Internal Server Error" },
+        { status: 500 }
+      );
+    }
+  }
+
+  async returnToDraft(id: number) {
+    try {
+      console.log("server id: ", id);
+      const dbPost = await postRepository.findOneBy({ id });
+
+      if (!dbPost) {
+        return NextResponse.json(
+          { message: "Cannot find post" },
+          { status: 404 }
+        );
+      }
+
+      dbPost.status = PostStatus.DRAFT;
+      const response = await postRepository.save(dbPost);
+
+      return NextResponse.json(
+        { message: "Post moved to draft", data: response },
+        { status: 200 }
+      );
+    } catch (e: any) {
+      return NextResponse.json(
+        { message: "Internal server errorasd", error: e },
         { status: 500 }
       );
     }

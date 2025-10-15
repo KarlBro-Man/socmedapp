@@ -28,6 +28,10 @@ export class PostController {
     return await postService.approvePost(id, scheduledAt);
   }
 
+  async returnToDraft(id: number) {
+    return await postService.returnToDraft(id);
+  }
+
   async deletePost(id: any) {
     const parsedId = parseInt(id);
     return await postService.deletePost(parsedId);

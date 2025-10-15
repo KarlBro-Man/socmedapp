@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Calendar as RBCalendar,
   dateFnsLocalizer,
@@ -22,6 +22,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "./ui/card";
 import Preview from "./Preview";
 import LinkedInPreview from "./previews/LinkedInPreview";
+import axios from "axios";
+import { toast } from "sonner";
 
 const locales = { "en-US": enUS };
 const localizer = dateFnsLocalizer({
@@ -34,9 +36,10 @@ const localizer = dateFnsLocalizer({
 
 interface BigCalendarProps {
   events: Event[];
+  setUpdate: any;
 }
 
-const BigCalendar = ({ events }: BigCalendarProps) => {
+const BigCalendar = ({ events, setUpdate }: BigCalendarProps) => {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -45,6 +48,23 @@ const BigCalendar = ({ events }: BigCalendarProps) => {
     setIsOpen(true);
   };
 
+  const handleReturnToDrafts = async (post) => {
+    console.log("postdata", post.id);
+    try {
+      const response = await axios.patch("/api/returnToDraft", { id: post.id });
+
+      console.log(response.data);
+
+      setIsOpen(false);
+      toast("Post moved to draft", {
+        description: "The post has been successfully moved Approved to Draft.",
+        duration: 4000,
+      });
+      setUpdate((prev) => (prev += 1));
+    } catch (e) {
+      console.error(e);
+    }
+  };
   return (
     <div className="flex-1 overflow-hidden">
       <RBCalendar
@@ -74,8 +94,14 @@ const BigCalendar = ({ events }: BigCalendarProps) => {
             <span>LinkedIn</span>
           </DialogHeader>
           <LinkedInPreview content={selectedEvent?.title} />
-          <div className="flex justify-end">
-            <Button variant="secondary" onClick={() => setIsOpen(false)}>
+          <div className="flex justify-between ">
+            <Button
+              variant="outline"
+              onClick={() => handleReturnToDrafts(selectedEvent)}
+            >
+              Return post to drafts
+            </Button>
+            <Button variant="default" onClick={() => setIsOpen(false)}>
               Close
             </Button>
           </div>

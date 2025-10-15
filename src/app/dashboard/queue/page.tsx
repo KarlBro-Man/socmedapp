@@ -8,6 +8,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 
 interface Event {
+  id?: number;
   title: string;
   start: Date;
   end: Date;
@@ -15,6 +16,7 @@ interface Event {
 const Page = () => {
   const [data, setData] = useState<Post[]>([]);
   const [events, setEvents] = useState<Event[]>([]);
+  const [update, setUpdate] = useState(1);
 
   useEffect(() => {
     async function getData() {
@@ -25,6 +27,7 @@ const Page = () => {
       const posts: Event[] = [];
       result.forEach((post) => {
         const event: Event = {
+          id: post.id,
           title: post.content,
           start: new Date(post.scheduled_at),
           end: new Date(post.scheduled_at),
@@ -40,13 +43,13 @@ const Page = () => {
     }
 
     getData();
-  }, []);
+  }, [update]);
 
   return (
     <div className="flex flex-col h-screen px-[24px] py-[32px]">
       <Card className="flex flex-col h-full pt-[32px] px-[32px]">
         <Large>Queue</Large>
-        <BigCalendar events={events} />
+        <BigCalendar events={events} setUpdate={setUpdate} />
       </Card>
     </div>
   );
