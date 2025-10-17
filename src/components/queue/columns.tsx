@@ -36,7 +36,7 @@ export const columns: ColumnDef<Post>[] = [
   },
   {
     accessorKey: "date",
-    header: "Date Saved",
+    header: "Scheduled at",
   },
   {
     id: "actions",

@@ -21,6 +21,8 @@ import {
   Rows4,
   Users,
   Settings,
+  Images,
+  CalendarDays,
 } from "lucide-react";
 
 import Link from "next/link";
@@ -120,35 +122,43 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup> */}
-        <Button asChild>
+        {/* <Button asChild>
           <Link href="/dashboard/new">Create Drafts</Link>
-        </Button>
+        </Button> */}
         <SidebarGroup>
           <SidebarGroupLabel>Overview</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {/* <SidebarMenuItem>
+              <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link href="/dashboard/home">
                     <House />
                     <span>Dashboard</span>
                   </Link>
                 </SidebarMenuButton>
-              </SidebarMenuItem> */}
+              </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link href="/dashboard/drafts">
                     <BookDashed />
-                    <span>Saved Drafts</span>
+                    <span>Upcoming Posts</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <a href="/dashboard/queue">
-                    <Rows4 />
-                    <span>Post Queue</span>
+                    <CalendarDays />
+                    <span>Post Calendar</span>
                   </a>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="#">
+                    <Images />
+                    <span>Images</span>
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>

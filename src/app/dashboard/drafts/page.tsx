@@ -70,7 +70,7 @@ export default function Page() {
   return (
     <div className="flex flex-col min-h-screen px-[24px] py-[32px]">
       <Card className="flex flex-col pt-[32px] px-[32px] ">
-        <Large>Saved Drafts</Large>
+        <Large>Queue</Large>
         <div className="flex flex-row w-full gap-4 items-start">
           <div className="flex flex-col w-11/20">
             <DataTable

@@ -22,7 +22,7 @@ const Page = async () => {
             <Tiny>View Calendar</Tiny>
           </Card>
 
-          <Card className="flex flex-col w-1/3 min-h-[146px] items-center justify-center gap-0">
+          {/* <Card className="flex flex-col w-1/3 min-h-[146px] items-center justify-center gap-0">
             <Link
               href="/dashboard/new"
               className="flex flex-col items-center justify-center gap-0"
@@ -30,16 +30,16 @@ const Page = async () => {
               <CardLabel className="text-primary">Create Manual Post</CardLabel>
               <MdAddBox className="text-primary" size={54} />
             </Link>
-          </Card>
+          </Card> */}
         </div>
         <Card className="flex flex-col px-[24px]">
-          <CardLabel className="text-[16px]">Top posts this week</CardLabel>
+          <CardLabel className="text-[16px]">Upcoming posts</CardLabel>
           <div className="flex flex-row gap-8">
             <Card className="w-[400px] min-h-[420]">Hello</Card>
             <Card className="w-[400px] min-h-[420]">Hello</Card>
           </div>
         </Card>
-        <Card className="flex flex-col pl-[24px] pr-[445px]">
+        {/* <Card className="flex flex-col pl-[24px] pr-[445px]">
           <CardLabel className="text-[16px]">
             Improve Your Post Quality
           </CardLabel>
@@ -83,7 +83,7 @@ const Page = async () => {
               <Button>Change Schedule</Button>
             </div>
           </div>
-        </Card>
+        </Card> */}
       </Card>
     </div>
   );

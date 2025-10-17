@@ -48,7 +48,7 @@ const Page = () => {
   return (
     <div className="flex flex-col h-screen px-[24px] py-[32px]">
       <Card className="flex flex-col h-full pt-[32px] px-[32px]">
-        <Large>Queue</Large>
+        <Large>Calendar</Large>
         <BigCalendar events={events} setUpdate={setUpdate} />
       </Card>
     </div>
