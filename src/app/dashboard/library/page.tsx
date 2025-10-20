@@ -6,10 +6,19 @@ import { Card } from "@/components/ui/card";
 import { Large } from "@/components/ui/Typography";
 import { CloudUpload, X } from "lucide-react";
 import Dropzone, { FileWithPath } from "react-dropzone";
+import { Button } from "@/components/ui/button";
 
 const Page = () => {
   const [files, setFiles] = useState<FileWithPath[]>([]);
   const [uploading, setUploading] = useState(false);
+
+  // Placeholder for user's uploaded images
+  const [libraryImages, setLibraryImages] = useState<string[]>([
+    "/placeholder1.jpg",
+    "/placeholder2.jpg",
+    "/placeholder3.jpg",
+    "/placeholder4.jpg",
+  ]);
 
   const handleDrop = useCallback((acceptedFiles: FileWithPath[]) => {
     setFiles((prev) => [...prev, ...acceptedFiles]);
@@ -34,11 +43,14 @@ const Page = () => {
     try {
       setUploading(true);
       const response = await axios.post("/api/upload", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
+        headers: { "Content-Type": "multipart/form-data" },
       });
       console.log("Upload success:", response.data);
+
+      // For demo: add uploaded images to library (replace with actual URLs from backend)
+      const newImages = files.map((file) => URL.createObjectURL(file));
+      setLibraryImages((prev) => [...newImages, ...prev]);
+
       setFiles([]); // Clear files after upload
     } catch (error) {
       console.error("Upload error:", error);
@@ -48,9 +60,9 @@ const Page = () => {
   };
 
   return (
-    <div className="flex flex-col h-screen px-6 py-8 bg-gray-50">
+    <div className="flex flex-col min-h-screen px-6 py-8 bg-gray-50">
       <Card className="flex flex-col h-full pt-8 px-8">
-        <Large className="mb-6">Upload Your Files</Large>
+        <Large className="mb-6">Image Library</Large>
 
         <Dropzone onDrop={handleDrop} accept={{ "image/*": [] }}>
           {({ getRootProps, getInputProps, isDragActive }) => (
@@ -95,9 +107,7 @@ const Page = () => {
                             src={preview}
                             alt={file.name}
                             className="object-cover w-full h-full cursor-default"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                            }}
+                            onClick={(e) => e.stopPropagation()}
                           />
                         ) : (
                           <p className="text-xs text-gray-500 p-1 text-center break-words">
@@ -123,13 +133,32 @@ const Page = () => {
           )}
         </Dropzone>
 
-        <button
+        <Button
           onClick={handleUpload}
           disabled={files.length === 0 || uploading}
-          className="mt-6 px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:bg-gray-300"
+          className="px-6 py-2 text-white rounded-lg disabled:bg-gray-300 w-fit cursor-pointer"
         >
           {uploading ? "Uploading..." : "Upload Images"}
-        </button>
+        </Button>
+
+        {/* User Image Library */}
+        <Card className="mt-10 p-6">
+          <h2 className="text-lg font-semibold mb-4">Your Image Library</h2>
+          <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            {libraryImages.map((src, index) => (
+              <div
+                key={index}
+                className="w-full h-24 border rounded-lg  bg-gray-100 flex items-center justify-center"
+              >
+                <img
+                  src={src}
+                  alt={`Library image ${index + 1}`}
+                  className="object-cover w-full h-full"
+                />
+              </div>
+            ))}
+          </div>
+        </Card>
       </Card>
     </div>
   );
