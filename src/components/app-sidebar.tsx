@@ -155,9 +155,9 @@ export function AppSidebar() {
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link href="#">
+                  <Link href="/dashboard/library">
                     <Images />
-                    <span>Images</span>
+                    <span>Library</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

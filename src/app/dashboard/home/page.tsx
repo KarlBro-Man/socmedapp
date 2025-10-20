@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CardLabel, H1, Large, Muted, Tiny } from "@/components/ui/Typography";
-import { CirclePlus } from "lucide-react";
+import { CalendarDays, CirclePlus, ImagePlus, Settings } from "lucide-react";
 import Link from "next/link";
 import { MdAddBox } from "react-icons/md";
 
@@ -11,15 +11,51 @@ const Page = async () => {
       <Card className="flex flex-col h-full pt-[32px] px-[32px]">
         <Large>Dashboard</Large>
         <div className="flex flex-row w-full gap-5">
-          <Card className="flex w-1/3 min-h-[146px] py-[16px] px-[24px] gap-2">
+          {/* <Card className="flex w-1/3 min-h-[146px] py-[16px] px-[24px] gap-2">
             <CardLabel>Drafted posts:</CardLabel>
             <H1 className="text-primary">12</H1>
             <Tiny>Review them now</Tiny>
+          </Card> */}
+          <Card className="flex flex-col justify-between w-1/3 min-h-[180px] py-[16px] px-[24px] text-center items-center">
+            {/* <CalendarDays className="text-primary" size={40} /> */}
+            <div className="flex flex-col items-center gap-1">
+              <CardLabel className="text-primary">Posts in Queue</CardLabel>
+              <H1 className="text-primary">6</H1>
+              <Tiny>View your scheduled posts and calendar.</Tiny>
+            </div>
+            <Link href="/dashboard/queue">
+              <Button size="sm" className="cursor-pointer">
+                View Calendar
+              </Button>
+            </Link>
           </Card>
-          <Card className="flex w-1/3 min-h-[146px] py-[16px] px-[24px] gap-2">
-            <CardLabel>Posts in queue:</CardLabel>
-            <H1 className=" text-primary">6</H1>
-            <Tiny>View Calendar</Tiny>
+          <Card className="flex flex-col justify-between w-1/3 min-h-[146px] py-[16px] px-[24px] gap-2 text-center items-center">
+            <ImagePlus className="text-primary" size={40} />
+            <div className="flex flex-col items-center gap-1">
+              <CardLabel className="text-primary">Upload Images</CardLabel>
+              <Tiny>
+                Add images so we can create posts with your own media.
+              </Tiny>
+            </div>
+            <Link href="/dashboard/upload-images">
+              <Button size="sm" className="cursor-pointer">
+                Upload Images
+              </Button>
+            </Link>
+          </Card>
+          <Card className="flex flex-col justify-between w-1/3 min-h-[146px] py-[16px] px-[24px] gap-2 text-center items-center">
+            <Settings className="text-primary" size={40} />
+            <div className="flex flex-col items-center gap-1">
+              <CardLabel className="text-primary">Finish your setup</CardLabel>
+              <Tiny>
+                Set up your account and connect platforms to start posting.
+              </Tiny>
+            </div>
+            <Link href="/dashboard/settings">
+              <Button size="sm" className="cursor-pointer">
+                Go to Settings
+              </Button>
+            </Link>
           </Card>
 
           {/* <Card className="flex flex-col w-1/3 min-h-[146px] items-center justify-center gap-0">
