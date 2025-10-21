@@ -37,7 +37,7 @@ const Page = async () => {
                 Add images so we can create posts with your own media.
               </Tiny>
             </div>
-            <Link href="/dashboard/upload-images">
+            <Link href="/dashboard/library">
               <Button size="sm" className="cursor-pointer">
                 Upload Images
               </Button>

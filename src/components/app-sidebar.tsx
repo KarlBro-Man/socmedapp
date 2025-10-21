@@ -63,7 +63,7 @@ export function AppSidebar() {
               asChild
               className="hover:bg-white focus:bg-white active:bg-white"
             >
-              <Link href="/dashboard/new">
+              <Link href="/dashboard/home">
                 <div className="flex flex-row gap-1 ">
                   <IoIosSend size={32} className="text-primary" />
                   <Large className="text-primary">Socmedapp</Large>

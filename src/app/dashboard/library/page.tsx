@@ -46,7 +46,7 @@ const Page = () => {
 
     try {
       setUploading(true);
-      const response = await axios.post("/api/upload", formData, {
+      const response = await axios.post("/api/imageupload", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       console.log("Upload success:", response.data);
