@@ -7,6 +7,7 @@ import { CompanyDetails } from "../database/models/CompanyDetails";
 import { BrandDetails } from "../database/models/BrandDetails";
 import { Preference } from "../database/models/Preference";
 import { GeneralSetting } from "../database/models/GeneralSetting";
+import { Image } from "../database/models/Image";
 
 const AppDataSource = new DataSource({
   type: "postgres",
@@ -26,6 +27,7 @@ const AppDataSource = new DataSource({
     BrandDetails,
     Preference,
     GeneralSetting,
+    Image,
   ],
   subscribers: [],
   migrations: [],
