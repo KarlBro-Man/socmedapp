@@ -1,5 +1,42 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import fs from "fs";
+import path from "path";
 
 export async function POST(req: NextRequest) {
-  const { Hello } = await req.json();
+  try {
+    const formData = await req.formData();
+
+    // Get files
+    const files = formData.getAll("images") as File[];
+
+    if (!files || files.length === 0) {
+      return NextResponse.json({ error: "No files uploaded" }, { status: 400 });
+    }
+
+    // Ensure upload directory exists
+    const uploadDir = path.join(process.cwd(), "public/uploads");
+    if (!fs.existsSync(uploadDir)) {
+      fs.mkdirSync(uploadDir, { recursive: true });
+    }
+
+    const uploadedUrls: string[] = [];
+
+    for (const file of files) {
+      const arrayBuffer = await file.arrayBuffer();
+      const buffer = Buffer.from(arrayBuffer);
+      const fileName = `${Date.now()}-${file.name}`;
+      const filePath = path.join(uploadDir, fileName);
+
+      fs.writeFileSync(filePath, buffer);
+      uploadedUrls.push(`/uploads/${fileName}`);
+    }
+
+    return NextResponse.json({
+      message: "Files uploaded",
+      files: uploadedUrls,
+    });
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json({ error: "Upload failed" }, { status: 500 });
+  }
 }
