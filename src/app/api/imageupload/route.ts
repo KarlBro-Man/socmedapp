@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { supabase } from "@/app/lib/supabase/supabaseConfig";
 
 export async function POST(req: NextRequest) {
   try {
@@ -27,8 +28,19 @@ export async function POST(req: NextRequest) {
       const fileName = `${Date.now()}-${file.name}`;
       const filePath = path.join(uploadDir, fileName);
 
-      fs.writeFileSync(filePath, buffer);
-      uploadedUrls.push(`/uploads/${fileName}`);
+      // fs.writeFileSync(filePath, buffer);
+      const { data, error } = await supabase.storage
+        .from("Images")
+        .upload(`public/${fileName}`, buffer);
+
+      console.log("Data: ", data);
+      console.log("Error: ", error);
+
+      // Get public URL
+      const publicUrl = supabase.storage
+        .from("Images")
+        .getPublicUrl(`public/${fileName}`);
+      uploadedUrls.push(publicUrl.data.publicUrl);
     }
 
     return NextResponse.json({
