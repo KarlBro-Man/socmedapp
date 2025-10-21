@@ -7,26 +7,31 @@ import { Large } from "@/components/ui/Typography";
 import { CloudUpload, Trash2, X } from "lucide-react";
 import Dropzone, { FileWithPath } from "react-dropzone";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 const Page = () => {
   const [files, setFiles] = useState<FileWithPath[]>([]);
   const [uploading, setUploading] = useState(false);
+  const [update, setUpdate] = useState(1);
 
   // Placeholder for user's uploaded images
-  const [libraryImages, setLibraryImages] = useState<string[]>([
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
-  ]);
+  const [libraryImages, setLibraryImages] = useState<string[]>([]);
 
   const handleDrop = useCallback((acceptedFiles: FileWithPath[]) => {
     setFiles((prev) => [...prev, ...acceptedFiles]);
   }, []);
+
+  useEffect(() => {
+    const getImages = async () => {
+      const response = await axios.get("/api/getImages");
+      console.log("response: ", response.data.data);
+
+      const urls = response.data.data.map((item) => item.url);
+      console.log(urls);
+      setLibraryImages(urls);
+    };
+    getImages();
+  }, [update]);
 
   useEffect(() => {
     return () => {
@@ -51,11 +56,14 @@ const Page = () => {
       });
       console.log("Upload success:", response.data);
 
-      // For demo: add uploaded images to library (replace with actual URLs from backend)
-      const newImages = files.map((file) => URL.createObjectURL(file));
-      setLibraryImages((prev) => [...newImages, ...prev]);
+      setUpdate((prev) => (prev += 1));
 
       setFiles([]); // Clear files after upload
+
+      toast("Image saved", {
+        description: "The image has been successfully saved",
+        duration: 4000,
+      });
     } catch (error) {
       console.error("Upload error:", error);
     } finally {
