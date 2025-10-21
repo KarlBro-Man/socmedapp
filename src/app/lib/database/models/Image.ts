@@ -17,11 +17,8 @@ export class Image {
   @Column({ type: "varchar", length: 255 })
   filename?: string;
 
-  @Column({ type: "varchar", length: 100, nullable: true })
-  mimetype?: string;
-
-  @Column({ type: "bytea" }) // PostgreSQL binary type
-  data?: Buffer;
+  @Column({ type: "varchar", length: 255 })
+  url?: string;
 
   @CreateDateColumn()
   createdAt?: Date;

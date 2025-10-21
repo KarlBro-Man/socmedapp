@@ -2,9 +2,29 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { supabase } from "@/app/lib/supabase/supabaseConfig";
+import { imageRepository } from "@/app/lib/repositories/image.repository";
+import { Image } from "@/app/lib/database/models/Image";
+import { getServerSession } from "next-auth";
+import { userRepository } from "@/app/lib/repositories/user.repository";
 
 export async function POST(req: NextRequest) {
+  // Validate if session is existing
+  const session = await getServerSession();
+  if (!session || !session.user?.name || !session.user?.email) {
+    return NextResponse.json(
+      { message: "No session testingers" },
+      { status: 400 }
+    );
+  }
   try {
+    // Validate if user exists
+    const user = await userRepository.findOneBy({
+      username: session.user?.name,
+      email: session.user?.email,
+    });
+    if (!user) {
+      return NextResponse.json({ message: "User not found" }, { status: 404 });
+    }
     const formData = await req.formData();
 
     // Get files
@@ -14,21 +34,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No files uploaded" }, { status: 400 });
     }
 
-    // Ensure upload directory exists
-    const uploadDir = path.join(process.cwd(), "public/uploads");
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
-
     const uploadedUrls: string[] = [];
 
     for (const file of files) {
       const arrayBuffer = await file.arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
       const fileName = `${Date.now()}-${file.name}`;
-      const filePath = path.join(uploadDir, fileName);
 
-      // fs.writeFileSync(filePath, buffer);
       const { data, error } = await supabase.storage
         .from("Images")
         .upload(`public/${fileName}`, buffer);
@@ -41,6 +53,14 @@ export async function POST(req: NextRequest) {
         .from("Images")
         .getPublicUrl(`public/${fileName}`);
       uploadedUrls.push(publicUrl.data.publicUrl);
+
+      // Save to DB
+      const image = new Image();
+      image.filename = fileName;
+      image.url = publicUrl.data.publicUrl;
+      image.user = user;
+      const response = await imageRepository.save(image);
+      console.log("Response: ", response);
     }
 
     return NextResponse.json({
