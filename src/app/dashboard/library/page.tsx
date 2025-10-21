@@ -4,7 +4,7 @@ import { useState, useCallback, useEffect } from "react";
 import axios from "axios";
 import { Card } from "@/components/ui/card";
 import { Large } from "@/components/ui/Typography";
-import { CloudUpload, X } from "lucide-react";
+import { CloudUpload, Trash2, X } from "lucide-react";
 import Dropzone, { FileWithPath } from "react-dropzone";
 import { Button } from "@/components/ui/button";
 
@@ -14,10 +14,14 @@ const Page = () => {
 
   // Placeholder for user's uploaded images
   const [libraryImages, setLibraryImages] = useState<string[]>([
-    "/placeholder1.jpg",
-    "/placeholder2.jpg",
-    "/placeholder3.jpg",
-    "/placeholder4.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png",
   ]);
 
   const handleDrop = useCallback((acceptedFiles: FileWithPath[]) => {
@@ -143,18 +147,33 @@ const Page = () => {
 
         {/* User Image Library */}
         <Card className="mt-10 p-6">
-          <h2 className="text-lg font-semibold mb-4">Your Image Library</h2>
-          <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          <h2 className="text-lg font-semibold mb-4">Uploaded Images</h2>
+          <div className="grid grid-cols-4 gap-4">
             {libraryImages.map((src, index) => (
               <div
                 key={index}
-                className="w-full h-24 border rounded-lg  bg-gray-100 flex items-center justify-center"
+                className="h-[250px] flex items-center justify-center "
               >
-                <img
-                  src={src}
-                  alt={`Library image ${index + 1}`}
-                  className="object-cover w-full h-full"
-                />
+                <div className="w-full max-h-fit group relative">
+                  <img
+                    src={src}
+                    alt={`Library image ${index + 1}`}
+                    className="object-contain w-full h-full"
+                  />
+                  <div
+                    className="absolute inset-0 bg-black/50 opacity-0 
+               group-hover:opacity-100 transition-opacity duration-100"
+                  ></div>
+                  <div
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
+               opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  >
+                    <Trash2
+                      size={35}
+                      className="cursor-pointer text-destructive"
+                    />
+                  </div>
+                </div>
               </div>
             ))}
           </div>
