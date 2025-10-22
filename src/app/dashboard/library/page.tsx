@@ -82,6 +82,10 @@ const Page = () => {
       console.log(response);
 
       setUpdate((prev) => (prev += 1));
+      toast("Image deleted", {
+        description: "The image has been successfully deleted",
+        duration: 4000,
+      });
     } catch (e) {
       console.error(e);
     }
