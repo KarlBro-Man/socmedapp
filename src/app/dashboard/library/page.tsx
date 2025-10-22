@@ -16,6 +16,7 @@ const Page = () => {
 
   // Placeholder for user's uploaded images
   const [libraryImages, setLibraryImages] = useState<string[]>([]);
+  const [dbImages, setDbImages] = useState<any>([]);
 
   const handleDrop = useCallback((acceptedFiles: FileWithPath[]) => {
     setFiles((prev) => [...prev, ...acceptedFiles]);
@@ -29,6 +30,7 @@ const Page = () => {
       const urls = response.data.data.map((item) => item.url);
       console.log(urls);
       setLibraryImages(urls);
+      setDbImages(response.data.data);
     };
     getImages();
   }, [update]);
@@ -68,6 +70,20 @@ const Page = () => {
       console.error("Upload error:", error);
     } finally {
       setUploading(false);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    console.log(id);
+    try {
+      const response = await axios.delete("/api/deleteImage", {
+        data: { id: id },
+      });
+      console.log(response);
+
+      setUpdate((prev) => (prev += 1));
+    } catch (e) {
+      console.error(e);
     }
   };
 
@@ -157,14 +173,14 @@ const Page = () => {
         <Card className="mt-10 p-6">
           <h2 className="text-lg font-semibold mb-4">Uploaded Images</h2>
           <div className="grid grid-cols-4 gap-4">
-            {libraryImages.map((src, index) => (
+            {dbImages.map((image, index) => (
               <div
                 key={index}
                 className="h-[250px] flex items-center justify-center "
               >
                 <div className="w-full max-h-fit group relative">
                   <img
-                    src={src}
+                    src={image.url}
                     alt={`Library image ${index + 1}`}
                     className="object-contain w-full h-full"
                   />
@@ -179,6 +195,7 @@ const Page = () => {
                     <Trash2
                       size={35}
                       className="cursor-pointer text-destructive"
+                      onClick={() => handleDelete(image.id)}
                     />
                   </div>
                 </div>

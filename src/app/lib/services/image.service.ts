@@ -46,4 +46,29 @@ export class ImageService {
       );
     }
   }
+
+  async deleteImage(id: number) {
+    try {
+      // Validate if session is existing
+      const session = await getServerSession();
+      if (!session || !session.user?.name || !session.user?.email) {
+        return NextResponse.json(
+          { message: "No session testingers" },
+          { status: 400 }
+        );
+      }
+
+      const response = await imageRepository.delete(id);
+
+      return NextResponse.json(
+        { message: "Successfully deleted image", data: response },
+        { status: 200 }
+      );
+    } catch (e) {
+      return NextResponse.json(
+        { message: "Internal server error", error: e },
+        { status: 500 }
+      );
+    }
+  }
 }
