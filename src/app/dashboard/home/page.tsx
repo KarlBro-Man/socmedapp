@@ -1,5 +1,6 @@
 "use client";
 
+import LinkedInPreview from "@/components/previews/LinkedInPreview";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CardLabel, H1, Large, Muted, Tiny } from "@/components/ui/Typography";
@@ -88,7 +89,21 @@ const Page = () => {
         <Card className="flex flex-col px-[24px]">
           <CardLabel className="text-[16px]">Upcoming posts</CardLabel>
           <div className="flex flex-row gap-8">
-            <Card className="w-[400px] min-h-[420]">Hello</Card>
+            <Card className="w-[400px] min-h-[420] px-5 py-10">
+              <LinkedInPreview
+                content="PS C:\Users\karlm\Documents\pracfol\socmedapp> git push origin main
+Enumerating objects: 11, done.
+Counting objects: 100% (11/11), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (6/6), done.
+Writing objects: 100% (6/6), 567 bytes | 283.00 KiB/s, done.
+Total 6 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (4/4), completed with 4 local objects 
+To github.com:KarlBro-Man/socmedapp.git
+   0ad86bb..f6a8d10  main -> main
+PS C:\Users\karlm\Documents\pracfol\socmedapp> "
+              ></LinkedInPreview>
+            </Card>
             <Card className="w-[400px] min-h-[420]">Hello</Card>
           </div>
         </Card>
