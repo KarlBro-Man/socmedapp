@@ -20,6 +20,10 @@ export class Image {
   @Column({ type: "varchar", length: 255 })
   url?: string;
 
+  // Add this column to track last posted date
+  @Column({ type: "timestamp", nullable: true })
+  lastPostedAt?: Date;
+
   @CreateDateColumn()
   createdAt?: Date;
 
