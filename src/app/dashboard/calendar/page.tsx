@@ -21,7 +21,7 @@ const Page = () => {
   useEffect(() => {
     async function getData() {
       // Fetch data from your API or server here
-      const response = await axios.get("/api/getApprovedPosts");
+      const response = await axios.get("/api/getScheduledPosts");
       const result = response.data.data;
       console.log("Result: ", result);
       const posts: Event[] = [];

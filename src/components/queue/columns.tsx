@@ -35,8 +35,18 @@ export const columns: ColumnDef<Post>[] = [
     },
   },
   {
-    accessorKey: "date",
+    accessorKey: "scheduled_at",
     header: "Scheduled at",
+    cell: ({ row }) => {
+      const dateValue = row.getValue("scheduled_at") as string;
+      const date = new Date(dateValue);
+      const formatted = date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+      return <span>{formatted}</span>;
+    },
   },
   {
     id: "actions",

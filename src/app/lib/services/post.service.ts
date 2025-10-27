@@ -203,7 +203,7 @@ export class PostService {
           social_media_platform: true,
         },
       });
-      console.log("POSTS bro: ", posts);
+      console.log("SCHEDULED POSTS bro: ", posts);
 
       const formattedPosts = posts.map((post) => ({
         ...post,
