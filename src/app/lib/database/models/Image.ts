@@ -22,7 +22,7 @@ export class Image {
 
   // Add this column to track last posted date
   @Column({ type: "timestamp", nullable: true })
-  lastPostedAt?: Date;
+  lastGeneratedAt?: Date;
 
   @CreateDateColumn()
   createdAt?: Date;
