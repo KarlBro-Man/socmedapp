@@ -32,7 +32,7 @@ export default function Page() {
   useEffect(() => {
     async function getData() {
       // Fetch data from your API or server here
-      const response = await axios.get("/api/getDraftPosts");
+      const response = await axios.get("/api/getScheduledPosts");
       const result = response.data.data;
       console.log(result);
       setData(result);
