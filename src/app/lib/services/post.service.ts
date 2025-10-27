@@ -7,7 +7,7 @@ import { userRepository } from "../repositories/user.repository";
 import { getServerSession } from "next-auth";
 import { error } from "console";
 import { DraftPostDTO } from "../dtos/draftpost-request.dto";
-import { IsNull, Not } from "typeorm";
+import { In, IsNull, Not } from "typeorm";
 
 export class PostService {
   async saveScheduledPost(scheduledPost: ScheduledPostDTO) {
@@ -192,7 +192,7 @@ export class PostService {
       const posts = await postRepository.find({
         where: {
           user: { id: userID },
-          status: PostStatus.SCHEDULED,
+          status: In([PostStatus.SCHEDULED, PostStatus.DRAFT]),
           // scheduled_at: Not(IsNull()),
         },
         select: {

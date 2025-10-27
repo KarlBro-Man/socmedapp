@@ -1,11 +1,28 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CardLabel, H1, Large, Muted, Tiny } from "@/components/ui/Typography";
+import axios from "axios";
 import { CalendarDays, CirclePlus, ImagePlus, Settings } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { MdAddBox } from "react-icons/md";
 
-const Page = async () => {
+const Page = () => {
+  const [postCount, setPostCount] = useState();
+
+  useEffect(() => {
+    async function getData() {
+      // Fetch data from your API or server here
+      const response = await axios.get("/api/getScheduledPosts");
+      const result = response.data.data.length;
+      console.log(result);
+      setPostCount(result);
+    }
+
+    getData();
+  }, []);
   return (
     <div className="flex flex-col min-h-screen px-[24px] py-[32px]">
       <Card className="flex flex-col h-full pt-[32px] px-[32px]">
@@ -20,7 +37,7 @@ const Page = async () => {
             {/* <CalendarDays className="text-primary" size={40} /> */}
             <div className="flex flex-col items-center gap-1">
               <CardLabel className="text-primary">Posts in Queue</CardLabel>
-              <H1 className="text-primary">6</H1>
+              <H1 className="text-primary">{postCount}</H1>
               <Tiny>View your scheduled posts and calendar.</Tiny>
             </div>
             <Link href="/dashboard/queue">

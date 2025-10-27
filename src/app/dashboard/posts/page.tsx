@@ -91,7 +91,7 @@ export default function Page() {
               ) : (
                 <LinkedInPreview content={preview} />
               )}
-              {preview === "" ? (
+              {/* {preview === "" ? (
                 <div></div>
               ) : (
                 <div className="flex flex-row w-full items-center justify-between">
@@ -143,7 +143,7 @@ export default function Page() {
                     Approve Post
                   </Button>
                 </div>
-              )}
+              )} */}
             </Card>
           </div>
         </div>

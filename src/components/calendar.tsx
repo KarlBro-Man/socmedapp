@@ -57,7 +57,7 @@ const BigCalendar = ({ events, setUpdate }: BigCalendarProps) => {
 
       setIsOpen(false);
       toast("Post moved to draft", {
-        description: "The post has been successfully moved Approved to Draft.",
+        description: "The post has been successfully moved Scheduled to Draft.",
         duration: 4000,
       });
       setUpdate((prev) => (prev += 1));
