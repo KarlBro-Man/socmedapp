@@ -70,6 +70,7 @@ const BigCalendar = ({ events, setUpdate }: BigCalendarProps) => {
     <div className="flex-1 overflow-hidden">
       <RBCalendar
         defaultView="month"
+        views={["month"]}
         localizer={localizer}
         events={events}
         onSelectEvent={onSelectEvent}
