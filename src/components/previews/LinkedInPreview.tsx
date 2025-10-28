@@ -13,10 +13,10 @@ interface LinkedInPreviewProps {
 }
 
 const LinkedInPreview: React.FC<LinkedInPreviewProps> = ({
-  profileName = "boopbeepdoobap",
-  profileTitle = "Worked at Something Corp.",
-  profileImage = "https://github.com/shadcn.png",
-  timestamp = "2h",
+  profileName = "John Smith",
+  profileTitle = "Software Engineer at Acme Inc.",
+  profileImage = "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+  timestamp = "1h ago",
   content,
   postImage,
 }) => {
