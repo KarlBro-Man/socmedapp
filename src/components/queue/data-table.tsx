@@ -27,6 +27,7 @@ interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
   setPreview?: (value: string) => void; // optional setter
+  setPostImage?: (value: string) => void; // optional setter
   setSelectedPost?: (value: TData) => void; // optional setter
 }
 
@@ -35,6 +36,7 @@ export function DataTable<TData, TValue>({
   data,
   setPreview,
   setSelectedPost,
+  setPostImage,
 }: DataTableProps<TData, TValue>) {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
@@ -47,6 +49,7 @@ export function DataTable<TData, TValue>({
         ...(col.meta ?? {}),
         setPreview,
         setSelectedPost,
+        setPostImage,
       },
     })),
     getCoreRowModel: getCoreRowModel(),
@@ -109,6 +112,10 @@ export function DataTable<TData, TValue>({
 
                     if (setSelectedPost) {
                       setSelectedPost(row.original);
+                    }
+
+                    if (setPostImage) {
+                      setPostImage(row.getValue("image_url"));
                     }
                   }}
                 >

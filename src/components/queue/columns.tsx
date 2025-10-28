@@ -20,7 +20,9 @@ export type Post = {
   id: string;
   platform: string;
   content: string;
+  status: string;
   date: string;
+  image_url: string;
 };
 
 export const columns: ColumnDef<Post>[] = [
@@ -157,5 +159,11 @@ export const columns: ColumnDef<Post>[] = [
         </DropdownMenu>
       );
     },
+  },
+  {
+    accessorKey: "image_url",
+    header: "",
+    size: 0,
+    cell: () => null,
   },
 ];

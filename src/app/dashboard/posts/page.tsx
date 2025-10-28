@@ -26,6 +26,7 @@ export default function Page() {
   const [selectedPost, setSelectedPost] = useState<Post>();
   const [refresh, setRefresh] = useState<boolean>(false);
   const [date, setDate] = React.useState<Date>();
+  const [postImage, setPostImage] = React.useState<string>("");
   const [open, setOpen] = React.useState(false);
   const [time, setTime] = useState("00:00:00");
 
@@ -78,6 +79,7 @@ export default function Page() {
               data={data}
               setPreview={setPreview}
               setSelectedPost={setSelectedPost}
+              setPostImage={setPostImage}
             />
           </div>
           <div className="flex min-h-[600px] h-auto w-9/20">
@@ -89,7 +91,7 @@ export default function Page() {
                   <H3 className="text-gray-500">Select a post to preview</H3>
                 </div>
               ) : (
-                <LinkedInPreview content={preview} />
+                <LinkedInPreview content={preview} postImage={postImage} />
               )}
               {/* {preview === "" ? (
                 <div></div>

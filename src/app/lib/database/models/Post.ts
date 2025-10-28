@@ -26,6 +26,9 @@ export class Post {
   @Column({ type: "text" })
   content?: string;
 
+  @Column({ type: "text", nullable: true })
+  image_url?: string;
+
   @Column({ type: "enum", enum: PostStatus, default: PostStatus.DRAFT })
   status?: PostStatus;
 
