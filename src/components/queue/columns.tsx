@@ -70,6 +70,30 @@ export const columns: ColumnDef<Post>[] = [
             </DropdownMenuItem>
             <DropdownMenuSeparator /> */}
             <DropdownMenuItem
+              className="cursor-pointer"
+              onClick={async () => {
+                //call delete api here
+                try {
+                  const response = await axios.patch("/api/returnToDraft", {
+                    id: post.id,
+                  });
+                  console.log(response);
+
+                  // window.location.reload();
+                  toast("Post drafted", {
+                    description:
+                      "The post has been successfully removed from Drafts.",
+                    duration: 4000,
+                  });
+                } catch (e) {
+                  console.error(e);
+                }
+                console.log(post.id);
+              }}
+            >
+              Return post to draft
+            </DropdownMenuItem>
+            <DropdownMenuItem
               className="text-destructive cursor-pointer"
               onClick={async () => {
                 //call delete api here
@@ -91,7 +115,7 @@ export const columns: ColumnDef<Post>[] = [
                 console.log(post.id);
               }}
             >
-              Discard Draft
+              Discard Post
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

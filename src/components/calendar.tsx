@@ -133,7 +133,7 @@ const BigCalendar = ({ events, setUpdate }: BigCalendarProps) => {
                 variant="outline"
                 onClick={() => handleReturnToDrafts(selectedEvent)}
               >
-                Return post to drafts
+                Return post to draft
               </Button>
             ) : (
               <Button
