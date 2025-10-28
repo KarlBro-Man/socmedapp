@@ -86,6 +86,30 @@ export const columns: ColumnDef<Post>[] = [
               onClick={async () => {
                 //call delete api here
                 try {
+                  const response = await axios.patch("/api/reschedulePost", {
+                    id: post.id,
+                  });
+                  console.log(response);
+
+                  window.location.reload();
+                  // toast("Post drafted", {
+                  //   description:
+                  //     "The post has been successfully removed from Drafts.",
+                  //   duration: 4000,
+                  // });
+                } catch (e) {
+                  console.error(e);
+                }
+                console.log(post.id);
+              }}
+            >
+              Schedule this post
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              className="cursor-pointer"
+              onClick={async () => {
+                //call delete api here
+                try {
                   const response = await axios.patch("/api/returnToDraft", {
                     id: post.id,
                   });
