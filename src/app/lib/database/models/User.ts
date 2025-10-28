@@ -18,6 +18,7 @@ import { CompanyDetails } from "./CompanyDetails";
 import { BrandDetails } from "./BrandDetails";
 import { Preference } from "./Preference";
 import { GeneralSetting } from "./GeneralSetting";
+import { Image } from "./Image";
 
 @Entity("users")
 export class User {
@@ -56,4 +57,7 @@ export class User {
 
   @OneToMany("GeneralSetting", "user")
   settings?: GeneralSetting[];
+
+  @OneToMany("Image", "user")
+  image?: Image[];
 }
