@@ -126,7 +126,10 @@ const BigCalendar = ({ events, setUpdate }: BigCalendarProps) => {
               <FaLinkedin size={25} className="text-primary" />
             </span>
           </DialogHeader>
-          <LinkedInPreview content={selectedEvent?.title} />
+          <LinkedInPreview
+            content={selectedEvent?.title}
+            postImage={selectedEvent?.image_url}
+          />
           <div className="flex justify-between ">
             {selectedEvent?.status === "scheduled" ? (
               <Button

@@ -13,6 +13,7 @@ interface Event {
   start: Date;
   end: Date;
   status?: "draft" | "post"; // add status
+  image_url;
 }
 const Page = () => {
   const [data, setData] = useState<Post[]>([]);
@@ -34,6 +35,7 @@ const Page = () => {
           start: new Date(post.scheduled_at),
           end: new Date(post.scheduled_at),
           status: post.status,
+          image_url: post.image_url,
         };
         console.log("event:", event);
         posts.push(event);
