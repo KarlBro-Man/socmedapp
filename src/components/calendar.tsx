@@ -10,6 +10,7 @@ import { format, parse, startOfWeek, getDay } from "date-fns";
 import { enUS } from "date-fns/locale";
 import "react-big-calendar/lib/addons/dragAndDrop/styles.css";
 import "@/lib/css/react-big-calendar.css";
+import { FaLinkedin } from "react-icons/fa";
 
 import {
   Dialog,
@@ -91,7 +92,9 @@ const BigCalendar = ({ events, setUpdate }: BigCalendarProps) => {
         <DialogContent className="bg-white">
           <DialogHeader className="flex flex-row items-center">
             <DialogTitle>Post Preview</DialogTitle>
-            <span>LinkedIn</span>
+            <span>
+              <FaLinkedin size={25} className="text-primary" />
+            </span>
           </DialogHeader>
           <LinkedInPreview content={selectedEvent?.title} />
           <div className="flex justify-between ">
