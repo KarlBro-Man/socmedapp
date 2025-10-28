@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import axios from "axios";
+import { ArrowUpDown } from "lucide-react";
 import { toast } from "sonner";
 
 // This type is used to define the shape of our data.
@@ -28,7 +29,17 @@ export type Post = {
 export const columns: ColumnDef<Post>[] = [
   {
     accessorKey: "content",
-    header: "Content",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          className="flex gap-0"
+        >
+          Content
+        </Button>
+      );
+    },
     cell: ({ row }) => {
       const content = row.getValue("content") as string;
       const truncated =
@@ -38,7 +49,17 @@ export const columns: ColumnDef<Post>[] = [
   },
   {
     accessorKey: "status",
-    header: "Status",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          className="flex gap-0"
+        >
+          Status
+        </Button>
+      );
+    },
     cell: ({ row }) => {
       const content = row.getValue("status") as string;
       if (content === "draft") {
@@ -50,7 +71,17 @@ export const columns: ColumnDef<Post>[] = [
   },
   {
     accessorKey: "scheduled_at",
-    header: "Scheduled at",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          className="flex gap-0"
+        >
+          Scheduled At
+        </Button>
+      );
+    },
     cell: ({ row }) => {
       const dateValue = row.getValue("scheduled_at") as string;
       const date = new Date(dateValue);
