@@ -35,6 +35,18 @@ export const columns: ColumnDef<Post>[] = [
     },
   },
   {
+    accessorKey: "status",
+    header: "Status",
+    cell: ({ row }) => {
+      const content = row.getValue("status") as string;
+      if (content === "draft") {
+        return <span>Draft</span>;
+      } else if (content === "scheduled") {
+        return <span>Scheduled</span>;
+      }
+    },
+  },
+  {
     accessorKey: "scheduled_at",
     header: "Scheduled at",
     cell: ({ row }) => {
@@ -79,12 +91,12 @@ export const columns: ColumnDef<Post>[] = [
                   });
                   console.log(response);
 
-                  // window.location.reload();
-                  toast("Post drafted", {
-                    description:
-                      "The post has been successfully removed from Drafts.",
-                    duration: 4000,
-                  });
+                  window.location.reload();
+                  // toast("Post drafted", {
+                  //   description:
+                  //     "The post has been successfully removed from Drafts.",
+                  //   duration: 4000,
+                  // });
                 } catch (e) {
                   console.error(e);
                 }
