@@ -12,6 +12,7 @@ interface Event {
   title: string;
   start: Date;
   end: Date;
+  status?: "draft" | "post"; // add status
 }
 const Page = () => {
   const [data, setData] = useState<Post[]>([]);
@@ -26,11 +27,13 @@ const Page = () => {
       console.log("Result: ", result);
       const posts: Event[] = [];
       result.forEach((post) => {
+        console.log(post);
         const event: Event = {
           id: post.id,
           title: post.content,
           start: new Date(post.scheduled_at),
           end: new Date(post.scheduled_at),
+          status: post.status,
         };
         console.log("event:", event);
         posts.push(event);

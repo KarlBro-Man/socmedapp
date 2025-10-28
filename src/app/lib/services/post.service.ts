@@ -201,6 +201,7 @@ export class PostService {
           created_at: true,
           scheduled_at: true,
           social_media_platform: true,
+          status: true,
         },
       });
       console.log("SCHEDULED POSTS bro: ", posts);

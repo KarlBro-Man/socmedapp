@@ -58,7 +58,29 @@ const BigCalendar = ({ events, setUpdate }: BigCalendarProps) => {
 
       setIsOpen(false);
       toast("Post moved to draft", {
-        description: "The post has been successfully moved Scheduled to Draft.",
+        description:
+          "The post has been successfully moved Scheduled to Draft and will not be published at the given date.",
+        duration: 4000,
+      });
+      setUpdate((prev) => (prev += 1));
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const handleReschedule = async (post) => {
+    console.log("postdata", post.id);
+    try {
+      const response = await axios.patch("/api/reschedulePost", {
+        id: post.id,
+      });
+
+      console.log(response.data);
+
+      setIsOpen(false);
+      toast("Post moved to scheduled", {
+        description:
+          "The post has been successfully moved Draft to Scheduled and will be scheduled at the given date.",
         duration: 4000,
       });
       setUpdate((prev) => (prev += 1));
@@ -86,6 +108,13 @@ const BigCalendar = ({ events, setUpdate }: BigCalendarProps) => {
             </span>
           ),
         }}
+        eventPropGetter={(event) => {
+          let backgroundColor = "#4682b4"; // default blue
+          if (event.status === "draft") {
+            backgroundColor = "gray";
+          }
+          return { style: { backgroundColor, color: "white" } };
+        }}
       />
 
       {/* Dialog for selected event */}
@@ -99,12 +128,22 @@ const BigCalendar = ({ events, setUpdate }: BigCalendarProps) => {
           </DialogHeader>
           <LinkedInPreview content={selectedEvent?.title} />
           <div className="flex justify-between ">
-            <Button
-              variant="outline"
-              onClick={() => handleReturnToDrafts(selectedEvent)}
-            >
-              Return post to drafts
-            </Button>
+            {selectedEvent?.status === "scheduled" ? (
+              <Button
+                variant="outline"
+                onClick={() => handleReturnToDrafts(selectedEvent)}
+              >
+                Return post to drafts
+              </Button>
+            ) : (
+              <Button
+                variant="outline"
+                onClick={() => handleReschedule(selectedEvent)}
+              >
+                Schedule post again
+              </Button>
+            )}
+
             <Button variant="default" onClick={() => setIsOpen(false)}>
               Close
             </Button>
