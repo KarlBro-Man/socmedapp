@@ -8,6 +8,16 @@ import { CloudUpload, Trash2, X } from "lucide-react";
 import Dropzone, { FileWithPath } from "react-dropzone";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose,
+} from "@/components/ui/dialog";
 
 const Page = () => {
   const [files, setFiles] = useState<FileWithPath[]>([]);
@@ -18,9 +28,20 @@ const Page = () => {
   const [libraryImages, setLibraryImages] = useState<string[]>([]);
   const [dbImages, setDbImages] = useState<any>([]);
 
-  const handleDrop = useCallback((acceptedFiles: FileWithPath[]) => {
-    setFiles((prev) => [...prev, ...acceptedFiles]);
-  }, []);
+  const handleDrop = useCallback(
+    (acceptedFiles: FileWithPath[], rejectedFiles: any[]) => {
+      setFiles((prev) => [...prev, ...acceptedFiles]);
+      // handle rejected files
+      if (rejectedFiles.length > 0) {
+        const invalidNames = rejectedFiles.map((f) => f.file.name).join(", ");
+        toast("Unsupported file type", {
+          description: "Please upload JPEG or PNG images only.",
+          duration: 4000,
+        });
+      }
+    },
+    []
+  );
 
   useEffect(() => {
     const getImages = async () => {
@@ -96,7 +117,13 @@ const Page = () => {
       <Card className="flex flex-col h-full pt-8 px-8">
         <Large className="mb-6">Image Library</Large>
 
-        <Dropzone onDrop={handleDrop} accept={{ "image/*": [] }}>
+        <Dropzone
+          onDrop={handleDrop}
+          accept={{
+            "image/jpeg": [],
+            "image/png": [],
+          }}
+        >
           {({ getRootProps, getInputProps, isDragActive }) => (
             <div
               {...getRootProps()}
@@ -196,11 +223,37 @@ const Page = () => {
                     className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
                opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   >
-                    <Trash2
-                      size={35}
-                      className="cursor-pointer text-destructive"
-                      onClick={() => handleDelete(image.id)}
-                    />
+                    <Dialog>
+                      <DialogTrigger>
+                        <Trash2
+                          size={35}
+                          className="cursor-pointer text-destructive"
+                          // x
+                        />
+                      </DialogTrigger>
+                      <DialogContent>
+                        <DialogHeader>
+                          <DialogTitle>Delete Image?</DialogTitle>
+                          <DialogDescription>
+                            This action is permanent and cannot be undone. The
+                            image will be removed and will no longer be
+                            available for post creation. You can reupload it
+                            anytime if needed.
+                          </DialogDescription>
+                          <DialogFooter>
+                            <DialogClose asChild>
+                              <Button
+                                variant={"destructive"}
+                                className="cursor-pointer"
+                                onClick={() => handleDelete(image.id)}
+                              >
+                                Delete
+                              </Button>
+                            </DialogClose>
+                          </DialogFooter>
+                        </DialogHeader>
+                      </DialogContent>
+                    </Dialog>
                   </div>
                 </div>
               </div>
