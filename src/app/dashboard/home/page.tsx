@@ -41,7 +41,7 @@ const Page = () => {
               <H1 className="text-primary">{postCount}</H1>
               <Tiny>View your scheduled posts and calendar.</Tiny>
             </div>
-            <Link href="/dashboard/queue">
+            <Link href="/dashboard/calendar">
               <Button size="sm" className="cursor-pointer">
                 View Calendar
               </Button>
