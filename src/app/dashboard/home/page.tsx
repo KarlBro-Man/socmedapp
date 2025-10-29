@@ -1,5 +1,6 @@
 "use client";
 
+import EmblaCarousel from "@/components/EmblaCarousel";
 import LinkedInPreview from "@/components/previews/LinkedInPreview";
 import { Post } from "@/components/queue/columns";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,14 @@ import { useEffect, useState } from "react";
 const Page = () => {
   const [postCount, setPostCount] = useState();
   const [posts, setPosts] = useState<Post[]>([]);
+  const slides = [
+    "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+    "https://images.unsplash.com/photo-1519681393784-d120267933ba",
+    "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+    "https://images.unsplash.com/photo-1519681393784-d120267933ba",
+  ];
 
   useEffect(() => {
     async function getData() {
@@ -75,7 +84,7 @@ const Page = () => {
         <Card className="flex flex-col px-[24px] w-full">
           <CardLabel className="text-[16px]">Upcoming posts</CardLabel>
           <div className="flex flex-row gap-8 overflow-x-auto">
-            {posts &&
+            {/* {posts &&
               posts.map((post) => (
                 <Card
                   className=" flex-shrink-0 w-[400px] h-[420] px-5 py-10 overflow-auto"
@@ -86,7 +95,9 @@ const Page = () => {
                     postImage={post.image_url}
                   />
                 </Card>
-              ))}
+              ))} */}
+
+            <EmblaCarousel slides={slides} />
           </div>
         </Card>
       </Card>
