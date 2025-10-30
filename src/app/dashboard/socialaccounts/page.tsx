@@ -89,8 +89,8 @@ const Page = () => {
   };
 
   return (
-    <div className="flex flex-col h-screen px-[24px] py-[32px]">
-      <Card className="flex flex-col min-h-full pt-[32px] px-[32px]">
+    <div className="flex flex-col min-h-screen px-[24px] py-[32px]">
+      <Card className="flex flex-col pt-[32px] px-[32px]">
         <Large>Social Accounts</Large>
         <div className="flex flex-col gap-12">
           <div className="flex flex-col gap-4">
@@ -173,6 +173,62 @@ const Page = () => {
           <div className="flex flex-col gap-4">
             <CardLabel className="text-gray-400">
               Facebook (Coming soon)
+            </CardLabel>
+            <div className="flex flex-row w-full gap-4">
+              {/* <Card className="flex h-[113px] w-[279px]">asdf</Card> */}
+              <Card className="flex h-[113px] w-[279px] items-center justify-center ">
+                <div className="flex flex-col items-center text-gray-400">
+                  <H2 className="text-[16px]">Connect your Account</H2>
+                  <MdAddBox size={40} />
+                </div>
+              </Card>
+            </div>
+          </div>
+          <div className="flex flex-col gap-4">
+            <CardLabel className="text-gray-400">
+              X/Twitter (Coming soon)
+            </CardLabel>
+            <div className="flex flex-row w-full gap-4">
+              {/* <Card className="flex h-[113px] w-[279px]">asdf</Card> */}
+              <Card className="flex h-[113px] w-[279px] items-center justify-center ">
+                <div className="flex flex-col items-center text-gray-400">
+                  <H2 className="text-[16px]">Connect your Account</H2>
+                  <MdAddBox size={40} />
+                </div>
+              </Card>
+            </div>
+          </div>
+          <div className="flex flex-col gap-4">
+            <CardLabel className="text-gray-400">
+              Instagram (Coming soon)
+            </CardLabel>
+            <div className="flex flex-row w-full gap-4">
+              {/* <Card className="flex h-[113px] w-[279px]">asdf</Card> */}
+              <Card className="flex h-[113px] w-[279px] items-center justify-center ">
+                <div className="flex flex-col items-center text-gray-400">
+                  <H2 className="text-[16px]">Connect your Account</H2>
+                  <MdAddBox size={40} />
+                </div>
+              </Card>
+            </div>
+          </div>
+          <div className="flex flex-col gap-4">
+            <CardLabel className="text-gray-400">
+              Tiktok (Coming soon)
+            </CardLabel>
+            <div className="flex flex-row w-full gap-4">
+              {/* <Card className="flex h-[113px] w-[279px]">asdf</Card> */}
+              <Card className="flex h-[113px] w-[279px] items-center justify-center ">
+                <div className="flex flex-col items-center text-gray-400">
+                  <H2 className="text-[16px]">Connect your Account</H2>
+                  <MdAddBox size={40} />
+                </div>
+              </Card>
+            </div>
+          </div>
+          <div className="flex flex-col gap-4">
+            <CardLabel className="text-gray-400">
+              Youtube (Coming soon)
             </CardLabel>
             <div className="flex flex-row w-full gap-4">
               {/* <Card className="flex h-[113px] w-[279px]">asdf</Card> */}
