@@ -8,7 +8,7 @@ interface LinkedInPreviewProps {
   profileTitle?: string;
   profileImage?: string;
   timestamp?: string;
-  content: string;
+  content: string | undefined;
   postImage?: string;
 }
 

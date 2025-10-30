@@ -7,12 +7,10 @@ import { Card } from "./ui/card";
 import LinkedInPreview from "./previews/LinkedInPreview";
 import { Tiny } from "./ui/Typography";
 import { FaLinkedin } from "react-icons/fa";
+import axios from "axios";
+import { Post } from "@/app/lib/database/models/Post";
 
-interface EmblaCarouselProps {
-  slides: string[];
-}
-
-const EmblaCarousel: React.FC<EmblaCarouselProps> = ({ slides }) => {
+const EmblaCarousel: React.FC = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
     align: "start",
@@ -22,6 +20,8 @@ const EmblaCarousel: React.FC<EmblaCarouselProps> = ({ slides }) => {
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const [posts, setPosts] = useState<Post[]>([]);
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
@@ -45,14 +45,26 @@ const EmblaCarousel: React.FC<EmblaCarouselProps> = ({ slides }) => {
     };
   }, [emblaApi, updateControls]);
 
+  useEffect(() => {
+    async function getData() {
+      // Fetch data from your API or server here
+      const response = await axios.get("/api/getScheduledPosts");
+      const result = response.data.data.length;
+      console.log(result);
+      setPosts(response.data.data);
+    }
+
+    getData();
+  }, []);
+
   return (
     <div className="relative w-full max-w-5xl mx-auto">
       {/* Carousel viewport */}
       <div className="overflow-hidden" ref={emblaRef}>
         {/* Flex container: stretch all flex items */}
         <div className="flex gap-4 items-stretch">
-          {slides.map((src, i) => (
-            <Card key={i} className="flex-[0_0_40%] px-5 py-7">
+          {posts.map((post) => (
+            <Card key={post.id} className="flex-[0_0_40%] px-5 py-7">
               {/* Inner wrapper with min height */}
               <div className="flex flex-row w-full items-center justify-between">
                 <Tiny>
@@ -62,7 +74,10 @@ const EmblaCarousel: React.FC<EmblaCarouselProps> = ({ slides }) => {
                 <FaLinkedin size={25} className="text-primary" />
               </div>
               <div className="min-h-[450px] flex flex-col">
-                <LinkedInPreview content={src} />
+                <LinkedInPreview
+                  content={post.content}
+                  postImage={post.image_url}
+                />
                 {/* Additional elements here will expand the card */}
               </div>
             </Card>
