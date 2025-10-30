@@ -119,7 +119,7 @@ const BigCalendar = ({ events, setUpdate }: BigCalendarProps) => {
 
       {/* Dialog for selected event */}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="bg-white">
+        <DialogContent className="bg-white max-h-[650px] overflow-auto">
           <DialogHeader className="flex flex-row items-center">
             <DialogTitle>Post Preview</DialogTitle>
             <span>
