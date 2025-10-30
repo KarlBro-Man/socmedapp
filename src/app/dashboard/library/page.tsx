@@ -207,7 +207,7 @@ const Page = () => {
             {dbImages.map((image, index) => (
               <div
                 key={index}
-                className="h-[250px] flex items-center justify-center "
+                className="min-h-[250px] h-full flex items-center justify-center "
               >
                 <div className="w-full max-h-fit group relative">
                   <img
