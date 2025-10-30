@@ -14,6 +14,7 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
+import { signIn } from "next-auth/react";
 
 const SignupPage = () => {
   const [loading, setLoading] = useState(false);
@@ -139,8 +140,10 @@ const SignupPage = () => {
           <div className="flex flex-col gap-3 mt-6">
             {/* Google OAuth */}
             <button
-              onClick={() => handleOAuth("google")}
-              className="flex items-center justify-center gap-3 border border-gray-300 rounded-md py-2.5 hover:bg-gray-100 transition"
+              onClick={() =>
+                signIn("google", { callbackUrl: "/dashboard/home" })
+              }
+              className="flex items-center justify-center gap-3 border border-gray-300 rounded-md py-2.5 hover:bg-gray-100 transition cursor-pointer"
             >
               <Image
                 src="/google-logo.png"

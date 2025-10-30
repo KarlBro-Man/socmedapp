@@ -18,10 +18,10 @@ const Header = async () => {
     <div>
       <header className="flex flex-row py-4 px-10 w-full justify-between bg-white">
         <div className="flex items-center ">
-          <Link href="/">
+          <Link href="/" className="cursor=pointer">
             <span className="font-bold text-xl">Your Logo</span>
           </Link>
-          <NavigationMenu className="ml-5">
+          {/* <NavigationMenu className="ml-5">
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuLink asChild>
@@ -39,15 +39,15 @@ const Header = async () => {
                 </NavigationMenuLink>
               </NavigationMenuItem>
             </NavigationMenuList>
-          </NavigationMenu>
+          </NavigationMenu> */}
         </div>
 
         {!session ? (
           <div className="flex flex-row items-center justify-between gap-3">
-            <Button size="sm" variant="outline">
+            <Button size="sm" variant="outline" className="cursor-pointer">
               <Link href="/login">Login</Link>
             </Button>
-            <Button size="sm">
+            <Button size="sm" className="cursor-pointer">
               <Link href="/register">Register</Link>
             </Button>
           </div>
