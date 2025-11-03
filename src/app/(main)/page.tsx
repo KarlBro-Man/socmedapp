@@ -244,27 +244,90 @@ const page = async () => {
           <H2 className="mb-3">Frequently Asked Questions</H2>
           <Accordion type="single" collapsible className="w-5/8">
             <AccordionItem value="item-1">
-              <AccordionTrigger>Is it accessible?</AccordionTrigger>
+              <AccordionTrigger>
+                Does SocMedApp automatically post for me?
+              </AccordionTrigger>
               <AccordionContent>
-                Yes. It adheres to the WAI-ARIA design pattern.
+                Yes! Once you connect your LinkedIn account, SocMedApp will
+                automatically generate and post content for you based on your
+                uploaded images — so your page stays active without you having
+                to lift a finger.
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="item-2">
-              <AccordionTrigger>Is it accessible?</AccordionTrigger>
+              <AccordionTrigger>
+                Is my data and LinkedIn account safe?
+              </AccordionTrigger>
               <AccordionContent>
-                Yes. It adheres to the WAI-ARIA design pattern.
+                Absolutely. Your photos, post data, and LinkedIn credentials are
+                protected with secure encryption. We connect using LinkedIn’s
+                official authentication system (OAuth), so SocMedApp never sees
+                or stores your password.
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="item-3">
-              <AccordionTrigger>Is it accessible?</AccordionTrigger>
+              <AccordionTrigger>
+                Can I review posts before they go live?
+              </AccordionTrigger>
               <AccordionContent>
-                Yes. It adheres to the WAI-ARIA design pattern.
+                For now, SocMedApp posts automatically to make your workflow
+                hands-free — but manual review and approval features are coming
+                soon! You’ll always stay in control of what’s shared.
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="item-4">
-              <AccordionTrigger>Is it accessible?</AccordionTrigger>
+              <AccordionTrigger>
+                What happens to my data if I stop using SocMedApp?
+              </AccordionTrigger>
               <AccordionContent>
-                Yes. It adheres to the WAI-ARIA design pattern.
+                If you cancel your account, your images and post data are
+                securely stored for 30 days in case you want to come back. After
+                that, everything is permanently deleted from our system to
+                protect your privacy.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-5">
+              <AccordionTrigger>
+                What if I don’t have a lot of images to upload yet?
+              </AccordionTrigger>
+              <AccordionContent>
+                That’s totally fine! You can start with just a few marketing
+                photos. SocMedApp will rotate and reuse them intelligently until
+                you upload more. The goal is to keep your page active, even when
+                you’re short on new content.
+              </AccordionContent>
+            </AccordionItem>{" "}
+            <AccordionItem value="item-6">
+              <AccordionTrigger>
+                Which social platforms do you support?
+              </AccordionTrigger>
+              <AccordionContent>
+                Right now, SocMedApp works exclusively with LinkedIn — perfect
+                for professionals and small businesses building their brand. But
+                we’re already working on expanding to Facebook, Instagram, and X
+                (Twitter) soon!
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-7">
+              <AccordionTrigger>
+                Will the AI post anything random or off-brand?
+              </AccordionTrigger>
+              <AccordionContent>
+                Never. SocMedApp only uses your uploaded photos and brand
+                preferences to craft posts. The AI focuses on consistent,
+                on-brand messaging that feels natural and relevant to your
+                audience.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-8">
+              <AccordionTrigger>
+                How much does it cost to use SocMedApp?
+              </AccordionTrigger>
+              <AccordionContent>
+                SocMedApp is currently in its early phase, so pricing is simple
+                and affordable. We want small businesses to grow without
+                breaking the bank. (You can check our latest pricing on the
+                homepage.)
               </AccordionContent>
             </AccordionItem>
           </Accordion>
