@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { H1, Muted } from "@/components/ui/Typography";
 import { Button } from "@/components/ui/button";
@@ -14,11 +14,23 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
-import { signIn } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 const SignupPage = () => {
+  const { data: session, status } = useSession();
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [oauthLoading, setOauthLoading] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (status === "authenticated") {
+      router.push("/dashboard/home");
+    }
+  }, [status, router]);
+
+  if (status === "loading") return null;
+  if (status === "authenticated") return null;
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
