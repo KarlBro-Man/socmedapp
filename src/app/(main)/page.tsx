@@ -36,7 +36,7 @@ const page = async () => {
               dicta iusto porro optio eaque.
             </p>
             <div className="flex gap-3">
-              <Button variant="secondary" size="lg">
+              <Button variant="default" size="lg">
                 Sign up now
               </Button>
               <Button variant="outline" size="lg">
@@ -184,7 +184,7 @@ const page = async () => {
 
         <section
           className="flex flex-col mt-20 p-15 w-full 
-          bg-gradient-to-r from-blue-500 via-indigo-600 to-amber-500
+          bg-secondary
           text-white items-center text-center rounded-2xl shadow-xl"
         >
           <H2 className="text-4xl mb-4">Call to Action</H2>
@@ -194,7 +194,7 @@ const page = async () => {
             perspiciatis dolorum suscipit vel excepturi quae. Veritatis
             molestias non ad ipsam consequuntur dolor.
           </p>
-          <Button size="lg" variant="secondary" className="mt-6 font-semibold">
+          <Button size="lg" className="mt-6 font-semibold bg-accent">
             CTA
           </Button>
         </section>
