@@ -17,6 +17,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import Image from "next/image";
 
 const page = async () => {
   const session = await getServerSession();
@@ -28,16 +29,16 @@ const page = async () => {
           {/* Left side (text content) */}
           <div className="flex flex-col w-full text-left space-y-6">
             <H1 className="text-4xl md:text-5xl font-bold leading-tight">
-              Hero Headline That Grabs Attention
+              Let Your Social Media Run Itself — Beautifully.
             </H1>
             <p className="text-lg text-muted-foreground">
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam
-              tempore velit expedita incidunt molestiae voluptatum ipsa, neque
-              dicta iusto porro optio eaque.
+              Upload your marketing photos once — and let SocMedApp turn them
+              into endless, ready-to-post social media content. Fresh captions.
+              Automated rotation. Zero effort.
             </p>
             <div className="flex gap-3">
               <Button variant="default" size="lg">
-                Sign up now
+                Get Started for Free
               </Button>
               <Button variant="outline" size="lg">
                 Learn more
@@ -47,10 +48,14 @@ const page = async () => {
 
           {/* Right side (image / illustration placeholder) */}
           <div className="mt-10 w-full flex items-center justify-center">
-            <div className="w-full h-64 bg-muted rounded-xl flex items-center justify-center">
-              <span className="text-muted-foreground">
-                [ Image / Illustration ]
-              </span>
+            <div className="w-full h-64 rounded-xl overflow-hidden relative">
+              <Image
+                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c"
+                alt="Team collaboration"
+                fill
+                className="object-cover"
+                priority
+              />
             </div>
           </div>
         </div>
@@ -59,7 +64,7 @@ const page = async () => {
       <div className="flex flex-col items-center justify-center gap-6 w-6/8">
         <section className="flex flex-col mt-20 w-full justify-between items-center">
           <div>
-            <H2>Features</H2>
+            <H2>How It Works</H2>
           </div>
           <div className="flex flex-row w-full gap-10 mt-10 items-stretch">
             <Card className="flex w-full text-center">
@@ -67,14 +72,14 @@ const page = async () => {
                 <Airplay className="w-12 h-12 text-blue-500" />{" "}
                 {/* bigger icon */}
                 <CardTitle>
-                  <H3>Card 1</H3>
+                  <H3>Upload Your Marketing Photos</H3>
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p>
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Rerum, deserunt accusantium harum voluptatibus animi provident
-                  inventore saepe impedit exercitationem.
+                  Add your product images, event shots, or brand visuals to your
+                  personal image library. The more you upload, the smarter and
+                  more dynamic your content becomes.
                 </p>
               </CardContent>
             </Card>
@@ -83,15 +88,14 @@ const page = async () => {
               <CardHeader className="flex flex-col items-center justify-center space-y-3">
                 <Airplay className="w-12 h-12 text-blue-500" />
                 <CardTitle>
-                  <H3>Card 2</H3>
+                  <H3>AI Generates Captions for You</H3>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                ctetur adipisicing elit. Illum, mollitia corrupti! Aliquam
-                facere
                 <p>
-                  Lorem ipsum dolor sit amet conse doloremque voluptas sint esse
-                  magnam nam, itaque tempore.
+                  SocMedApp writes engaging captions, complete with hashtags and
+                  brand-aligned tone — tailored for each photo in your
+                  collection.
                 </p>
               </CardContent>
             </Card>
@@ -100,14 +104,14 @@ const page = async () => {
               <CardHeader className="flex flex-col items-center justify-center space-y-3">
                 <Airplay className="w-12 h-12 text-blue-500" />
                 <CardTitle>
-                  <H3>Card 3</H3>
+                  <H3>Your Feed Stays Active — Automatically</H3>
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p>
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. A
-                  quae libero quo doloribus nisi dolores aperiam, eveniet
-                  corrupti
+                  Our smart rotation system keeps your feed alive. SocMedApp
+                  schedules and refreshes your posts, so your social media stays
+                  consistent even when you’re not online.
                 </p>
               </CardContent>
             </Card>
@@ -116,19 +120,22 @@ const page = async () => {
         <div className="flex flex-col mt-20 w-full">
           <section className="bg-gray-100 flex flex-row justify-center w-full">
             <div className="flex w-full justify-center p-16">
-              <div className="w-full h-64 bg-muted rounded-xl flex items-center justify-center">
-                <span className="text-muted-foreground">
-                  [ Image / Illustration ]
-                </span>
+              <div className="w-full h-64 rounded-xl overflow-hidden relative">
+                <Image
+                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+                  alt="Analytics dashboard illustration"
+                  fill
+                  className="object-cover"
+                />
               </div>
             </div>
+
             <div className="flex flex-col w-full py-16 pr-16">
-              <H2>Benefit 1</H2>
+              <H2>Your Photo Library Becomes a Content Powerhouse</H2>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni
-                modi quae veritatis fuga, at optio perspiciatis error
-                consectetur, obcaecati non doloremque recusandae labore ea porro
-                maiores impedit harum ullam odio.
+                SocMedApp transforms your existing marketing photos into a
+                steady stream of posts. Upload once, and let the app keep your
+                social pages alive with fresh, relevant content.
               </p>
 
               <Button size="sm" variant="outline" className="w-25 mt-5">
@@ -138,12 +145,11 @@ const page = async () => {
           </section>
           <section className="flex flex-row justify-center w-full">
             <div className="flex flex-col w-full py-16 pl-20">
-              <H2>Benefit 2</H2>
+              <H2>Automation That Feels Personal</H2>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni
-                modi quae veritatis fuga, at optio perspiciatis error
-                consectetur, obcaecati non doloremque recusandae labore ea porro
-                maiores impedit harum ullam odio.
+                Every post sounds like you. Our AI adapts to your brand voice —
+                whether friendly, playful, or professional — ensuring your
+                captions connect authentically with your audience.
               </p>
 
               <Button size="sm" variant="outline" className="w-25 mt-5">
@@ -151,33 +157,64 @@ const page = async () => {
               </Button>
             </div>
             <div className="flex w-full justify-center p-16">
-              <div className="w-full h-64 bg-muted rounded-xl flex items-center justify-center">
-                <span className="text-muted-foreground">
-                  [ Image / Illustration ]
-                </span>
+              <div className="w-full h-64 rounded-xl overflow-hidden relative">
+                <Image
+                  src="https://images.unsplash.com/photo-1556761175-4b46a572b786"
+                  alt="Teamwork concept"
+                  fill
+                  className="object-cover"
+                />
               </div>
             </div>
           </section>
           <section className="bg-gray-100 flex flex-row justify-center w-full">
             <div className="flex w-full justify-center p-16">
-              <div className="w-full h-64 bg-muted rounded-xl flex items-center justify-center">
-                <span className="text-muted-foreground">
-                  [ Image / Illustration ]
-                </span>
+              <div className="w-full h-64 rounded-xl overflow-hidden relative">
+                <Image
+                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+                  alt="Technology concept"
+                  fill
+                  className="object-cover"
+                />
               </div>
             </div>
+
             <div className="flex flex-col w-full py-16 pr-16">
-              <H2>Benefit 3</H2>
+              <H2>Save Hours While Growing Your Brand</H2>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni
-                modi quae veritatis fuga, at optio perspiciatis error
-                consectetur, obcaecati non doloremque recusandae labore ea porro
-                maiores impedit harum ullam odio.
+                SocMedApp takes the hardest parts of social media — writing,
+                planning, and scheduling — and automates them with care. You’ll
+                spend less time worrying about content and more time growing
+                your business.
               </p>
 
               <Button size="sm" variant="outline" className="w-25 mt-5">
                 CTA
               </Button>
+            </div>
+          </section>
+          <section className="flex flex-row justify-center w-full">
+            <div className="flex flex-col w-full py-16 pl-20">
+              <H2>Consistency Without the Stress</H2>
+              <p>
+                You don’t need to think about “what to post next.” SocMedApp
+                rotates your content automatically, helping you stay visible and
+                active — even on your busiest weeks.
+              </p>
+
+              <Button size="sm" variant="outline" className="w-25 mt-5">
+                CTA
+              </Button>
+            </div>
+            <div className="flex w-full justify-center p-16">
+              <div className="w-full h-64 rounded-xl overflow-hidden relative">
+                <Image
+                  src="https://images.unsplash.com/photo-1556761175-4b46a572b786"
+                  alt="Teamwork concept"
+                  fill
+                  className="object-cover"
+                />
+              </div>
             </div>
           </section>
         </div>
@@ -187,15 +224,16 @@ const page = async () => {
           bg-secondary
           text-white items-center text-center rounded-2xl shadow-xl"
         >
-          <H2 className="text-4xl mb-4">Call to Action</H2>
+          <H2 className="text-4xl mb-4">
+            Turn Your Photos Into a Consistent Social Media Presence.
+          </H2>
           <p className="max-w-2xl text-lg">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Numquam
-            est illum ex nesciunt deleniti. Voluptates possimus, accusamus
-            perspiciatis dolorum suscipit vel excepturi quae. Veritatis
-            molestias non ad ipsam consequuntur dolor.
+            SocMedApp keeps your brand visible, relevant, and effortless —
+            powered by your own content library. Upload once, and we’ll handle
+            the rest.
           </p>
           <Button size="lg" className="mt-6 font-semibold bg-accent">
-            CTA
+            Start Free Now
           </Button>
         </section>
         <section className="flex flex-col my-15 w-full items-center">
