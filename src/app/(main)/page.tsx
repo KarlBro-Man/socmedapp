@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { getServerSession } from "next-auth";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Airplay } from "lucide-react";
+import { UploadCloud, Sparkles, Clock } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
@@ -67,10 +68,10 @@ const page = async () => {
             <H2>How It Works</H2>
           </div>
           <div className="flex flex-row w-full gap-10 mt-10 items-stretch">
+            {/* Step 1 */}
             <Card className="flex w-full text-center">
               <CardHeader className="flex flex-col items-center justify-center space-y-3">
-                <Airplay className="w-12 h-12 text-blue-500" />{" "}
-                {/* bigger icon */}
+                <UploadCloud className="w-12 h-12 text-blue-500" />
                 <CardTitle>
                   <H3>Upload Your Marketing Photos</H3>
                 </CardTitle>
@@ -84,9 +85,10 @@ const page = async () => {
               </CardContent>
             </Card>
 
+            {/* Step 2 */}
             <Card className="flex w-full text-center">
               <CardHeader className="flex flex-col items-center justify-center space-y-3">
-                <Airplay className="w-12 h-12 text-blue-500" />
+                <Sparkles className="w-12 h-12 text-blue-500" />
                 <CardTitle>
                   <H3>AI Generates Captions for You</H3>
                 </CardTitle>
@@ -100,9 +102,10 @@ const page = async () => {
               </CardContent>
             </Card>
 
+            {/* Step 3 */}
             <Card className="flex w-full text-center">
               <CardHeader className="flex flex-col items-center justify-center space-y-3">
-                <Airplay className="w-12 h-12 text-blue-500" />
+                <Clock className="w-12 h-12 text-blue-500" />
                 <CardTitle>
                   <H3>Your Feed Stays Active — Automatically</H3>
                 </CardTitle>
@@ -117,6 +120,7 @@ const page = async () => {
             </Card>
           </div>
         </section>
+
         <div className="flex flex-col mt-20 w-full">
           <section className="bg-gray-100 flex flex-row justify-center w-full">
             <div className="flex w-full justify-center p-16">
