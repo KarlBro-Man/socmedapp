@@ -376,7 +376,7 @@ const Page = () => {
               </div>
             </Card>
             {/* Schedule Settings Section */}
-            <Card className="flex flex-col px-[32px] w-4/7">
+            {/* <Card className="flex flex-col px-[32px] w-4/7">
               <div>
                 <Large className="text-[18px] text-secondary">
                   Schedule Settings
@@ -384,7 +384,6 @@ const Page = () => {
                 <Muted>Choose how your posts should be scheduled.</Muted>
               </div>
 
-              {/* Scheduling Mode Selector */}
               <div className="mt-4 flex flex-col gap-3">
                 <label>
                   <CardLabel className="text-secondary">
@@ -429,7 +428,6 @@ const Page = () => {
                 </div>
               </div>
 
-              {/* Manual Mode Fields */}
               {!smartSchedulingOpt && (
                 <div className="mt-6 flex flex-col gap-2">
                   <label htmlFor="timeSlots">
@@ -447,13 +445,12 @@ const Page = () => {
                 </div>
               )}
 
-              {/* Automatic Mode Placeholder (disabled) */}
               {smartSchedulingOpt && (
                 <div className="mt-6 text-sm text-muted-foreground border rounded-lg border-dashed p-4 bg-muted/20">
                   <p>Automatic scheduling setup is coming soon.</p>
                 </div>
               )}
-            </Card>
+            </Card> */}
 
             {/* Danger Zone */}
             {/* <Card className="flex flex-col px-[32px] w-4/7 border-destructive border">
