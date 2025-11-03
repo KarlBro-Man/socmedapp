@@ -22,7 +22,7 @@ const page = async () => {
   const session = await getServerSession();
 
   return (
-    <div className="flex flex-col w-screen items-center">
+    <div className="flex flex-col w-screen items-center bg-white">
       <section className="w-full bg-gray-100 py-20">
         <div className="w-5/7 mx-auto flex flex-row items-center justify-between gap-10">
           {/* Left side (text content) */}
