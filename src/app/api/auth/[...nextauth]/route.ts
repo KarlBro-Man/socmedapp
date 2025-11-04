@@ -60,7 +60,7 @@ const handler = NextAuth({
         console.log("dbid: ", dbUser.id);
         return true;
       } catch (e) {
-        console.log("Error: e");
+        console.log("Error: ", e);
         return false;
       }
     },
