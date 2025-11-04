@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { postRepository } from "../repositories/post.repository";
+import { getPostRepository } from "../repositories/post.repository";
 import { ScheduledPostDTO } from "../dtos/scheduledpost-request.dto";
 import { Post, PostStatus } from "../database/models/Post";
 import { User } from "../database/models/User";
-import { userRepository } from "../repositories/user.repository";
+import { getUserRepository } from "../repositories/user.repository";
 import { getServerSession } from "next-auth";
 import { error } from "console";
 import { DraftPostDTO } from "../dtos/draftpost-request.dto";
@@ -22,6 +22,7 @@ export class PostService {
           { status: 401 }
         );
       }
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneByOrFail({
         email: email,
         username: name,
@@ -33,7 +34,7 @@ export class PostService {
       post.scheduled_at = scheduledPost.scheduledAt;
       post.social_media_platform = scheduledPost.socialMediaPlatform;
       post.user = user;
-
+      const postRepository = await getPostRepository();
       const response = await postRepository.save(post);
 
       return NextResponse.json({ message: response }, { status: 201 });
@@ -46,6 +47,7 @@ export class PostService {
   }
   async getUserPosts(userId) {
     try {
+      const postRepository = await getPostRepository();
       const posts = await postRepository.findBy({ user: userId });
       return NextResponse.json(
         { message: "Posts found", data: posts },
@@ -71,6 +73,7 @@ export class PostService {
           { status: 401 }
         );
       }
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneByOrFail({
         email: email,
         username: name,
@@ -78,6 +81,7 @@ export class PostService {
 
       const userID = user.id;
       console.log("UserID: ", userID);
+      const postRepository = await getPostRepository();
       const posts = await postRepository.find({
         where: {
           user: { id: userID },
@@ -126,12 +130,14 @@ export class PostService {
           { status: 401 }
         );
       }
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneByOrFail({
         email: email,
         username: name,
       });
 
       const userID = user.id;
+      const postRepository = await getPostRepository();
       const posts = await postRepository.find({
         where: {
           user: { id: userID },
@@ -173,6 +179,7 @@ export class PostService {
 
   async getScheduledPosts() {
     try {
+      const postRepository = await getPostRepository();
       const session = await getServerSession();
 
       const email = session?.user?.email;
@@ -183,6 +190,7 @@ export class PostService {
           { status: 401 }
         );
       }
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneByOrFail({
         email: email,
         username: name,
@@ -250,6 +258,7 @@ export class PostService {
           { status: 400 }
         );
       }
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneByOrFail({
         email: email,
         username: name,
@@ -261,7 +270,7 @@ export class PostService {
       post.user = user;
 
       console.log("post: ", post);
-
+      const postRepository = await getPostRepository();
       const response = await postRepository.save(post);
 
       return NextResponse.json(
@@ -278,6 +287,7 @@ export class PostService {
 
   async approvePost(id: number, scheduledAt: Date) {
     try {
+      const postRepository = await getPostRepository();
       const dbPost = await postRepository.findOneBy({ id });
       console.log("scheduledAt: ", scheduledAt);
 
@@ -307,6 +317,7 @@ export class PostService {
   async returnToDraft(id: number) {
     try {
       console.log("server id: ", id);
+      const postRepository = await getPostRepository();
       const dbPost = await postRepository.findOneBy({ id });
 
       if (!dbPost) {
@@ -333,6 +344,7 @@ export class PostService {
 
   async deletePost(id: number) {
     try {
+      const postRepository = await getPostRepository();
       const response = await postRepository.delete({ id: id });
 
       return NextResponse.json(

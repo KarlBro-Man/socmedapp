@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { brandDetailsRepository } from "../repositories/branddetails.repository";
+import { getBrandDetailsRepository } from "../repositories/branddetails.repository";
 import { BrandDetails } from "../database/models/BrandDetails";
 import { getServerSession } from "next-auth";
-import { userRepository } from "../repositories/user.repository";
+import { getUserRepository } from "../repositories/user.repository";
 
 interface Details {
   brandName: string;
@@ -22,6 +22,7 @@ export class BrandDetailsService {
     }
     try {
       // Validate if user exists
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneBy({
         username: session.user?.name,
         email: session.user?.email,
@@ -35,6 +36,7 @@ export class BrandDetailsService {
 
       const userId = user.id;
 
+      const brandDetailsRepository = await getBrandDetailsRepository();
       // Search if brandDetails exists for user
       const dbDetails = await brandDetailsRepository.findOneBy({
         user: { id: userId },
@@ -85,6 +87,7 @@ export class BrandDetailsService {
     }
     try {
       // Validate if user exists
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneBy({
         username: session.user?.name,
         email: session.user?.email,
@@ -97,6 +100,7 @@ export class BrandDetailsService {
       }
       const userId = user.id;
 
+      const brandDetailsRepository = await getBrandDetailsRepository();
       const response = await brandDetailsRepository.findOneBy({
         user: { id: userId },
       });

@@ -2,10 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { supabase } from "@/app/lib/supabase/supabaseConfig";
-import { imageRepository } from "@/app/lib/repositories/image.repository";
+import { getImageRepository } from "@/app/lib/repositories/image.repository";
 import { Image } from "@/app/lib/database/models/Image";
 import { getServerSession } from "next-auth";
-import { userRepository } from "@/app/lib/repositories/user.repository";
+import { getUserRepository } from "@/app/lib/repositories/user.repository";
 
 export async function POST(req: NextRequest) {
   // Validate if session is existing
@@ -18,6 +18,7 @@ export async function POST(req: NextRequest) {
   }
   try {
     // Validate if user exists
+    const userRepository = await getUserRepository();
     const user = await userRepository.findOneBy({
       username: session.user?.name,
       email: session.user?.email,
@@ -59,6 +60,7 @@ export async function POST(req: NextRequest) {
       image.filename = fileName;
       image.url = publicUrl.data.publicUrl;
       image.user = user;
+      const imageRepository = await getImageRepository();
       const response = await imageRepository.save(image);
       console.log("Response: ", response);
     }

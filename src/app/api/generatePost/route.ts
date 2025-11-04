@@ -1,5 +1,5 @@
-import { userRepository } from "@/app/lib/repositories/user.repository";
-import { companyDetailsRepository } from "@/app/lib/repositories/companydetails.repository";
+import { getUserRepository } from "@/app/lib/repositories/user.repository";
+import { getCompanyDetailsRepository } from "@/app/lib/repositories/companydetails.repository";
 import { chatModel } from "@/app/lib/chatModel/model";
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
@@ -15,6 +15,7 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   }
+  const userRepository = await getUserRepository();
   const user = await userRepository.findOneBy({
     username: session?.user?.name,
     email: session.user.email,
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
   if (!user) {
     return NextResponse.json({ message: "User not found" }, { status: 404 });
   }
-
+  const companyDetailsRepository = await getCompanyDetailsRepository();
   const companydetails = await companyDetailsRepository.findOneBy({
     user: { id: user.id },
   });

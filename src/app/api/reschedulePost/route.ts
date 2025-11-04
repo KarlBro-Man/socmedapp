@@ -1,5 +1,5 @@
 import { PostStatus } from "@/app/lib/database/models/Post";
-import { postRepository } from "@/app/lib/repositories/post.repository";
+import { getPostRepository } from "@/app/lib/repositories/post.repository";
 import { error } from "console";
 import { NextResponse } from "next/server";
 
@@ -7,6 +7,7 @@ export async function PATCH(req) {
   const { id } = await req.json();
 
   try {
+    const postRepository = await getPostRepository();
     const post = await postRepository.findOne({ where: { id: id } });
 
     if (!post) {

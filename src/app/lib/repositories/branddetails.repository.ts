@@ -1,7 +1,8 @@
-import { getRepository } from "typeorm";
+// src/app/lib/repositories/brandDetailsRepository.ts
 import { getDataSource } from "@/app/lib/config/data-source";
 import { BrandDetails } from "../database/models/BrandDetails";
 
-const dataSource = await getDataSource();
-
-export const brandDetailsRepository = dataSource.getRepository(BrandDetails);
+export async function getBrandDetailsRepository() {
+  const dataSource = await getDataSource();
+  return dataSource.getRepository(BrandDetails);
+}

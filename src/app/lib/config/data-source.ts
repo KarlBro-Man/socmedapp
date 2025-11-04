@@ -1,3 +1,4 @@
+// src/app/lib/data-source.ts
 import { DataSource } from "typeorm";
 import { User } from "../database/models/User";
 import { SocialMediaPlatform } from "../database/models/SocialMediaPlatform";
@@ -9,38 +10,45 @@ import { Preference } from "../database/models/Preference";
 import { GeneralSetting } from "../database/models/GeneralSetting";
 import { Image } from "../database/models/Image";
 
-const AppDataSource = new DataSource({
-  type: "postgres",
-  host: "localhost",
-  port: 5432,
-  username: "postgres",
-  password: "devpassword",
-  database: "socmedapp",
-  synchronize: true,
-  logging: false,
-  entities: [
-    User,
-    SocialMediaPlatform,
-    UserSocialMediaAccount,
-    Post,
-    CompanyDetails,
-    BrandDetails,
-    Preference,
-    GeneralSetting,
-    Image,
-  ],
-  subscribers: [],
-  migrations: [],
-});
+declare global {
+  // For hot-reloading in dev so we don’t create multiple DataSource instances
+  var _appDataSource: DataSource | undefined;
+}
 
-// Singleton to prevent multiple initializations
-let initialized = false;
+export const AppDataSource =
+  global._appDataSource ||
+  new DataSource({
+    type: "postgres",
+    host: process.env.DB_HOST || "localhost",
+    port: Number(process.env.DB_PORT) || 5432,
+    username: process.env.DB_USER || "postgres",
+    password: process.env.DB_PASSWORD || "devpassword",
+    database: process.env.DB_NAME || "socmedapp",
+    synchronize: false,
+    logging: false,
+    entities: [
+      User,
+      SocialMediaPlatform,
+      UserSocialMediaAccount,
+      Post,
+      CompanyDetails,
+      BrandDetails,
+      Preference,
+      GeneralSetting,
+      Image,
+    ],
+    subscribers: [],
+    migrations: [],
+  });
 
 export async function getDataSource() {
-  if (!initialized) {
+  if (!AppDataSource.isInitialized) {
     await AppDataSource.initialize();
-    initialized = true;
     console.log("Database connection initialized");
   }
   return AppDataSource;
 }
+
+// Hot reload in dev
+if (process.env.NODE_ENV !== "production")
+  global._appDataSource = AppDataSource;

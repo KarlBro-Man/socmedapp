@@ -1,7 +1,7 @@
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
-import { userRepository } from "../repositories/user.repository";
-import { imageRepository } from "../repositories/image.repository";
+import { getUserRepository } from "../repositories/user.repository";
+import { getImageRepository } from "../repositories/image.repository";
 
 export class ImageService {
   async getImages() {
@@ -16,6 +16,7 @@ export class ImageService {
 
     try {
       // Validate if user exists
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneBy({
         username: session.user?.name,
         email: session.user?.email,
@@ -28,6 +29,7 @@ export class ImageService {
       }
       const userId = user.id;
 
+      const imageRepository = await getImageRepository();
       const response = await imageRepository.find({
         where: { user: { id: userId } },
       });
@@ -58,6 +60,7 @@ export class ImageService {
         );
       }
 
+      const imageRepository = await getImageRepository();
       const response = await imageRepository.delete(id);
 
       return NextResponse.json(

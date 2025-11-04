@@ -1,12 +1,8 @@
-import { profile } from "console";
-import NextAuth, { DefaultSession, DefaultUser } from "next-auth";
-import LinkedInProvider from "next-auth/providers/linkedin";
+import NextAuth from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
-import axios from "axios";
-import { userRepository } from "@/app/lib/repositories/user.repository";
+import { getUserRepository } from "@/app/lib/repositories/user.repository";
 import { User } from "@/app/lib/database/models/User";
 import { getDataSource } from "@/app/lib/config/data-source";
-import { LoginMethod } from "@/app/lib/enums/LoginMethod";
 
 // Extend the Session and JWT types to include accesstoken
 declare module "next-auth" {
@@ -44,6 +40,7 @@ const handler = NextAuth({
 
       try {
         // Search database if existing already
+        const userRepository = await getUserRepository();
         let dbUser = await userRepository.findOneBy({ email: userEmail });
 
         // Insert into database if not existing yet

@@ -1,11 +1,11 @@
 import { User } from "../database/models/User";
 import { UserSocialMediaAccount } from "../database/models/UserSocialMediaAccount";
 import { AccountDetailsDTO } from "../dtos/account-details.dto";
-import { userSocialMediaAccountRepository } from "../repositories/usersocialmediaaccount.repository";
+import { getUserSocialMediaAccountRepository } from "../repositories/usersocialmediaaccount.repository";
 import { UserController } from "../controllers/user.controller";
 import { ConnectionPlatform, LoginMethod } from "../enums/LoginMethod";
 import { NextResponse } from "next/server";
-import { userRepository } from "../repositories/user.repository";
+import { getUserRepository } from "../repositories/user.repository";
 import { getServerSession } from "next-auth";
 import axios from "axios";
 
@@ -13,6 +13,8 @@ const userController = new UserController();
 export class UserSocialMediaAccountService {
   async saveAccountDetails(accountDetails: AccountDetailsDTO) {
     try {
+      const userSocialMediaAccountRepository =
+        await getUserSocialMediaAccountRepository();
       const dbUser = await userSocialMediaAccountRepository.findOneBy({
         oauth_provider: accountDetails.provider,
       });
@@ -42,6 +44,7 @@ export class UserSocialMediaAccountService {
       if (!user?.id) {
         return;
       }
+      const userRepository = await getUserRepository();
       await userRepository.update(user?.id, { updated_at: new Date() });
 
       return await userSocialMediaAccountRepository.save(account);
@@ -51,6 +54,8 @@ export class UserSocialMediaAccountService {
   }
 
   async findByUserID(id) {
+    const userSocialMediaAccountRepository =
+      await getUserSocialMediaAccountRepository();
     const account = await userSocialMediaAccountRepository.findOneBy({
       user: id,
     });
@@ -73,6 +78,7 @@ export class UserSocialMediaAccountService {
     }
     try {
       // Validate if user exists
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneBy({
         username: session.user?.name,
         email: session.user?.email,
@@ -84,6 +90,8 @@ export class UserSocialMediaAccountService {
         );
       }
       const userId = user.id;
+      const userSocialMediaAccountRepository =
+        await getUserSocialMediaAccountRepository();
       const account = await userSocialMediaAccountRepository.findOneBy({
         user: { id: userId },
       });
@@ -130,6 +138,7 @@ export class UserSocialMediaAccountService {
       );
     }
     try {
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneBy({
         username: session.user?.name,
         email: session.user?.email,
@@ -141,6 +150,8 @@ export class UserSocialMediaAccountService {
         );
       }
       const userId = user.id;
+      const userSocialMediaAccountRepository =
+        await getUserSocialMediaAccountRepository();
       const account = await userSocialMediaAccountRepository.findOneBy({
         user: { id: userId },
       });

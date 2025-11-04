@@ -1,8 +1,8 @@
 import { getServerSession } from "next-auth";
-import { companyDetailsRepository } from "../repositories/companydetails.repository";
+import { getCompanyDetailsRepository } from "../repositories/companydetails.repository";
 import { NextResponse } from "next/server";
 import { CompanyDetails } from "../database/models/CompanyDetails";
-import { userRepository } from "../repositories/user.repository";
+import { getUserRepository } from "../repositories/user.repository";
 export class CompanyDetailsService {
   async saveCompanyDetails(details: any) {
     try {
@@ -15,6 +15,7 @@ export class CompanyDetailsService {
         );
       }
       const userId = Number(session?.id);
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneBy({
         username: session.user?.name,
         email: session.user?.email,
@@ -39,6 +40,7 @@ export class CompanyDetailsService {
       companyDetails.details = details;
       companyDetails.user = user;
 
+      const companyDetailsRepository = await getCompanyDetailsRepository();
       const response = await companyDetailsRepository.save(companyDetails);
       return NextResponse.json(
         { message: "Company Details Successfully saved", data: response },

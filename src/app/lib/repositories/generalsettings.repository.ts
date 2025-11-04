@@ -1,8 +1,9 @@
-import { getRepository } from "typeorm";
+// src/app/lib/repositories/generalSettingsRepository.ts
 import { getDataSource } from "@/app/lib/config/data-source";
 import { GeneralSetting } from "../database/models/GeneralSetting";
 
-const dataSource = await getDataSource();
-
-export const generalSettingsRepository =
-  dataSource.getRepository(GeneralSetting);
+// Export an async function that returns the repository at runtime
+export async function getGeneralSettingsRepository() {
+  const dataSource = await getDataSource();
+  return dataSource.getRepository(GeneralSetting);
+}

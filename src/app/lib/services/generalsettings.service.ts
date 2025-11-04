@@ -1,8 +1,8 @@
 import { error } from "console";
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
-import { userRepository } from "../repositories/user.repository";
-import { generalSettingsRepository } from "../repositories/generalsettings.repository";
+import { getUserRepository } from "../repositories/user.repository";
+import { getGeneralSettingsRepository } from "../repositories/generalsettings.repository";
 import { GeneralSetting } from "../database/models/GeneralSetting";
 
 interface Details {
@@ -27,6 +27,7 @@ export class GeneralSettingsService {
     }
     try {
       // Validate if user exists
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneBy({
         username: session.user?.name,
         email: session.user?.email,
@@ -39,6 +40,7 @@ export class GeneralSettingsService {
       }
       const userId = user.id;
       // Search if general settings exists for user
+      const generalSettingsRepository = await getGeneralSettingsRepository();
       const dbSettings = await generalSettingsRepository.findOneBy({
         user: { id: userId },
       });
@@ -111,6 +113,7 @@ export class GeneralSettingsService {
     }
     try {
       // Validate if user exists
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneBy({
         username: session.user?.name,
         email: session.user?.email,
@@ -123,6 +126,7 @@ export class GeneralSettingsService {
       }
       const userId = user.id;
 
+      const generalSettingsRepository = await getGeneralSettingsRepository();
       const response = await generalSettingsRepository.findOneBy({
         user: { id: userId },
       });

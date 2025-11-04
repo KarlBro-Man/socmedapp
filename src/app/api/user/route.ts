@@ -1,7 +1,7 @@
 import { getDataSource } from "@/app/lib/config/data-source";
 import { User } from "@/app/lib/database/models/User";
 import { NextRequest, NextResponse } from "next/server";
-import { userRepository } from "@/app/lib/repositories/user.repository";
+import { getUserRepository } from "@/app/lib/repositories/user.repository";
 import { UserController } from "@/app/lib/controllers/user.controller";
 import { Code } from "typeorm";
 

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { preferenceRepository } from "../repositories/preference.repository";
+import { getPreferenceRepository } from "../repositories/preference.repository";
 import { Preference } from "../database/models/Preference";
 import { getServerSession } from "next-auth";
-import { userRepository } from "../repositories/user.repository";
+import { getUserRepository } from "../repositories/user.repository";
 
 interface Details {
   tone: string;
@@ -22,6 +22,7 @@ export class PreferenceService {
     }
     try {
       // Validate if user exists
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneBy({
         username: session.user?.name,
         email: session.user?.email,
@@ -35,6 +36,7 @@ export class PreferenceService {
 
       // Find existing preference data for user
       const userId = user.id;
+      const preferenceRepository = await getPreferenceRepository();
       const dbPreference = await preferenceRepository.findOneBy({
         user: { id: userId },
       });
@@ -87,6 +89,7 @@ export class PreferenceService {
     }
     try {
       // Validate if user exists
+      const userRepository = await getUserRepository();
       const user = await userRepository.findOneBy({
         username: session.user?.name,
         email: session.user?.email,
@@ -98,7 +101,7 @@ export class PreferenceService {
         );
       }
       const userId = user.id;
-
+      const preferenceRepository = await getPreferenceRepository();
       const response = await preferenceRepository.findOneBy({
         user: { id: userId },
       });
