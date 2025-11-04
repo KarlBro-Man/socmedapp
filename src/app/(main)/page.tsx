@@ -326,10 +326,10 @@ const page = async () => {
                 How much does it cost to use SocMedApp?
               </AccordionTrigger>
               <AccordionContent>
-                SocMedApp is currently in its early phase, so pricing is simple
-                and affordable. We want small businesses to grow without
-                breaking the bank. (You can check our latest pricing on the
-                homepage.)
+                SocMedApp is currently in its early phase, and we’re offering it
+                completely free to our first users. This helps us gather
+                feedback and improve the app before launching paid plans in the
+                future. You can start using it now at no cost!
               </AccordionContent>
             </AccordionItem>
           </Accordion>
