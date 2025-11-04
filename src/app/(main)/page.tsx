@@ -19,6 +19,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import Image from "next/image";
+import BenefitsCarousel from "@/components/BenefitsCarousel";
 
 const page = async () => {
   const session = await getServerSession();
@@ -121,7 +122,7 @@ const page = async () => {
           </div>
         </section>
 
-        <div className="flex flex-col mt-20 w-full">
+        {/* <div className="flex flex-col mt-20 w-full">
           <section className="bg-gray-100 flex flex-row justify-center w-full">
             <div className="flex w-full justify-center p-16">
               <div className="w-full h-64 rounded-xl overflow-hidden relative">
@@ -221,7 +222,8 @@ const page = async () => {
               </div>
             </div>
           </section>
-        </div>
+        </div> */}
+        <BenefitsCarousel />
 
         <section
           className="flex flex-col mt-20 p-15 w-full 
