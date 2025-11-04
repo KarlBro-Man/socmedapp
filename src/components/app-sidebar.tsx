@@ -66,7 +66,7 @@ export function AppSidebar() {
               <Link href="/dashboard/home">
                 <div className="flex flex-row gap-1 ">
                   <IoIosSend size={32} className="text-primary" />
-                  <Large className="text-primary">Socmedapp</Large>
+                  <Large className="text-primary">Photomata</Large>
                 </div>
               </Link>
             </SidebarMenuButton>

@@ -12,7 +12,7 @@ const benefits = [
   {
     title: "Your Photo Library Becomes a Content Powerhouse",
     description:
-      "SocMedApp transforms your existing marketing photos into a steady stream of posts. Upload once, and let the app keep your social pages alive with fresh, relevant content.",
+      "Photomata transforms your existing marketing photos into a steady stream of posts. Upload once, and let the app keep your social pages alive with fresh, relevant content.",
     image:
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80",
     alt: "Analytics dashboard illustration",
@@ -29,7 +29,7 @@ const benefits = [
   {
     title: "Save Hours While Growing Your Brand",
     description:
-      "SocMedApp takes the hardest parts of social media — writing, planning, and scheduling — and automates them with care. You’ll spend less time worrying about content and more time growing your business.",
+      "Photomata takes the hardest parts of social media — writing, planning, and scheduling — and automates them with care. You’ll spend less time worrying about content and more time growing your business.",
     image:
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80",
     alt: "Technology concept",
@@ -38,7 +38,7 @@ const benefits = [
   {
     title: "Consistency Without the Stress",
     description:
-      "You don’t need to think about “what to post next.” SocMedApp rotates your content automatically, helping you stay visible and active — even on your busiest weeks.",
+      "You don’t need to think about “what to post next.” Photomata rotates your content automatically, helping you stay visible and active — even on your busiest weeks.",
     image:
       "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1200&q=80",
     alt: "Teamwork concept",

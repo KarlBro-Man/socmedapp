@@ -8,76 +8,57 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Brand / Logo */}
         <div className="flex flex-col space-y-4">
-          <h2 className="text-xl font-bold">YourBrand</h2>
+          <h2 className="text-xl font-bold">Photomata</h2>
           <p className="text-sm text-muted-foreground">
-            Building great experiences with Next.js & Tailwind.
+            The AI-powered tool that turns your photos into a steady stream of
+            ready-to-post social media content. Save time, stay consistent, and
+            grow your brand effortlessly.
           </p>
         </div>
 
-        {/* Links */}
+        {/* Product Links */}
         <div className="flex flex-col space-y-3">
           <h3 className="font-semibold text-sm">Product</h3>
           <Link
-            href="#"
+            href="#how-it-works"
+            className="text-sm text-muted-foreground hover:text-foreground"
+          >
+            How It Works
+          </Link>
+          <Link
+            href="#features"
             className="text-sm text-muted-foreground hover:text-foreground"
           >
             Features
           </Link>
           <Link
-            href="#"
+            href="#faq"
             className="text-sm text-muted-foreground hover:text-foreground"
           >
-            Pricing
-          </Link>
-          <Link
-            href="#"
-            className="text-sm text-muted-foreground hover:text-foreground"
-          >
-            Integrations
+            FAQ
           </Link>
         </div>
 
+        {/* Get Started */}
         <div className="flex flex-col space-y-3">
-          <h3 className="font-semibold text-sm">Company</h3>
+          <h3 className="font-semibold text-sm">Get Started</h3>
           <Link
-            href="#"
+            href="/register"
             className="text-sm text-muted-foreground hover:text-foreground"
           >
-            About
+            Create an Account
           </Link>
           <Link
-            href="#"
+            href="/login"
             className="text-sm text-muted-foreground hover:text-foreground"
           >
-            Careers
+            Log In
           </Link>
           <Link
-            href="#"
+            href="/contact"
             className="text-sm text-muted-foreground hover:text-foreground"
           >
-            Blog
-          </Link>
-        </div>
-
-        <div className="flex flex-col space-y-3">
-          <h3 className="font-semibold text-sm">Support</h3>
-          <Link
-            href="#"
-            className="text-sm text-muted-foreground hover:text-foreground"
-          >
-            Help Center
-          </Link>
-          <Link
-            href="#"
-            className="text-sm text-muted-foreground hover:text-foreground"
-          >
-            Contact
-          </Link>
-          <Link
-            href="#"
-            className="text-sm text-muted-foreground hover:text-foreground"
-          >
-            Status
+            Contact Us
           </Link>
         </div>
       </div>
@@ -87,9 +68,15 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="max-w-7xl mx-auto px-6 pb-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="text-sm text-muted-foreground">
-          © {new Date().getFullYear()} YourBrand. All rights reserved.
+          © {new Date().getFullYear()} Photomata. All rights reserved.
         </p>
         <div className="flex space-x-4">
+          <Link
+            href="#"
+            className="text-muted-foreground hover:text-foreground"
+          >
+            <Linkedin className="h-5 w-5" />
+          </Link>
           <Link
             href="#"
             className="text-muted-foreground hover:text-foreground"
@@ -107,12 +94,6 @@ export default function Footer() {
             className="text-muted-foreground hover:text-foreground"
           >
             <Instagram className="h-5 w-5" />
-          </Link>
-          <Link
-            href="#"
-            className="text-muted-foreground hover:text-foreground"
-          >
-            <Linkedin className="h-5 w-5" />
           </Link>
         </div>
       </div>

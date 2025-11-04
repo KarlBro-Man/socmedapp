@@ -34,7 +34,7 @@ const page = async () => {
               Let Your Social Media Run Itself — Beautifully.
             </H1>
             <p className="text-lg text-muted-foreground text-center">
-              Upload your marketing photos once — and let SocMedApp turn them
+              Upload your marketing photos once — and let Photomata turn them
               into endless, ready-to-post social media content. Fresh captions.
               Automated rotation. Zero effort.
             </p>
@@ -96,7 +96,7 @@ const page = async () => {
               </CardHeader>
               <CardContent>
                 <p>
-                  SocMedApp writes engaging captions, complete with hashtags and
+                  Photomata writes engaging captions, complete with hashtags and
                   brand-aligned tone — tailored for each photo in your
                   collection.
                 </p>
@@ -113,7 +113,7 @@ const page = async () => {
               </CardHeader>
               <CardContent>
                 <p>
-                  Our smart rotation system keeps your feed alive. SocMedApp
+                  Our smart rotation system keeps your feed alive. Photomata
                   schedules and refreshes your posts, so your social media stays
                   consistent even when you’re not online.
                 </p>
@@ -138,7 +138,7 @@ const page = async () => {
             <div className="flex flex-col w-full py-16 pr-16">
               <H2>Your Photo Library Becomes a Content Powerhouse</H2>
               <p>
-                SocMedApp transforms your existing marketing photos into a
+                Photomata transforms your existing marketing photos into a
                 steady stream of posts. Upload once, and let the app keep your
                 social pages alive with fresh, relevant content.
               </p>
@@ -187,7 +187,7 @@ const page = async () => {
             <div className="flex flex-col w-full py-16 pr-16">
               <H2>Save Hours While Growing Your Brand</H2>
               <p>
-                SocMedApp takes the hardest parts of social media — writing,
+                Photomata takes the hardest parts of social media — writing,
                 planning, and scheduling — and automates them with care. You’ll
                 spend less time worrying about content and more time growing
                 your business.
@@ -202,7 +202,7 @@ const page = async () => {
             <div className="flex flex-col w-full py-16 pl-20">
               <H2>Consistency Without the Stress</H2>
               <p>
-                You don’t need to think about “what to post next.” SocMedApp
+                You don’t need to think about “what to post next.” Photomata
                 rotates your content automatically, helping you stay visible and
                 active — even on your busiest weeks.
               </p>
@@ -234,7 +234,7 @@ const page = async () => {
             Turn Your Photos Into a Consistent Social Media Presence.
           </H2>
           <p className="max-w-2xl text-lg">
-            SocMedApp keeps your brand visible, relevant, and effortless —
+            Photomata keeps your brand visible, relevant, and effortless —
             powered by your own content library. Upload once, and we’ll handle
             the rest.
           </p>
@@ -247,10 +247,10 @@ const page = async () => {
           <Accordion type="single" collapsible className="w-5/8">
             <AccordionItem value="item-1">
               <AccordionTrigger>
-                Does SocMedApp automatically post for me?
+                Does Photomata automatically post for me?
               </AccordionTrigger>
               <AccordionContent>
-                Yes! Once you connect your LinkedIn account, SocMedApp will
+                Yes! Once you connect your LinkedIn account, Photomata will
                 automatically generate and post content for you based on your
                 uploaded images — so your page stays active without you having
                 to lift a finger.
@@ -263,7 +263,7 @@ const page = async () => {
               <AccordionContent>
                 Absolutely. Your photos, post data, and LinkedIn credentials are
                 protected with secure encryption. We connect using LinkedIn’s
-                official authentication system (OAuth), so SocMedApp never sees
+                official authentication system (OAuth), so Photomata never sees
                 or stores your password.
               </AccordionContent>
             </AccordionItem>
@@ -272,14 +272,14 @@ const page = async () => {
                 Can I review posts before they go live?
               </AccordionTrigger>
               <AccordionContent>
-                For now, SocMedApp posts automatically to make your workflow
+                For now, Photomata posts automatically to make your workflow
                 hands-free — but manual review and approval features are coming
                 soon! You’ll always stay in control of what’s shared.
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="item-4">
               <AccordionTrigger>
-                What happens to my data if I stop using SocMedApp?
+                What happens to my data if I stop using Photomata?
               </AccordionTrigger>
               <AccordionContent>
                 If you cancel your account, your images and post data are
@@ -294,7 +294,7 @@ const page = async () => {
               </AccordionTrigger>
               <AccordionContent>
                 That’s totally fine! You can start with just a few marketing
-                photos. SocMedApp will rotate and reuse them intelligently until
+                photos. Photomata will rotate and reuse them intelligently until
                 you upload more. The goal is to keep your page active, even when
                 you’re short on new content.
               </AccordionContent>
@@ -304,7 +304,7 @@ const page = async () => {
                 Which social platforms do you support?
               </AccordionTrigger>
               <AccordionContent>
-                Right now, SocMedApp works exclusively with LinkedIn — perfect
+                Right now, Photomata works exclusively with LinkedIn — perfect
                 for professionals and small businesses building their brand. But
                 we’re already working on expanding to Facebook, Instagram, and X
                 (Twitter) soon!
@@ -315,7 +315,7 @@ const page = async () => {
                 Will the AI post anything random or off-brand?
               </AccordionTrigger>
               <AccordionContent>
-                Never. SocMedApp only uses your uploaded photos and brand
+                Never. Photomata only uses your uploaded photos and brand
                 preferences to craft posts. The AI focuses on consistent,
                 on-brand messaging that feels natural and relevant to your
                 audience.
@@ -323,10 +323,10 @@ const page = async () => {
             </AccordionItem>
             <AccordionItem value="item-8">
               <AccordionTrigger>
-                How much does it cost to use SocMedApp?
+                How much does it cost to use Photomata?
               </AccordionTrigger>
               <AccordionContent>
-                SocMedApp is currently in its early phase, and we’re offering it
+                Photomata is currently in its early phase, and we’re offering it
                 completely free to our first users. This helps us gather
                 feedback and improve the app before launching paid plans in the
                 future. You can start using it now at no cost!

@@ -19,7 +19,7 @@ const Header = async () => {
       <header className="flex flex-row py-4 px-10 w-full justify-between bg-white">
         <div className="flex items-center ">
           <Link href="/" className="cursor=pointer">
-            <span className="font-bold text-xl">Your Logo</span>
+            <span className="font-bold text-xl">Photomata</span>
           </Link>
           {/* <NavigationMenu className="ml-5">
             <NavigationMenuList>
