@@ -64,7 +64,7 @@ export function AppSidebar() {
               className="hover:bg-white focus:bg-white active:bg-white"
             >
               <Link href="/dashboard/home">
-                <div className="flex flex-row gap-1 ">
+                <div className="flex flex-row gap-1 items-center">
                   <IoIosSend size={32} className="text-primary" />
                   <Large className="text-primary">Photomata</Large>
                 </div>
