@@ -25,14 +25,14 @@ const page = async () => {
 
   return (
     <div className="flex flex-col w-screen items-center bg-white">
-      <section className="w-full bg-gray-100 py-20">
-        <div className="w-5/7 mx-auto flex flex-row items-center justify-between gap-10">
+      <section className="w-full bg-gray-100 py-20 items-center text-center">
+        <div className="w-5/7 mx-auto flex flex-row items-center justify-between gap-10 items-center">
           {/* Left side (text content) */}
-          <div className="flex flex-col w-full text-left space-y-6">
+          <div className="flex flex-col w-full text-left space-y-6 items-center">
             <H1 className="text-4xl md:text-5xl font-bold leading-tight">
               Let Your Social Media Run Itself — Beautifully.
             </H1>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-muted-foreground text-center">
               Upload your marketing photos once — and let SocMedApp turn them
               into endless, ready-to-post social media content. Fresh captions.
               Automated rotation. Zero effort.
@@ -48,7 +48,7 @@ const page = async () => {
           </div>
 
           {/* Right side (image / illustration placeholder) */}
-          <div className="mt-10 w-full flex items-center justify-center">
+          {/* <div className="mt-10 w-full flex items-center justify-center">
             <div className="w-full h-64 rounded-xl overflow-hidden relative">
               <Image
                 src="https://images.unsplash.com/photo-1519389950473-47ba0277781c"
@@ -58,7 +58,7 @@ const page = async () => {
                 priority
               />
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
       {/* Body Div */}
