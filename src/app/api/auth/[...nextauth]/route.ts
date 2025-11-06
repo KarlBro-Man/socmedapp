@@ -1,8 +1,8 @@
 import NextAuth from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
-import { getUserRepository } from "@/app/lib/repositories/user.repository";
-import { User } from "@/app/lib/database/models/User";
-import { getDataSource } from "@/app/lib/config/data-source";
+// import { User } from "@/app/lib/database/models/User";
+// import { getDataSource } from "@/app/lib/config/data-source";
+import prisma from "@/lib/prisma";
 
 // Extend the Session and JWT types to include accesstoken
 declare module "next-auth" {
@@ -40,19 +40,23 @@ const handler = NextAuth({
 
       try {
         // Search database if existing already
-        const userRepository = await getUserRepository();
-        let dbUser = await userRepository.findOneBy({ email: userEmail });
+        //let dbUser = await userRepository.findOneBy({ email: userEmail });
+
+        let dbUser = await prisma.users.findFirst({
+          where: { email: userEmail },
+        });
 
         // Insert into database if not existing yet
         if (!dbUser) {
-          const newUser = new User();
-          newUser.email = userEmail;
-          newUser.username = user.name || "";
-          newUser.login_method = account?.provider;
+          const newUser = await prisma.users.create({
+            data: {
+              email: userEmail,
+              username: user.name || "",
+              login_method: account?.provider,
+            },
+          });
 
-          const dataSource = await getDataSource();
-          const dbUser = await dataSource.manager.save(newUser);
-          (user as any).dbId = dbUser.id;
+          (user as any).dbId = newUser.id;
           return true;
         }
 

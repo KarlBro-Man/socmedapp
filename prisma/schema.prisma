@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+  
+model brand_details {
+  id            Int      @id(map: "PK_3954d743b712db3b3e39228c8df") @default(autoincrement())
+  business_name String?  @db.VarChar
+  industry      String?  @db.VarChar
+  audience      String?
+  created_at    DateTime @default(now()) @db.Timestamp(6)
+  updated_at    DateTime @default(now()) @db.Timestamp(6)
+  userId        Int?
+  users         users?   @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_15cdb71870305abc0e46e4b711a")
+}
+
+model company_details {
+  id                Int      @id(map: "PK_36b605d66617cf62e4b3a0161dc") @default(autoincrement())
+  business_name     String?  @db.VarChar
+  business_type     String?  @db.VarChar
+  location          String?  @db.VarChar
+  products          String?
+  bestseller        String?  @db.VarChar
+  target_customers  String?
+  customer_problems String?
+  unique_value      String?
+  story             String?
+  created_at        DateTime @default(now()) @db.Timestamp(6)
+  updated_at        DateTime @default(now()) @db.Timestamp(6)
+  details           String?  @db.VarChar
+  userId            Int?
+  users             users?   @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_a65c24768034f146c63647a0b89")
+}
+
+model general_settings {
+  id                   Int       @id(map: "PK_c3b79ecb7c2446f3ba18a07f8e4") @default(autoincrement())
+  post_interval        String?   @db.VarChar
+  draft_quantity       String?   @db.VarChar
+  time_slot            DateTime? @db.Time(6)
+  smart_scheduling_opt Boolean?
+  notif_new_draft      Boolean?
+  notif_new_post       Boolean?
+  notif_failed_post    Boolean?
+  created_at           DateTime  @default(now()) @db.Timestamp(6)
+  updated_at           DateTime  @default(now()) @db.Timestamp(6)
+  userId               Int?
+  users                users?    @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_0408e7b771dfd25d5c9e769fa73")
+}
+
+model images {
+  id              Int       @id(map: "PK_1fe148074c6a1a91b63cb9ee3c9") @default(autoincrement())
+  filename        String    @db.VarChar(255)
+  url             String    @db.VarChar(255)
+  lastGeneratedAt DateTime? @db.Timestamp(6)
+  createdAt       DateTime  @default(now()) @db.Timestamp(6)
+  updated_at      DateTime  @default(now()) @db.Timestamp(6)
+  userId          Int?
+  users           users?    @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_96514329909c945f10974aff5f8")
+}
+
+model posts {
+  id                    Int               @id(map: "PK_2829ac61eff60fcec60d7274b9e") @default(autoincrement())
+  content               String
+  image_url             String?
+  status                posts_status_enum @default(draft)
+  scheduled_at          DateTime?         @db.Timestamp(6)
+  posted_at             DateTime?         @db.Timestamp(6)
+  social_media_platform String?           @db.VarChar
+  created_at            DateTime          @default(now()) @db.Timestamp(6)
+  updated_at            DateTime          @default(now()) @db.Timestamp(6)
+  userId                Int?
+  users                 users?            @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_ae05faaa55c866130abef6e1fee")
+}
+
+model preferences {
+  id            Int      @id(map: "PK_17f8855e4145192bbabd91a51be") @default(autoincrement())
+  tone          String?  @db.VarChar
+  length        String?  @db.VarChar
+  content_focus String?
+  created_at    DateTime @default(now()) @db.Timestamp(6)
+  updated_at    DateTime @default(now()) @db.Timestamp(6)
+  userId        Int?
+  users         users?   @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_eb2de5fbaa61832e982f53d9716")
+}
+
+model social_media_platforms {
+  id           Int      @id(map: "PK_f327897747ead5a1a18ce5f04ab") @default(autoincrement())
+  name         String   @unique(map: "UQ_984b56b324b9f4ac41c25ae55e0") @db.VarChar
+  display_name String?  @db.VarChar
+  created_at   DateTime @default(now()) @db.Timestamp(6)
+}
+
+model user_social_media_accounts {
+  id                     Int      @id(map: "PK_8ab0b91170c495a628f8d2223e6") @default(autoincrement())
+  oauth_provider         String   @db.VarChar
+  oauth_access_token     String
+  oauth_refresh_token    String?  @db.VarChar
+  oauth_token_expires_at String?  @db.VarChar
+  oauth_scope            String?  @db.VarChar
+  account_identifier     String?  @db.VarChar
+  created_at             DateTime @default(now()) @db.Timestamp(6)
+  updated_at             DateTime @default(now()) @db.Timestamp(6)
+  userId                 Int?
+  users                  users?   @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_91ef75591115163fb6e890fbc69")
+}
+
+model users {
+  id                         Int                          @id(map: "PK_a3ffb1c0c8416b9fc6f907b7433") @default(autoincrement())
+  email                      String?                      @db.VarChar
+  username                   String?                      @db.VarChar
+  login_method               String?                      @db.VarChar
+  created_at                 DateTime                     @default(now()) @db.Timestamp(6)
+  updated_at                 DateTime                     @default(now()) @db.Timestamp(6)
+  brand_details              brand_details[]
+  company_details            company_details[]
+  general_settings           general_settings[]
+  images                     images[]
+  posts                      posts[]
+  preferences                preferences[]
+  user_social_media_accounts user_social_media_accounts[]
+}
+
+enum posts_status_enum {
+  draft
+  approved
+  scheduled
+  posted
+  failed
+}
