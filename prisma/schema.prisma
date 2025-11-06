@@ -7,7 +7,7 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
-  
+
 model brand_details {
   id            Int      @id(map: "PK_3954d743b712db3b3e39228c8df") @default(autoincrement())
   business_name String?  @db.VarChar
