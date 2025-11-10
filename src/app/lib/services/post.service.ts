@@ -327,8 +327,8 @@ export class PostService {
   async returnToDraft(id: number) {
     try {
       console.log("server id: ", id);
-      const postRepository = await getPostRepository();
-      const dbPost = await postRepository.findOneBy({ id });
+
+      const dbPost = await prisma.posts.findFirst({ where: { id: id } });
 
       if (!dbPost) {
         return NextResponse.json(
@@ -337,8 +337,10 @@ export class PostService {
         );
       }
 
-      dbPost.status = PostStatus.DRAFT;
-      const response = await postRepository.save(dbPost);
+      const response = await prisma.posts.update({
+        where: { id: id },
+        data: { status: posts_status_enum.draft },
+      });
 
       return NextResponse.json(
         { message: "Post moved to draft", data: response },
