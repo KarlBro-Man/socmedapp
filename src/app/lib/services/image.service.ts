@@ -17,11 +17,7 @@ export class ImageService {
 
     try {
       // Validate if user exists
-      // const userRepository = await getUserRepository();
-      // const user = await userRepository.findOneBy({
-      //   username: session.user?.name,
-      //   email: session.user?.email,
-      // });
+
       const user = await prisma.users.findFirst({
         where: { username: session.user?.name, email: session.user?.email },
       });
