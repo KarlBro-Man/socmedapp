@@ -1,11 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
 import { supabase } from "@/app/lib/supabase/supabaseConfig";
-import { getImageRepository } from "@/app/lib/repositories/image.repository";
-import { Image } from "@/app/lib/database/models/Image";
 import { getServerSession } from "next-auth";
-import { getUserRepository } from "@/app/lib/repositories/user.repository";
+import prisma from "@/lib/prisma";
 
 export async function POST(req: NextRequest) {
   // Validate if session is existing
@@ -18,10 +14,8 @@ export async function POST(req: NextRequest) {
   }
   try {
     // Validate if user exists
-    const userRepository = await getUserRepository();
-    const user = await userRepository.findOneBy({
-      username: session.user?.name,
-      email: session.user?.email,
+    const user = await prisma.users.findFirst({
+      where: { username: session.user?.name, email: session.user?.email },
     });
     if (!user) {
       return NextResponse.json({ message: "User not found" }, { status: 404 });
@@ -56,12 +50,13 @@ export async function POST(req: NextRequest) {
       uploadedUrls.push(publicUrl.data.publicUrl);
 
       // Save to DB
-      const image = new Image();
-      image.filename = fileName;
-      image.url = publicUrl.data.publicUrl;
-      image.user = user;
-      const imageRepository = await getImageRepository();
-      const response = await imageRepository.save(image);
+      const response = await prisma.images.create({
+        data: {
+          filename: fileName,
+          url: publicUrl.data.publicUrl,
+          users: { connect: { id: user.id } },
+        },
+      });
       console.log("Response: ", response);
     }
 

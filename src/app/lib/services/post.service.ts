@@ -8,6 +8,8 @@ import { getServerSession } from "next-auth";
 import { error } from "console";
 import { DraftPostDTO } from "../dtos/draftpost-request.dto";
 import { In, IsNull, Not } from "typeorm";
+import prisma from "@/lib/prisma";
+import { posts_status_enum } from "@/generated/prisma/enums";
 
 export class PostService {
   async saveScheduledPost(scheduledPost: ScheduledPostDTO) {
@@ -179,7 +181,6 @@ export class PostService {
 
   async getScheduledPosts() {
     try {
-      const postRepository = await getPostRepository();
       const session = await getServerSession();
 
       const email = session?.user?.email;
@@ -190,19 +191,27 @@ export class PostService {
           { status: 401 }
         );
       }
-      const userRepository = await getUserRepository();
-      const user = await userRepository.findOneByOrFail({
-        email: email,
-        username: name,
+      const user = await prisma.users.findFirst({
+        where: { username: session.user?.name, email: session.user?.email },
       });
 
+      if (!user) {
+        return NextResponse.json(
+          { message: "User not found" },
+          { status: 404 }
+        );
+      }
+
       const userID = user.id;
-      const posts = await postRepository.find({
+      console.log("break");
+      const posts = await prisma.posts.findMany({
         where: {
-          user: { id: userID },
-          status: In([PostStatus.SCHEDULED, PostStatus.DRAFT]),
-          // scheduled_at: Not(IsNull()),
+          users: { id: userID },
+          status: {
+            in: [posts_status_enum.scheduled || posts_status_enum.draft],
+          },
         },
+
         select: {
           id: true,
           content: true,
@@ -231,6 +240,7 @@ export class PostService {
         { status: 201 }
       );
     } catch (e) {
+      console.error("🔥 Prisma error:", e);
       return NextResponse.json(
         { message: "Internal server error", error: e },
         { status: 500 }
@@ -317,8 +327,8 @@ export class PostService {
   async returnToDraft(id: number) {
     try {
       console.log("server id: ", id);
-      const postRepository = await getPostRepository();
-      const dbPost = await postRepository.findOneBy({ id });
+
+      const dbPost = await prisma.posts.findFirst({ where: { id: id } });
 
       if (!dbPost) {
         return NextResponse.json(
@@ -327,8 +337,10 @@ export class PostService {
         );
       }
 
-      dbPost.status = PostStatus.DRAFT;
-      const response = await postRepository.save(dbPost);
+      const response = await prisma.posts.update({
+        where: { id: id },
+        data: { status: posts_status_enum.draft },
+      });
 
       return NextResponse.json(
         { message: "Post moved to draft", data: response },
@@ -344,8 +356,7 @@ export class PostService {
 
   async deletePost(id: number) {
     try {
-      const postRepository = await getPostRepository();
-      const response = await postRepository.delete({ id: id });
+      const response = await prisma.posts.delete({ where: { id: id } });
 
       return NextResponse.json(
         { message: "Post deleted successfully", data: response },

@@ -3,6 +3,7 @@ import { User } from "../database/models/User";
 import { UserResponseDTO } from "../dtos/user-response.dto";
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
+import prisma from "@/lib/prisma";
 
 export class UserService {
   async getUsers() {
@@ -41,12 +42,10 @@ export class UserService {
       );
     }
     try {
-      // Validate if user exists
-      const userRepository = await getUserRepository();
-      const user = await userRepository.findOneBy({
-        username: session.user?.name,
-        email: session.user?.email,
+      const user = await prisma.users.findFirst({
+        where: { username: session.user?.name, email: session.user?.email },
       });
+
       if (!user) {
         return NextResponse.json(
           { message: "User not found" },

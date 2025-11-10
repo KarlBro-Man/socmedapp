@@ -8,46 +8,40 @@ import { NextResponse } from "next/server";
 import { getUserRepository } from "../repositories/user.repository";
 import { getServerSession } from "next-auth";
 import axios from "axios";
-
-const userController = new UserController();
+import prisma from "@/lib/prisma";
 export class UserSocialMediaAccountService {
   async saveAccountDetails(accountDetails: AccountDetailsDTO) {
     try {
-      const userSocialMediaAccountRepository =
-        await getUserSocialMediaAccountRepository();
-      const dbUser = await userSocialMediaAccountRepository.findOneBy({
-        oauth_provider: accountDetails.provider,
+      const dbUser = await prisma.user_social_media_accounts.findFirst({
+        where: { oauth_provider: accountDetails.provider },
       });
-
       if (dbUser) {
         return console.error("Account already in database");
       }
 
-      const account = new UserSocialMediaAccount();
-      account.oauth_provider = accountDetails.provider;
-      account.oauth_access_token = accountDetails.accessToken;
-      account.oauth_refresh_token = accountDetails.refreshToken;
-      account.oauth_token_expires_at = accountDetails.expiresAt;
-      account.oauth_scope = accountDetails.scope;
-      account.account_identifier = accountDetails.accountIdentifier;
-
-      const user = await userController.findByNameAndEmail(
-        accountDetails.name,
-        accountDetails.email
-      );
-
-      account.user = user;
+      const user = await prisma.users.findFirst({
+        where: { username: accountDetails.name, email: accountDetails.email },
+      });
 
       console.log("===============USER=============");
-      console.log(account.user);
+      console.log(user);
 
       if (!user?.id) {
         return;
       }
-      const userRepository = await getUserRepository();
-      await userRepository.update(user?.id, { updated_at: new Date() });
 
-      return await userSocialMediaAccountRepository.save(account);
+      // return await userSocialMediaAccountRepository.save(account);
+      return await prisma.user_social_media_accounts.create({
+        data: {
+          oauth_provider: accountDetails.provider!,
+          oauth_access_token: accountDetails.accessToken!,
+          oauth_refresh_token: accountDetails.refreshToken!,
+          // oauth_token_expires_at: accountDetails.expiresAt!,
+          oauth_scope: accountDetails.scope,
+          account_identifier: accountDetails.accountIdentifier,
+          users: { connect: { id: user.id } },
+        },
+      });
     } catch (e) {
       return console.log("Error in saving access token: ", e);
     }
@@ -77,11 +71,8 @@ export class UserSocialMediaAccountService {
       );
     }
     try {
-      // Validate if user exists
-      const userRepository = await getUserRepository();
-      const user = await userRepository.findOneBy({
-        username: session.user?.name,
-        email: session.user?.email,
+      const user = await prisma.users.findFirst({
+        where: { username: session.user?.name, email: session.user?.email },
       });
       if (!user) {
         return NextResponse.json(
@@ -90,10 +81,13 @@ export class UserSocialMediaAccountService {
         );
       }
       const userId = user.id;
-      const userSocialMediaAccountRepository =
-        await getUserSocialMediaAccountRepository();
-      const account = await userSocialMediaAccountRepository.findOneBy({
-        user: { id: userId },
+      // const userSocialMediaAccountRepository =
+      //   await getUserSocialMediaAccountRepository();
+      // const account = await userSocialMediaAccountRepository.findOneBy({
+      //   user: { id: userId },
+      // });
+      const account = await prisma.user_social_media_accounts.findFirst({
+        where: { users: { id: userId } },
       });
       if (!account) {
         return NextResponse.json(
@@ -138,10 +132,8 @@ export class UserSocialMediaAccountService {
       );
     }
     try {
-      const userRepository = await getUserRepository();
-      const user = await userRepository.findOneBy({
-        username: session.user?.name,
-        email: session.user?.email,
+      const user = await prisma.users.findFirst({
+        where: { username: session.user?.name, email: session.user?.email },
       });
       if (!user) {
         return NextResponse.json(
@@ -150,10 +142,8 @@ export class UserSocialMediaAccountService {
         );
       }
       const userId = user.id;
-      const userSocialMediaAccountRepository =
-        await getUserSocialMediaAccountRepository();
-      const account = await userSocialMediaAccountRepository.findOneBy({
-        user: { id: userId },
+      const account = await prisma.user_social_media_accounts.findFirst({
+        where: { users: { id: userId } },
       });
       if (!account) {
         return NextResponse.json(
@@ -162,7 +152,10 @@ export class UserSocialMediaAccountService {
         );
       }
 
-      const response = await userSocialMediaAccountRepository.remove(account);
+      // const response = await userSocialMediaAccountRepository.remove(account);
+      const response = await prisma.user_social_media_accounts.delete({
+        where: { id: account.id },
+      });
 
       return NextResponse.json(
         { message: "Successfully removed account", data: response },

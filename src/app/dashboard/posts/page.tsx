@@ -46,28 +46,6 @@ export default function Page() {
     setDate(new Date());
   }, [selectedPost]);
 
-  const handleApprove = async (id) => {
-    try {
-      const response = await axios.patch("/api/approvePost", {
-        postId: id,
-        scheduledAt: date,
-      });
-      const result = response.data;
-      console.log(result);
-      if (response.status === 200) {
-        toast("Post approved", {
-          description:
-            "The post has been successfully moved from Draft to Approved.",
-          duration: 4000,
-        });
-        setPreview("");
-        setRefresh((prev) => !prev);
-      }
-    } catch (e) {
-      console.log("Error in approving post");
-    }
-  };
-
   return (
     <div className="flex flex-col min-h-screen px-[24px] py-[32px]">
       <Card className="flex flex-col pt-[32px] px-[32px] ">

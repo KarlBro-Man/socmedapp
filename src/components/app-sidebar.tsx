@@ -46,7 +46,7 @@ export function AppSidebar() {
       try {
         const response = await axios.get("/api/getUser");
         const dbUserDetails = response.data.data;
-        console.log(dbUserDetails);
+        console.log("dbUserDetails", dbUserDetails);
         setUserDetails(dbUserDetails);
       } catch (e) {
         console.error(e);

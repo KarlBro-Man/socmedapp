@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
-import { getPreferenceRepository } from "../repositories/preference.repository";
-import { Preference } from "../database/models/Preference";
 import { getServerSession } from "next-auth";
-import { getUserRepository } from "../repositories/user.repository";
+import prisma from "@/lib/prisma";
 
 interface Details {
   tone: string;
@@ -22,10 +20,8 @@ export class PreferenceService {
     }
     try {
       // Validate if user exists
-      const userRepository = await getUserRepository();
-      const user = await userRepository.findOneBy({
-        username: session.user?.name,
-        email: session.user?.email,
+      const user = await prisma.users.findFirst({
+        where: { username: session.user?.name, email: session.user?.email },
       });
       if (!user) {
         return NextResponse.json(
@@ -36,19 +32,27 @@ export class PreferenceService {
 
       // Find existing preference data for user
       const userId = user.id;
-      const preferenceRepository = await getPreferenceRepository();
-      const dbPreference = await preferenceRepository.findOneBy({
-        user: { id: userId },
+
+      // const dbPreference = await preferenceRepository.findOneBy({
+      //   user: { id: userId },
+      // });
+      const dbPreference = await prisma.preferences.findFirst({
+        where: {
+          users: { id: userId },
+        },
       });
 
       // Apply update if already existing
       if (dbPreference) {
-        dbPreference.tone = details.tone;
-        dbPreference.length = details.length;
-        dbPreference.content_focus = details.contentFocus;
-        dbPreference.user = user;
-
-        const response = await preferenceRepository.save(dbPreference);
+        const response = await prisma.preferences.update({
+          where: { id: dbPreference.id },
+          data: {
+            tone: details.tone,
+            length: details.length,
+            content_focus: details.contentFocus,
+            users: { connect: { id: user.id } },
+          },
+        });
 
         return NextResponse.json(
           { message: "Preferences Updated", data: response },
@@ -57,14 +61,16 @@ export class PreferenceService {
       }
 
       // Construct new preference data
-      const preferences = new Preference();
-      preferences.tone = details.tone;
-      preferences.length = details.length;
-      preferences.content_focus = details.contentFocus;
-      preferences.user = user;
 
       // Save
-      const response = await preferenceRepository.save(preferences);
+      const response = await prisma.preferences.create({
+        data: {
+          tone: details.tone,
+          length: details.length,
+          content_focus: details.contentFocus,
+          users: { connect: { id: user.id } },
+        },
+      });
 
       return NextResponse.json(
         { message: "Preferences saved", data: response },
@@ -89,10 +95,8 @@ export class PreferenceService {
     }
     try {
       // Validate if user exists
-      const userRepository = await getUserRepository();
-      const user = await userRepository.findOneBy({
-        username: session.user?.name,
-        email: session.user?.email,
+      const user = await prisma.users.findFirst({
+        where: { username: session.user?.name, email: session.user?.email },
       });
       if (!user) {
         return NextResponse.json(
@@ -101,9 +105,8 @@ export class PreferenceService {
         );
       }
       const userId = user.id;
-      const preferenceRepository = await getPreferenceRepository();
-      const response = await preferenceRepository.findOneBy({
-        user: { id: userId },
+      const response = await prisma.preferences.findFirst({
+        where: { users: { id: userId } },
       });
 
       return NextResponse.json(

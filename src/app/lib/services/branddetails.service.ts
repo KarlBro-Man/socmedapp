@@ -3,6 +3,7 @@ import { getBrandDetailsRepository } from "../repositories/branddetails.reposito
 import { BrandDetails } from "../database/models/BrandDetails";
 import { getServerSession } from "next-auth";
 import { getUserRepository } from "../repositories/user.repository";
+import prisma from "@/lib/prisma";
 
 interface Details {
   brandName: string;
@@ -22,10 +23,8 @@ export class BrandDetailsService {
     }
     try {
       // Validate if user exists
-      const userRepository = await getUserRepository();
-      const user = await userRepository.findOneBy({
-        username: session.user?.name,
-        email: session.user?.email,
+      const user = await prisma.users.findFirst({
+        where: { username: session.user?.name, email: session.user?.email },
       });
       if (!user) {
         return NextResponse.json(
@@ -36,18 +35,24 @@ export class BrandDetailsService {
 
       const userId = user.id;
 
-      const brandDetailsRepository = await getBrandDetailsRepository();
       // Search if brandDetails exists for user
-      const dbDetails = await brandDetailsRepository.findOneBy({
-        user: { id: userId },
+      // const dbDetails = await brandDetailsRepository.findOneBy({
+      //   user: { id: userId },
+      // });
+      const dbDetails = await prisma.brand_details.findFirst({
+        where: { users: { id: userId } },
       });
 
       if (dbDetails) {
-        dbDetails.business_name = details.brandName;
-        dbDetails.industry = details.industry;
-        dbDetails.audience = details.audience;
-        dbDetails.user = user;
-        const response = await brandDetailsRepository.save(dbDetails);
+        const response = await prisma.brand_details.update({
+          where: { id: dbDetails.id },
+          data: {
+            business_name: details.brandName,
+            industry: details.industry,
+            audience: details.audience,
+            users: { connect: { id: user.id } },
+          },
+        });
         return NextResponse.json(
           { message: "Brand Details Updated", data: response },
           { status: 200 }
@@ -55,14 +60,22 @@ export class BrandDetailsService {
       }
 
       // Construct new brandDetails data
-      const brandDetails = new BrandDetails();
-      brandDetails.business_name = details.brandName;
-      brandDetails.industry = details.industry;
-      brandDetails.audience = details.audience;
-      brandDetails.user = user;
+      // const brandDetails = new BrandDetails();
+      // brandDetails.business_name = details.brandName;
+      // brandDetails.industry = details.industry;
+      // brandDetails.audience = details.audience;
+      // brandDetails.user = user;
 
       // Save
-      const response = await brandDetailsRepository.save(brandDetails);
+      // const response = await brandDetailsRepository.save(brandDetails);
+      const response = await prisma.brand_details.create({
+        data: {
+          business_name: details.brandName,
+          industry: details.industry,
+          audience: details.audience,
+          users: { connect: { id: user.id } },
+        },
+      });
 
       return NextResponse.json(
         { message: "Brand details saved", data: response },
@@ -87,10 +100,9 @@ export class BrandDetailsService {
     }
     try {
       // Validate if user exists
-      const userRepository = await getUserRepository();
-      const user = await userRepository.findOneBy({
-        username: session.user?.name,
-        email: session.user?.email,
+
+      const user = await prisma.users.findFirst({
+        where: { username: session.user?.name, email: session.user?.email },
       });
       if (!user) {
         return NextResponse.json(
@@ -100,9 +112,8 @@ export class BrandDetailsService {
       }
       const userId = user.id;
 
-      const brandDetailsRepository = await getBrandDetailsRepository();
-      const response = await brandDetailsRepository.findOneBy({
-        user: { id: userId },
+      const response = await prisma.brand_details.findFirst({
+        where: { users: { id: userId } },
       });
 
       return NextResponse.json(

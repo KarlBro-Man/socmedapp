@@ -1,22 +1,21 @@
-import { PostStatus } from "@/app/lib/database/models/Post";
-import { getPostRepository } from "@/app/lib/repositories/post.repository";
-import { error } from "console";
 import { NextResponse } from "next/server";
+import prisma from "@/lib/prisma";
+import { posts_status_enum } from "@/generated/prisma/enums";
 
 export async function PATCH(req) {
   const { id } = await req.json();
 
   try {
-    const postRepository = await getPostRepository();
-    const post = await postRepository.findOne({ where: { id: id } });
+    const post = await prisma.posts.findFirst({ where: { id: id } });
 
     if (!post) {
       return NextResponse.json({ message: "Post not found" }, { status: 404 });
     }
 
-    post.status = PostStatus.SCHEDULED;
-
-    const response = await postRepository.save(post);
+    const response = await prisma.posts.update({
+      where: { id: id },
+      data: { status: posts_status_enum.scheduled },
+    });
 
     return NextResponse.json(
       { message: "Post rescheduled successfully", data: response },

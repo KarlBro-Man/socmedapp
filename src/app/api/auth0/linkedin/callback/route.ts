@@ -44,8 +44,6 @@ export async function GET(request: Request) {
     const userSocialMediaAccountController =
       new UserSocialMediaAccountController();
 
-    const userController = new UserController();
-
     const accessToken = response.data.access_token;
 
     const linkedInDetails = await axios.get(
