@@ -3,6 +3,7 @@ import { getBrandDetailsRepository } from "../repositories/branddetails.reposito
 import { BrandDetails } from "../database/models/BrandDetails";
 import { getServerSession } from "next-auth";
 import { getUserRepository } from "../repositories/user.repository";
+import prisma from "@/lib/prisma";
 
 interface Details {
   brandName: string;
@@ -87,10 +88,9 @@ export class BrandDetailsService {
     }
     try {
       // Validate if user exists
-      const userRepository = await getUserRepository();
-      const user = await userRepository.findOneBy({
-        username: session.user?.name,
-        email: session.user?.email,
+
+      const user = await prisma.users.findFirst({
+        where: { username: session.user?.name, email: session.user?.email },
       });
       if (!user) {
         return NextResponse.json(
@@ -100,9 +100,8 @@ export class BrandDetailsService {
       }
       const userId = user.id;
 
-      const brandDetailsRepository = await getBrandDetailsRepository();
-      const response = await brandDetailsRepository.findOneBy({
-        user: { id: userId },
+      const response = await prisma.brand_details.findFirst({
+        where: { users: { id: userId } },
       });
 
       return NextResponse.json(
