@@ -2,6 +2,7 @@ import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 import { getUserRepository } from "../repositories/user.repository";
 import { getImageRepository } from "../repositories/image.repository";
+import prisma from "@/lib/prisma";
 
 export class ImageService {
   async getImages() {
@@ -16,10 +17,13 @@ export class ImageService {
 
     try {
       // Validate if user exists
-      const userRepository = await getUserRepository();
-      const user = await userRepository.findOneBy({
-        username: session.user?.name,
-        email: session.user?.email,
+      // const userRepository = await getUserRepository();
+      // const user = await userRepository.findOneBy({
+      //   username: session.user?.name,
+      //   email: session.user?.email,
+      // });
+      const user = await prisma.users.findFirst({
+        where: { username: session.user?.name, email: session.user?.email },
       });
       if (!user) {
         return NextResponse.json(
@@ -29,9 +33,13 @@ export class ImageService {
       }
       const userId = user.id;
 
-      const imageRepository = await getImageRepository();
-      const response = await imageRepository.find({
-        where: { user: { id: userId } },
+      // const imageRepository = await getImageRepository();
+      // const response = await imageRepository.find({
+      //   where: { user: { id: userId } },
+      // });
+
+      const response = await prisma.images.findMany({
+        where: { users: { id: userId } },
       });
 
       return NextResponse.json(
