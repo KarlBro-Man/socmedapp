@@ -356,8 +356,7 @@ export class PostService {
 
   async deletePost(id: number) {
     try {
-      const postRepository = await getPostRepository();
-      const response = await postRepository.delete({ id: id });
+      const response = await prisma.posts.delete({ where: { id: id } });
 
       return NextResponse.json(
         { message: "Post deleted successfully", data: response },
