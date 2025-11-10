@@ -1,7 +1,5 @@
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
-import { getUserRepository } from "../repositories/user.repository";
-import { getImageRepository } from "../repositories/image.repository";
 import prisma from "@/lib/prisma";
 
 export class ImageService {
@@ -64,8 +62,7 @@ export class ImageService {
         );
       }
 
-      const imageRepository = await getImageRepository();
-      const response = await imageRepository.delete(id);
+      const response = await prisma.images.delete({ where: { id: id } });
 
       return NextResponse.json(
         { message: "Successfully deleted image", data: response },
