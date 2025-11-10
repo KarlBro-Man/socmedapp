@@ -1,9 +1,6 @@
 import { error } from "console";
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
-import { getUserRepository } from "../repositories/user.repository";
-import { getGeneralSettingsRepository } from "../repositories/generalsettings.repository";
-import { GeneralSetting } from "../database/models/GeneralSetting";
 import prisma from "@/lib/prisma";
 
 interface Details {
@@ -28,10 +25,8 @@ export class GeneralSettingsService {
     }
     try {
       // Validate if user exists
-      const userRepository = await getUserRepository();
-      const user = await userRepository.findOneBy({
-        username: session.user?.name,
-        email: session.user?.email,
+      const user = await prisma.users.findFirst({
+        where: { username: session.user?.name, email: session.user?.email },
       });
       if (!user) {
         return NextResponse.json(
@@ -41,9 +36,13 @@ export class GeneralSettingsService {
       }
       const userId = user.id;
       // Search if general settings exists for user
-      const generalSettingsRepository = await getGeneralSettingsRepository();
-      const dbSettings = await generalSettingsRepository.findOneBy({
-        user: { id: userId },
+      // const dbSettings = await generalSettingsRepository.findOneBy({
+      //   user: { id: userId },
+      // });
+      const dbSettings = await prisma.general_settings.findFirst({
+        where: {
+          users: { id: userId },
+        },
       });
 
       if (dbSettings) {
@@ -52,20 +51,25 @@ export class GeneralSettingsService {
           .map(Number);
         const date = new Date();
         date.setHours(hours, minutes, seconds || 0, 0);
-        dbSettings.post_interval = details.postInterval;
-        dbSettings.draft_quantity = details.draftQuantity;
-        dbSettings.time_slot = date;
-        dbSettings.smart_scheduling_opt = details.smartSchedulingOpt;
-        dbSettings.notif_new_post = details.notifNewPost;
-        dbSettings.notif_new_draft = details.notifNewDraft;
-        dbSettings.notif_failed_post = details.notifFailedPost;
-        dbSettings.user = user;
-        const response = await generalSettingsRepository.save(dbSettings);
+        // const response = await generalSettingsRepository.save(dbSettings);
+        const response = await prisma.general_settings.update({
+          where: { id: dbSettings.id },
+          data: {
+            post_interval: details.postInterval,
+            draft_quantity: details.draftQuantity,
+            time_slot: date,
+            smart_scheduling_opt: details.smartSchedulingOpt,
+            notif_new_post: details.notifNewPost,
+            notif_new_draft: details.notifNewDraft,
+            notif_failed_post: details.notifFailedPost,
+            users: { connect: { id: userId } },
+          },
+        });
 
         return NextResponse.json(
           {
             message: "Successfully updated general settings",
-            data: dbSettings,
+            data: response,
           },
           { status: 200 }
         );
@@ -76,17 +80,20 @@ export class GeneralSettingsService {
         .map(Number);
       const date = new Date();
       date.setHours(hours, minutes, seconds || 0, 0);
-      const generalSettings = new GeneralSetting();
-      generalSettings.post_interval = details.postInterval;
-      generalSettings.draft_quantity = details.draftQuantity;
-      generalSettings.time_slot = date;
-      generalSettings.smart_scheduling_opt = details.smartSchedulingOpt;
-      generalSettings.notif_new_post = details.notifNewPost;
-      generalSettings.notif_new_draft = details.notifNewDraft;
-      generalSettings.notif_failed_post = details.notifFailedPost;
-      generalSettings.user = user;
 
-      const response = await generalSettingsRepository.save(generalSettings);
+      // const response = await generalSettingsRepository.save(generalSettings);
+      const response = await prisma.general_settings.create({
+        data: {
+          post_interval: details.postInterval,
+          draft_quantity: details.draftQuantity,
+          time_slot: date,
+          smart_scheduling_opt: details.smartSchedulingOpt,
+          notif_new_post: details.notifNewPost,
+          notif_new_draft: details.notifNewDraft,
+          notif_failed_post: details.notifFailedPost,
+          users: { connect: { id: userId } },
+        },
+      });
 
       return NextResponse.json(
         {
