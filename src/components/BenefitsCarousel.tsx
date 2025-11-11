@@ -7,14 +7,17 @@ import { Card } from "./ui/card";
 import Image from "next/image";
 import { H2 } from "./ui/Typography";
 import { Button } from "./ui/button";
+import Library from "@/app/Library.png";
+import Personal from "@/app/Personal.png";
+import Time from "@/app/Time.png";
+import Consistency from "@/app/Consistency.png";
 
 const benefits = [
   {
     title: "Your Photo Library Becomes a Content Powerhouse",
     description:
       "Photomata transforms your existing marketing photos into a steady stream of posts. Upload once, and let the app keep your social pages alive with fresh, relevant content.",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80",
+    image: Library,
     alt: "Analytics dashboard illustration",
     bg: "bg-gray-50",
   },
@@ -22,16 +25,14 @@ const benefits = [
     title: "Automation That Feels Personal",
     description:
       "Every post sounds like you. Our AI adapts to your brand voice — whether friendly, playful, or professional — ensuring your captions connect authentically with your audience.",
-    image:
-      "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1200&q=80",
+    image: Personal,
     alt: "Teamwork concept",
   },
   {
     title: "Save Hours While Growing Your Brand",
     description:
       "Photomata takes the hardest parts of social media — writing, planning, and scheduling — and automates them with care. You’ll spend less time worrying about content and more time growing your business.",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80",
+    image: Time,
     alt: "Technology concept",
     bg: "bg-gray-50",
   },
@@ -39,8 +40,7 @@ const benefits = [
     title: "Consistency Without the Stress",
     description:
       "You don’t need to think about “what to post next.” Photomata rotates your content automatically, helping you stay visible and active — even on your busiest weeks.",
-    image:
-      "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1200&q=80",
+    image: Consistency,
     alt: "Teamwork concept",
   },
 ];
