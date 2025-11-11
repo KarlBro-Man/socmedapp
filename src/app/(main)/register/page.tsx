@@ -62,7 +62,7 @@ const SignupPage = () => {
         </CardHeader>
 
         <CardContent>
-          <form onSubmit={handleSignup} className="flex flex-col gap-4">
+          {/* <form onSubmit={handleSignup} className="flex flex-col gap-4">
             <div>
               <label
                 htmlFor="name"
@@ -128,7 +128,7 @@ const SignupPage = () => {
                 "Sign Up"
               )}
             </Button>
-          </form>
+          </form> */}
 
           <div className="flex items-center justify-center mt-4">
             <Muted>

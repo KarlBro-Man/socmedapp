@@ -11,6 +11,7 @@ import {
 } from "./ui/navigation-menu";
 import { Button } from "./ui/button";
 import { getServerSession } from "next-auth";
+import { IoIosSend } from "react-icons/io";
 
 const Header = async () => {
   const session = await getServerSession();
@@ -18,8 +19,12 @@ const Header = async () => {
     <div>
       <header className="flex flex-row py-4 px-10 w-full justify-between bg-white">
         <div className="flex items-center ">
-          <Link href="/" className="cursor=pointer">
-            <span className="font-bold text-xl">Photomata</span>
+          <Link
+            href="/"
+            className="flex cursor-pointer items-center justify-center gap-1"
+          >
+            <IoIosSend size={32} className="text-primary" />
+            <span className="font-bold text-xl text-primary">Photomata</span>
           </Link>
           {/* <NavigationMenu className="ml-5">
             <NavigationMenuList>

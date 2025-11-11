@@ -56,7 +56,7 @@ const LoginPage = () => {
         </CardHeader>
 
         <CardContent>
-          <form onSubmit={handleLogin} className="flex flex-col gap-4">
+          {/* <form onSubmit={handleLogin} className="flex flex-col gap-4">
             <div>
               <label
                 htmlFor="email"
@@ -112,7 +112,7 @@ const LoginPage = () => {
             <div className="h-px w-1/3 bg-gray-200" />
             <Muted className="text-xs text-gray-500">OR</Muted>
             <div className="h-px w-1/3 bg-gray-200" />
-          </div>
+          </div> */}
 
           <div className="flex flex-col gap-3 mt-6">
             {/* Google OAuth */}
@@ -135,14 +135,14 @@ const LoginPage = () => {
             </button>
           </div>
 
-          <div className="flex justify-end mt-3">
+          {/* <div className="flex justify-end mt-3">
             <Link
               href="/forgot-password"
               className="text-sm text-blue-600 hover:underline"
             >
               Forgot password?
             </Link>
-          </div>
+          </div> */}
         </CardContent>
 
         <CardFooter className="flex flex-col items-center gap-2 mt-2">
