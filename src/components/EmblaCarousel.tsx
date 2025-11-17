@@ -67,10 +67,6 @@ const EmblaCarousel: React.FC = () => {
             <Card key={post.id} className="flex-[0_0_40%] px-5 py-7">
               {/* Inner wrapper with min height */}
               <div className="flex flex-row w-full items-center justify-between">
-                <Tiny>
-                  Scheduled at: <b>10/29/2025</b>
-                </Tiny>
-
                 <FaLinkedin size={25} className="text-primary" />
               </div>
               <div className="min-h-[450px] flex flex-col">
