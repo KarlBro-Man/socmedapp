@@ -20,11 +20,13 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import axios from "axios";
+import { useRouter } from "next/navigation";
 
 const Page = () => {
   const [tone, setTone] = useState<string>();
   const [length, setLength] = useState<string>();
   const [contentFocus, setContentFocus] = useState<string[]>([]);
+  const router = useRouter();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -35,8 +37,11 @@ const Page = () => {
     };
 
     const response = await axios.post("/api/savePreferences", data);
+    const doneOnboarding = await axios.patch("/api/doneOnboarding");
+    console.log(doneOnboarding.data);
     console.log(response);
     console.log("Submit");
+    router.push("/dashboard/home");
   };
 
   const handleCheckBox = (value: string) => {

@@ -64,4 +64,43 @@ export class UserService {
       );
     }
   }
+
+  async doneOnboarding() {
+    // Validate if session is existing
+    const session = await getServerSession();
+    if (!session || !session.user?.name || !session.user?.email) {
+      return NextResponse.json(
+        { message: "No session testingers" },
+        { status: 400 }
+      );
+    }
+
+    try {
+      const user = await prisma.users.findFirst({
+        where: { username: session.user?.name, email: session.user?.email },
+      });
+
+      if (!user) {
+        return NextResponse.json(
+          { message: "User not found" },
+          { status: 404 }
+        );
+      }
+
+      const response = await prisma.users.update({
+        where: { id: user.id },
+        data: { onboarded: true },
+      });
+
+      return NextResponse.json(
+        { message: "Successfully done onboarding", data: user },
+        { status: 200 }
+      );
+    } catch (e) {
+      return NextResponse.json(
+        { message: "Internal Server Error", error: e },
+        { status: 500 }
+      );
+    }
+  }
 }

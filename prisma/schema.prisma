@@ -114,6 +114,7 @@ model users {
   email                      String?                      @db.VarChar
   username                   String?                      @db.VarChar
   login_method               String?                      @db.VarChar
+  onboarded                  Boolean                      @default(false)
   created_at                 DateTime                     @default(now()) @db.Timestamp(6)
   updated_at                 DateTime                     @default(now()) @db.Timestamp(6)
   brand_details              brand_details[]

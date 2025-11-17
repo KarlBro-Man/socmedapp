@@ -1,15 +1,25 @@
 import NextAuth from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
-// import { User } from "@/app/lib/database/models/User";
-// import { getDataSource } from "@/app/lib/config/data-source";
 import prisma from "@/lib/prisma";
 
 // Extend the Session and JWT types to include accesstoken
 declare module "next-auth" {
+  interface User {
+    id?: string;
+    onboarded?: boolean;
+  }
   interface Session {
     accesstoken?: string;
     urn?: string; // Add id to the JWT type
     id?: string;
+    onboarded?: boolean; // <-- ADD
+    user: {
+      id?: string; // <-- add here
+      onboarded?: boolean; // <-- add here
+      name?: string | null;
+      email?: string | null;
+      image?: string | null;
+    };
   }
 }
 
@@ -17,75 +27,71 @@ declare module "next-auth/jwt" {
   interface JWT {
     accesstoken?: string;
     id?: string; // Add id to the JWT type
+    onboarded?: boolean; // <-- ADD
   }
 }
 
-const handler = NextAuth({
+export const authOptions = {
   providers: [
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-      wellKnown: "https://accounts.google.com/.well-known/openid-configuration",
       authorization: { params: { scope: "openid email profile" } },
     }),
   ],
   secret: process.env.NEXTAUTH_SECRET,
-
   callbacks: {
-    async signIn({ user, account, profile, email, credentials }) {
-      const userEmail = user.email;
-      if (!userEmail) {
-        return false;
-      }
+    async signIn({ user, account }) {
+      if (!user.email) return false;
 
-      try {
-        // Search database if existing already
-        //let dbUser = await userRepository.findOneBy({ email: userEmail });
-
-        let dbUser = await prisma.users.findFirst({
-          where: { email: userEmail },
+      let dbUser = await prisma.users.findFirst({
+        where: { email: user.email },
+      });
+      if (!dbUser) {
+        const newUser = await prisma.users.create({
+          data: {
+            email: user.email,
+            username: user.name || "",
+            login_method: account?.provider,
+          },
         });
-
-        // Insert into database if not existing yet
-        if (!dbUser) {
-          const newUser = await prisma.users.create({
-            data: {
-              email: userEmail,
-              username: user.name || "",
-              login_method: account?.provider,
-            },
-          });
-
-          (user as any).dbId = newUser.id;
-          return true;
-        }
-
+        (user as any).dbId = newUser.id;
+      } else {
         (user as any).dbId = dbUser.id;
-        console.log("dbid: ", dbUser.id);
-        return true;
-      } catch (e) {
-        console.log("Error: ", e);
-        return false;
       }
+      return true;
     },
 
     async jwt({ token, account, user }) {
       if (account) {
         token.accesstoken = account.access_token;
-        token.user = user;
         token.id = (user as any).dbId;
-        console.log("jwt id: ", token.id);
+      }
+      if (token.id) {
+        const dbUser = await prisma.users.findUnique({
+          where: { id: Number(token.id) },
+          select: { onboarded: true },
+        });
+        token.onboarded = dbUser?.onboarded ?? false;
       }
       return token;
     },
 
     async session({ session, token }) {
-      session.accesstoken = token.accesstoken;
-      session.id = token.id;
-      console.log("session id: ", session.id);
-      return session;
+      return {
+        ...session,
+        id: token.id,
+        onboarded: token.onboarded,
+        accesstoken: token.accesstoken,
+        user: {
+          ...session.user,
+          id: token.id,
+          onboarded: token.onboarded,
+        },
+      };
     },
   },
-});
+};
 
+const handler = NextAuth(authOptions);
 export { handler as GET, handler as POST };
