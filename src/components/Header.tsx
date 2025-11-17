@@ -49,12 +49,16 @@ const Header = async () => {
 
         {!session ? (
           <div className="flex flex-row items-center justify-between gap-3">
-            <Button size="sm" variant="outline" className="cursor-pointer">
-              <Link href="/login">Login</Link>
-            </Button>
-            <Button size="sm" className="cursor-pointer">
-              <Link href="/register">Register</Link>
-            </Button>
+            <Link href="/login">
+              <Button size="sm" variant="outline" className="cursor-pointer">
+                Login
+              </Button>
+            </Link>
+            <Link href="/register">
+              <Button size="sm" className="cursor-pointer">
+                Register
+              </Button>
+            </Link>
           </div>
         ) : (
           <div className="flex flex-row items-center justify-between gap-3">

@@ -39,12 +39,16 @@ const page = async () => {
               Automated rotation. Zero effort.
             </p>
             <div className="flex gap-3">
-              <Button variant="default" size="lg">
-                Get Started for Free
-              </Button>
-              <Button variant="outline" size="lg">
-                Learn more
-              </Button>
+              <Link href="/login">
+                <Button variant="default" size="lg" className="cursor-pointer">
+                  Get Started for Free
+                </Button>
+              </Link>
+              <Link href="#howitworks">
+                <Button variant="outline" size="lg" className="cursor-pointer">
+                  Learn more
+                </Button>
+              </Link>
             </div>
           </div>
 
@@ -64,7 +68,10 @@ const page = async () => {
       </section>
       {/* Body Div */}
       <div className="flex flex-col items-center justify-center gap-6 w-6/8">
-        <section className="flex flex-col mt-20 w-full justify-between items-center">
+        <section
+          className="flex flex-col mt-20 mb-20 w-full justify-between items-center"
+          id="howitworks"
+        >
           <div>
             <H2>How It Works</H2>
           </div>
@@ -238,9 +245,14 @@ const page = async () => {
             powered by your own content library. Upload once, and we’ll handle
             the rest.
           </p>
-          <Button size="lg" className="mt-6 font-semibold bg-accent">
-            Start Free Now
-          </Button>
+          <Link href="/login">
+            <Button
+              size="lg"
+              className="mt-6 font-semibold bg-accent cursor-pointer"
+            >
+              Start Free Now
+            </Button>
+          </Link>
         </section>
         <section className="flex flex-col my-15 w-full items-center">
           <H2 className="mb-3">Frequently Asked Questions</H2>

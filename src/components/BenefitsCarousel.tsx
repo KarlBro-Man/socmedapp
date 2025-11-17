@@ -11,6 +11,7 @@ import Library from "@/app/Library.png";
 import Personal from "@/app/Personal.png";
 import Time from "@/app/Time.png";
 import Consistency from "@/app/Consistency.png";
+import Link from "next/link";
 
 const benefits = [
   {
@@ -106,9 +107,11 @@ const BenefitsCarousel: React.FC = () => {
                     className="rounded-2xl shadow-md mx-auto w-full max-w-4xl object-cover h-[400px]"
                   />
                 </div>
-                <Button size="lg" className="mt-10">
-                  Start Automating Today
-                </Button>
+                <Link href="/login">
+                  <Button size="lg" className="mt-10 cursor-pointer">
+                    Start Automating Today
+                  </Button>
+                </Link>
               </div>
             </Card>
           ))}
