@@ -208,7 +208,7 @@ export class PostService {
         where: {
           users: { id: userID },
           status: {
-            in: [posts_status_enum.scheduled || posts_status_enum.draft],
+            in: [posts_status_enum.scheduled, posts_status_enum.draft],
           },
         },
 
