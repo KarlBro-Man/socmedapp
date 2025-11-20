@@ -159,15 +159,19 @@ const Page = () => {
                   </Card>
                 ))
               )}
-              <Card className="flex h-[113px] w-[279px] items-center justify-center">
-                <div
-                  className="flex flex-col items-center text-primary cursor-pointer"
-                  onClick={handleLinkedIn}
-                >
-                  <H2 className="text-[16px]">Connect your Account</H2>
-                  <MdAddBox size={40} />
-                </div>
-              </Card>
+              {accounts.length < 1 ? (
+                <Card className="flex h-[113px] w-[279px] items-center justify-center">
+                  <div
+                    className="flex flex-col items-center text-primary cursor-pointer"
+                    onClick={handleLinkedIn}
+                  >
+                    <H2 className="text-[16px]">Connect your Account</H2>
+                    <MdAddBox size={40} />
+                  </div>
+                </Card>
+              ) : (
+                <div></div>
+              )}
             </div>
           </div>
           <div className="flex flex-col gap-4">
