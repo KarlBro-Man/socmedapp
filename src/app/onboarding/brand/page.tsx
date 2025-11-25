@@ -123,9 +123,8 @@ const Page = () => {
         </CardContent>
         <CardFooter className="flex flex-row items-center justify-between">
           <Muted>You can update these details anytime in Settings.</Muted>
-          <Button type="submit" form="brandForm">
+          <Button type="submit" form="brandForm" className="cursor-pointer">
             Next
-            {/* <Link href="/onboarding/preference">Next</Link> */}
           </Button>
         </CardFooter>
       </Card>

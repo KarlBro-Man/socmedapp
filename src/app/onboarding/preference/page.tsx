@@ -161,11 +161,15 @@ const Page = () => {
         <CardFooter className="flex flex-row items-center justify-between">
           <Muted>You can update these details anytime in Settings.</Muted>
           <div className="flex gap-2">
-            <Button>
-              <Link href="/onboarding/brand">Back</Link>
-            </Button>
-            <Button type="submit" form="preferenceForm">
-              Finish Setup
+            <Link href="/onboarding/brand">
+              <Button className="cursor-pointer">Back</Button>
+            </Link>
+            <Button
+              type="submit"
+              form="preferenceForm"
+              className="cursor-pointer"
+            >
+              Next
             </Button>
           </div>
         </CardFooter>
