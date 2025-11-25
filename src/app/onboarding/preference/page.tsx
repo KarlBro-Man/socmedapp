@@ -41,7 +41,7 @@ const Page = () => {
     console.log(doneOnboarding.data);
     console.log(response);
     console.log("Submit");
-    router.push("/dashboard/home");
+    router.push("/onboarding/images");
   };
 
   const handleCheckBox = (value: string) => {
