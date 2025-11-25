@@ -10,6 +10,7 @@ import { DraftPostDTO } from "../dtos/draftpost-request.dto";
 import { In, IsNull, Not } from "typeorm";
 import prisma from "@/lib/prisma";
 import { posts_status_enum } from "@/generated/prisma/enums";
+import { ImageService } from "./image.service";
 
 export class PostService {
   async saveScheduledPost(scheduledPost: ScheduledPostDTO) {
@@ -367,6 +368,15 @@ export class PostService {
         { message: "Internal Server Error" },
         { status: 500 }
       );
+    }
+  }
+
+  async generateInitialPosts(userId: number) {
+    try {
+      const imageService = new ImageService();
+      const nextImageToPost = await imageService.getNextImageToPost(userId);
+    } catch (e) {
+      throw e;
     }
   }
 }

@@ -59,7 +59,6 @@ const Page = () => {
     setFiles((prev) => prev.filter((f) => f !== file));
   };
 
-  // TODO: Restrict to 3+ photos uploaded
   // TODO: Create generate posts util
   const handleUpload = async () => {
     if (files.length === 0) return;
