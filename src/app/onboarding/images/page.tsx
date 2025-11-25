@@ -190,7 +190,7 @@ const Page = () => {
           </Link>
           <Button
             onClick={handleUpload}
-            disabled={files.length === 0 || uploading}
+            disabled={files.length === 0 || uploading || files.length < 3}
             className="px-6 py-2 text-white rounded-lg disabled:bg-gray-300 w-fit cursor-pointer"
           >
             {uploading ? "Uploading..." : "Finish setup"}
