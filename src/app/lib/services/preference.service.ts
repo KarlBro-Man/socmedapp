@@ -120,4 +120,18 @@ export class PreferenceService {
       );
     }
   }
+
+  async getPreferencesByUserId(userId: number) {
+    const preferences = await prisma.preferences.findFirst({
+      where: {
+        userId: userId,
+      },
+    });
+
+    if (!preferences) {
+      throw new Error("No Preferences");
+    }
+
+    return preferences;
+  }
 }

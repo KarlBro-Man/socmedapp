@@ -32,7 +32,7 @@ export async function GET() {
 
     return NextResponse.json(
       { message: "Successfully generated initial posts", data: data },
-      { status: 500 }
+      { status: 200 }
     );
   } catch (e) {
     return NextResponse.json(

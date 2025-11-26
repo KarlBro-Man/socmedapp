@@ -4,6 +4,7 @@ import { BrandDetails } from "../database/models/BrandDetails";
 import { getServerSession } from "next-auth";
 import { getUserRepository } from "../repositories/user.repository";
 import prisma from "@/lib/prisma";
+import { P } from "@/components/ui/Typography";
 
 interface Details {
   brandName: string;
@@ -126,5 +127,19 @@ export class BrandDetailsService {
         { status: 500 }
       );
     }
+  }
+
+  async getBrandDetailsByUserId(userId: number) {
+    const brandDetails = await prisma.brand_details.findFirst({
+      where: {
+        userId: userId,
+      },
+    });
+
+    if (!brandDetails) {
+      throw new Error("Brand Details not found");
+    }
+
+    return brandDetails;
   }
 }

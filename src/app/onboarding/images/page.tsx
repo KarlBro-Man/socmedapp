@@ -59,7 +59,7 @@ const Page = () => {
     setFiles((prev) => prev.filter((f) => f !== file));
   };
 
-  // TODO: Create generate posts util
+  // TODO: Create loading page for when uploading
   const handleUpload = async () => {
     if (files.length === 0) return;
 
@@ -76,6 +76,9 @@ const Page = () => {
       setUpdate((prev) => (prev += 1));
 
       setFiles([]); // Clear files after upload
+
+      const createPostsResponse = await axios.get("/api/generateInitialPosts");
+      console.log("Create Images Success: ", createPostsResponse.data);
 
       toast("Images saved", {
         description:

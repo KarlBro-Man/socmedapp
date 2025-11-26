@@ -11,6 +11,9 @@ import { In, IsNull, Not } from "typeorm";
 import prisma from "@/lib/prisma";
 import { posts_status_enum } from "@/generated/prisma/enums";
 import { ImageService } from "./image.service";
+import { BrandDetailsService } from "./branddetails.service";
+import { PreferenceService } from "./preference.service";
+import { generateLinkedInCaption } from "../utils/generateImageCaption";
 
 export class PostService {
   async saveScheduledPost(scheduledPost: ScheduledPostDTO) {
@@ -374,7 +377,68 @@ export class PostService {
   async generateInitialPosts(userId: number) {
     try {
       const imageService = new ImageService();
-      const nextImageToPost = await imageService.getNextImageToPost(userId);
+      const brandDetailsService = new BrandDetailsService();
+      const preferencesService = new PreferenceService();
+      const images = await imageService.getInitialImagesToPost(userId);
+      const details = await brandDetailsService.getBrandDetailsByUserId(userId);
+      let companyContext: any = null;
+      if (!details) {
+        companyContext;
+      } else {
+        companyContext = {
+          name: details.business_name,
+          audience: details.audience,
+          industry: details.industry,
+        };
+      }
+      const preferences = await preferencesService.getPreferencesByUserId(
+        userId
+      );
+      let companyPreferences: any = null;
+      if (!preferences) {
+        companyPreferences;
+      } else {
+        companyPreferences = {
+          tone: preferences.tone,
+          content_focus: preferences.content_focus,
+          length: preferences.length,
+        };
+      }
+      for (const image of images) {
+        const caption = await generateLinkedInCaption(
+          image.url,
+          companyContext,
+          companyPreferences
+        );
+
+        // 1️⃣ Find the latest scheduled post
+        const lastPost = await prisma.posts.findFirst({
+          where: { users: { id: userId } },
+          orderBy: { scheduled_at: "desc" },
+        });
+        // 2️⃣ Determine next scheduled_at
+        let nextScheduledAt: Date;
+        if (lastPost && lastPost.scheduled_at) {
+          // one day after the latest
+          nextScheduledAt = new Date(lastPost.scheduled_at);
+          nextScheduledAt.setDate(nextScheduledAt.getDate() + 1);
+        } else {
+          // if no post exists yet, start today
+          nextScheduledAt = new Date();
+        }
+
+        await prisma.posts.create({
+          data: {
+            content: caption,
+            status: "scheduled",
+            image_url: image.url,
+            users: { connect: { id: userId } },
+            scheduled_at: nextScheduledAt,
+          },
+        });
+      }
+
+      return "Initial posts created";
     } catch (e) {
       throw e;
     }

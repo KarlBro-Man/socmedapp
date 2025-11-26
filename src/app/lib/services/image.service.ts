@@ -76,81 +76,15 @@ export class ImageService {
     }
   }
 
-  async getNextImageToPost(userId: number) {
-    //const imageRepository = await getImageRepository();
-    try {
-      // const validateImages = await imageRepository.find({
-      //   where: { user: { id: userId } },
-      // });
-      const validateImages = await prisma.images.findMany({
-        where: { users: { id: userId } },
-      });
+  async getInitialImagesToPost(userId: number) {
+    const images = await prisma.images.findMany({
+      where: { users: { id: userId } },
+    });
 
-      if (validateImages.length === 0) {
-        console.log("No images lmao");
-        return;
-      }
-      const images = await prisma.images.findMany({
-        where: {
-          userId: userId,
-          lastGeneratedAt: null,
-        },
-        include: {
-          users: true,
-        },
-        orderBy: {
-          createdAt: "desc",
-        },
-      });
-
-      console.log("Images null lastGeneratedAt: ", images);
-      let imageToPost: any;
-
-      if (images.length === 0) {
-        // Images all have been posted. Move all images to next cycle
-        console.log(
-          "Images all have been posted. Move all images to next cycle"
-        );
-        // await imageRepository.update(
-        //   { user: { id: userId } },
-        //   { lastGeneratedAt: null }
-        // );
-
-        await prisma.images.updateMany({
-          where: { users: { id: userId } },
-          data: { lastGeneratedAt: null },
-        });
-
-        // Refetch all photos for the new cycle
-        // const allPhotos = await imageRepository.find({
-        //   where: { user: { id: userId } },
-        //   order: {
-        //     createdAt: "DESC",
-        //   },
-        // });
-        const allPhotos = await prisma.images.findMany({
-          where: { users: { id: userId } },
-          orderBy: { createdAt: "desc" },
-        });
-        // Pick one randomly or sequentially
-        imageToPost = allPhotos[0];
-      } else {
-        // Cycle still not done. Fetch last created
-        console.log("Cycle still not done. Fetch last created");
-        imageToPost = images[0];
-      }
-
-      // Update image to post
-      // imageToPost.lastGeneratedAt = new Date();
-      // await imageRepository.save(imageToPost);
-      await prisma.images.update({
-        where: { id: imageToPost.id },
-        data: { lastGeneratedAt: new Date() },
-      });
-
-      return imageToPost;
-    } catch (e) {
-      console.error(e);
+    if (!images || images.length === 0) {
+      throw new Error("No images found");
     }
+
+    return images;
   }
 }
